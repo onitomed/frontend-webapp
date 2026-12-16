@@ -65,3 +65,11 @@ pdf-viewer {
     }
 
 }
+
+@media screen and (max-width: 768px) {
+    .flex > div:first-child {
+        flex-basis: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}

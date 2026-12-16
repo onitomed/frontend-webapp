@@ -1,3 +1,7 @@
+:host {
+    white-space: nowrap;
+}
+
 * {
     
     padding: 10px 10px 10px 0px;
@@ -37,7 +41,8 @@ label {
     font: 500 16px "Manrope", sans-serif;
 }
 
-:host-context(app-reports) select {
+:host-context(app-reports) select,
+:host-context(app-header) select {
     height: 61px;
     margin: 0;
     padding: 0 16px;
@@ -46,6 +51,7 @@ label {
     border: 1px solid var(--primary-color);
     background-color: #fff;
     font: 400 1.2rem "Poppins", sans-serif;
+    letter-spacing: normal;
 }
 
 @media screen and (max-width: 768px) {
