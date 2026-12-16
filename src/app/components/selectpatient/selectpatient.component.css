@@ -37,10 +37,15 @@ label {
     font: 500 16px "Manrope", sans-serif;
 }
 
-:host-context(app-reports) .pill {
+:host-context(app-reports) select {
     height: 61px;
+    margin: 0;
+    padding: 0 16px;
+    field-sizing: content;
+    border-radius: 999px;
+    border: 1px solid var(--primary-color);
+    background-color: #fff;
     font: 400 1.2rem "Poppins", sans-serif;
-    letter-spacing: normal;
 }
 
 @media screen and (max-width: 768px) {
