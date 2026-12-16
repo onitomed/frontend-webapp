@@ -402,6 +402,17 @@ a {
     gap: 32px;
 }
 
+.auth h1 {
+    align-self: center;
+    text-align: center;
+}
+
+@media (min-width: 960px) {
+    .auth h1 {
+        white-space: nowrap;
+    }
+}
+
 .auth form {
     display: flex;
     flex-direction: column;
@@ -457,6 +468,11 @@ h1 {
 @media (max-width: 768px) {
     .container {
         padding: 0 20px;
+    }
+
+    .auth h1 {
+        align-self: stretch;
+        text-align: left;
     }
 
     h1 {
