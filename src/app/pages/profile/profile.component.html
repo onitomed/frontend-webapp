@@ -33,7 +33,7 @@
                 </div>
             </form>
             <form *ngIf="newPerson" (ngSubmit)="onSubmitNew()" #n="ngForm">
-                <label for="name">Name of the new person</label>
+                <label for="name">Name</label>
                 <div class="field">
                     <input id="name" type="text" name="name" [(ngModel)]="form.name" required>
                     <button class="pill pill-green" type="submit" [disabled]="!n.valid">ADD</button>
