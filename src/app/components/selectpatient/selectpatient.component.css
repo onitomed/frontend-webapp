@@ -51,6 +51,7 @@ select:hover {
 }
 
 :host-context(app-reports) select,
+:host-context(app-home) select,
 :host-context(app-header) select {
     height: 61px;
     margin: 0;
