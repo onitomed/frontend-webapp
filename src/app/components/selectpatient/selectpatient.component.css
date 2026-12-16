@@ -31,9 +31,9 @@ label {
     margin: 0;
     padding: 0 20px;
     border-radius: 999px;
-    border: 1px solid #d5dce4;
+    border: 1px solid var(--primary-color);
     background-color: #fff;
-    color: var(--dark-color);
+    color: var(--primary-color);
     font: 500 16px "Manrope", sans-serif;
 }
 
