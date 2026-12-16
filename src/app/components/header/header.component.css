@@ -12,7 +12,8 @@ header {
 
 header.logged-out {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 56px;
 }
 
 nav {
@@ -53,6 +54,10 @@ nav {
 
     .logo img {
         height: 21px;
+    }
+
+    header.logged-out {
+        gap: 32px;
     }
 
     nav {
