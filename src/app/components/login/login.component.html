@@ -14,6 +14,7 @@
       <span class="invalid" *ngIf="password.errors && f.submitted">
         {{ password.errors['minlength'] ? 'Password must be at least 6 characters' : 'Enter your password' }}
       </span>
+      <a class="forgot" routerLink="/forgot-password">Forgot password?</a>
     </label>
 
     <span class="invalid" *ngIf="f.submitted && isLoginFailed">{{ errorMessage }}</span>

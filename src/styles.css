@@ -532,13 +532,24 @@ button {
     color: var(--dark-color);
 }
 
-.auth .switch a {
+.auth .switch a, .auth .invalid a {
     color: var(--primary-color);
     font-weight: 700;
     text-underline-offset: 4px;
 }
 
 .auth .switch a:hover {
+    text-decoration: underline;
+}
+
+.auth .forgot {
+    align-self: flex-end;
+    font: 600 16px "Manrope", sans-serif;
+    color: var(--primary-color);
+    text-underline-offset: 4px;
+}
+
+.auth .forgot:hover {
     text-decoration: underline;
 }
 

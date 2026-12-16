@@ -28,6 +28,8 @@ import { PatientInfoComponent } from './pages/patient-info/patient-info.componen
 import { NotesComponent } from './pages/notes/notes.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 
 
 
@@ -37,6 +39,8 @@ const appRoutes: Routes = [
   {path: 'add-reports', redirectTo: 'home'},
   {path: 'models', component: ModelsComponent},
   {path: 'register', component: RegisterComponent},
+  {path: 'forgot-password', component: ForgotPasswordComponent},
+  {path: 'reset-password', component: ResetPasswordComponent},
   {path: '', component: LoginComponent},
   {path: 'reports', component: ReportsComponent},
   {path: 'view', component: ViewComponent},
@@ -61,7 +65,9 @@ const appRoutes: Routes = [
         AitpComponent,
         DropdownmenuComponent,
         HomeComponent,
-        ProfileComponent
+        ProfileComponent,
+        ForgotPasswordComponent,
+        ResetPasswordComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],
