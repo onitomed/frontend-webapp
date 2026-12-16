@@ -51,7 +51,6 @@ select:hover {
 }
 
 :host-context(app-reports) select,
-:host-context(app-home) select,
 :host-context(app-header) select {
     height: 61px;
     margin: 0;
@@ -62,6 +61,20 @@ select:hover {
     background-color: #fff;
     font: 400 1.2rem "Poppins", sans-serif;
     letter-spacing: normal;
+}
+
+:host(.title-select) select {
+    height: auto;
+    margin: 0;
+    padding: 0 4px 2px 0;
+    border: 0;
+    border-bottom: 2px solid #b9d3f6;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--primary-color);
+    font: inherit;
+    letter-spacing: inherit;
+    field-sizing: content;
 }
 
 @media screen and (max-width: 768px) {

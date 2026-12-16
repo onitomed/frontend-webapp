@@ -149,6 +149,10 @@
         display: block;
     }
 
+    h1 .mobile-only {
+        display: inline-block;
+    }
+
     .desktop-only {
         display: none;
     }

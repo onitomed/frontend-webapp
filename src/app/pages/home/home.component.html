@@ -1,6 +1,5 @@
 <div class="home">
-    <h1>Add reports for {{ patientName }}</h1>
-    <app-selectpatient class="mobile-only"></app-selectpatient>
+    <h1>Add reports for <span class="desktop-only">{{ patientName }}</span><app-selectpatient class="mobile-only title-select" [pill]="true"></app-selectpatient></h1>
 
     <label class="drop" [class.dragging]="isDragging" (dragover)="onDragOver($event)" (dragleave)="isDragging = false" (drop)="onDrop($event)">
         <input type="file" accept=".pdf" multiple [disabled]="!!current" (change)="handleFileInput($event)">
