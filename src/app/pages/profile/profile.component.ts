@@ -46,10 +46,6 @@ export class ProfileComponent implements OnInit {
     })
   }
 
-  get currentPatient(): PatientSm | undefined {
-    return this.patients.find((patient) => patient.id == this.user?.patientId)
-  }
-
   initials(name: string): string {
     return name.split(' ').map((word) => word.charAt(0)).join('').slice(0, 2).toUpperCase()
   }

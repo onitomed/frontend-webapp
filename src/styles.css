@@ -357,6 +357,7 @@ a {
     letter-spacing: 0.08em;
     white-space: nowrap;
     display: inline-flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     cursor: pointer;
