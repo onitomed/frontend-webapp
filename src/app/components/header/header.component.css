@@ -31,10 +31,11 @@ nav {
 .avatar {
     width: 48px;
     height: 48px;
+    box-sizing: border-box;
     border-radius: 50%;
-    background-color: var(--dark-color);
-    color: #fff;
-    font: 600 15px "Manrope", sans-serif;
+    border: 3px solid var(--secondary-color);
+    color: var(--secondary-color);
+    font: 800 15px "Manrope", sans-serif;
     letter-spacing: 0.04em;
     display: flex;
     align-items: center;
@@ -42,7 +43,8 @@ nav {
 }
 
 .avatar.selected {
-    box-shadow: 0 0 0 3px #f6f6f6, 0 0 0 5px var(--secondary-color);
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
 }
 
 @media screen and (max-width: 768px) {
