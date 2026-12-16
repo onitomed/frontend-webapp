@@ -1,0 +1,23 @@
+<div class="home">
+    <h1>Add reports for {{ patientName }}</h1>
+    <app-selectpatient class="mobile-only" [pill]="true"></app-selectpatient>
+
+    <label class="drop" [class.dragging]="isDragging" (dragover)="onDragOver($event)" (dragleave)="isDragging = false" (drop)="onDrop($event)">
+        <input type="file" accept=".pdf" multiple (change)="handleFileInput($event)">
+        <span class="plus"></span>
+        <span class="title">
+            <span class="desktop-only">Drop PDF reports here</span>
+            <span class="mobile-only">Add PDF reports</span>
+        </span>
+        <span class="hint">Everything you add goes into {{ patientName }}'s record.</span>
+        <span class="pill pill-green">CHOOSE FILES</span>
+    </label>
+
+    <ul class="uploads" *ngIf="uploads.length">
+        <li *ngFor="let upload of uploads">
+            <span class="name">{{ upload.file.name }}</span>
+            <span class="bar" [class.active]="upload.status === 'uploading'" [class.done]="upload.status === 'done'"></span>
+            <span class="status" [class.failed]="upload.status === 'failed'">{{ upload.status }}</span>
+        </li>
+    </ul>
+</div>

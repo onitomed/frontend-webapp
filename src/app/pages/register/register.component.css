@@ -1,0 +1,48 @@
+* {
+    padding: 10px;
+}
+
+h2 {
+    margin: 0 30px;
+}
+
+.btn {
+    padding: 5px 10px;
+    margin-left: 15px;
+    
+}
+.flex {
+    flex-direction: row;
+    justify-content: left;
+    align-items: flex-start;
+}
+.form-control-check {
+    margin: 10px 00px;
+}
+.loader {
+    display: flex;
+    justify-content: center;
+    margin: -75px 0 0 0;
+    
+}
+input {
+    width: 200px;
+}
+
+@media screen and (max-width: 768px) {
+     
+    .flex {
+        flex-direction: column;
+    }
+    .card {
+    background-color: #f6f6f6;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0px;
+    margin: 0px;
+    color: #333;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+}

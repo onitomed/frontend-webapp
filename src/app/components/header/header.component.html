@@ -1,0 +1,14 @@
+<header>
+    <a class="logo" [routerLink]="isLoggedIn ? '/home' : '/'"><img src="assets/logo.png" alt="ONITO"></a>
+
+    <nav>
+        <app-header-item *ngIf="isLoggedIn" class="mobile-hidden" text="home" route="/home"></app-header-item>
+        <app-header-item *ngIf="isLoggedIn" text="reports" route="/reports"></app-header-item>
+        <app-header-item text="tools" route="/models"></app-header-item>
+    </nav>
+
+    <div class="end">
+        <app-selectpatient *ngIf="isLoggedIn && isHome" class="mobile-hidden" [pill]="true"></app-selectpatient>
+        <a *ngIf="isLoggedIn" class="avatar" routerLink="/profile" routerLinkActive="selected" aria-label="Profile">{{ initials }}</a>
+    </div>
+</header>

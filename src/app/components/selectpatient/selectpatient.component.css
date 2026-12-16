@@ -1,0 +1,48 @@
+* {
+    
+    padding: 10px 10px 10px 0px;
+    margin: 10px 10px 10px 0px;
+    
+}
+
+select{
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    text-align: center;
+    
+    border-radius: 10px;
+    border: 1px solid var(--primary-color);
+    
+}
+label {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    text-align: center; 
+}
+.field {
+    color: var(--secondary-color);
+}
+
+.value {
+    color: var(--primary-color);
+}
+.pill {
+    height: 48px;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid #d5dce4;
+    background-color: #fff;
+    color: var(--dark-color);
+    font: 500 16px "Manrope", sans-serif;
+}
+
+@media screen and (max-width: 768px) {
+    * {
+        margin: 0px 10px 0px 0px;
+    }
+    label {
+        
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,23 @@
+a {
+    display: block;
+    padding: 8px 0;
+    font: 500 20px "Manrope", sans-serif;
+    color: var(--muted-color);
+    border-bottom: 3px solid transparent;
+}
+
+.selected {
+    font-weight: 700;
+    color: var(--dark-color);
+    border-bottom-color: var(--secondary-color);
+}
+
+a:hover {
+    color: var(--dark-color);
+}
+
+@media screen and (max-width: 768px) {
+    a {
+        font-size: 17px;
+    }
+}

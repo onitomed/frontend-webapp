@@ -1,0 +1,66 @@
+header {
+    height: 96px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.logo img {
+    height: 26px;
+    display: block;
+}
+
+nav {
+    display: flex;
+    gap: 56px;
+}
+
+.end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--dark-color);
+    color: #fff;
+    font: 600 15px "Manrope", sans-serif;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar.selected {
+    box-shadow: 0 0 0 3px #f6f6f6, 0 0 0 5px var(--secondary-color);
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        height: 76px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .logo img {
+        height: 19px;
+    }
+
+    nav {
+        display: contents;
+    }
+
+    .mobile-hidden {
+        display: none;
+    }
+
+    .avatar {
+        width: 42px;
+        height: 42px;
+        font-size: 14px;
+    }
+}

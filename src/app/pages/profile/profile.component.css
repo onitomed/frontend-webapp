@@ -1,0 +1,151 @@
+.profile {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 96px;
+    padding: 40px 0 48px;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+}
+
+.email, .add-person label, .switch, .status, .error {
+    font: 500 18px "Manrope", sans-serif;
+    color: var(--muted-color);
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.people-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+h2 {
+    flex-grow: 1;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.status {
+    color: #1f4f0d;
+}
+
+.person {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.initials {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid var(--secondary-color);
+    color: var(--secondary-color);
+    font: 800 16px "Manrope", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.name {
+    flex-grow: 1;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.add-person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.add-person form, .field {
+    width: 100%;
+    display: flex;
+    gap: 14px;
+}
+
+.add-person form {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.field input {
+    flex-grow: 1;
+    height: 56px;
+    border: 1.5px solid #b3c2d4;
+    padding: 0 20px;
+    font: 500 17px "Manrope", sans-serif;
+}
+
+.switch {
+    border: 0;
+    background: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.error {
+    color: var(--error-color);
+}
+
+@media screen and (max-width: 768px) {
+    .profile {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px 0;
+    }
+
+    aside {
+        display: contents;
+    }
+
+    aside > div {
+        order: 1;
+    }
+
+    section {
+        order: 2;
+    }
+
+    aside > .pill {
+        order: 3;
+        justify-self: center;
+    }
+
+    .email, .person .pill {
+        display: none;
+    }
+
+    .people-header {
+        flex-wrap: wrap;
+    }
+
+    .people-header h2 {
+        width: 100%;
+        font-size: 22px;
+    }
+
+    .people-header .pill {
+        flex: 1;
+    }
+}

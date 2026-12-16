@@ -1,0 +1,52 @@
+<div class="profile">
+    <aside>
+        <div>
+            <h1>{{ user?.name }}</h1>
+            <p class="email">{{ user?.email }}</p>
+        </div>
+        <button class="pill pill-blue" (click)="logout()">SIGN OUT</button>
+    </aside>
+
+    <section>
+        <div class="people-header">
+            <h2>People</h2>
+            <button class="pill pill-outline" (click)="showAddPerson = !showAddPerson">ADD PERSON</button>
+            <button class="pill pill-green" (click)="invite()" [disabled]="!inviteLink">INVITE</button>
+        </div>
+
+        <p class="status" role="status" *ngIf="inviteCopied">
+            Invite link for {{ currentPatient?.name }} copied. Send it, then paste it in Add person. <b>Expires in {{ inviteExpiry }}.</b>
+        </p>
+
+        <ul>
+            <li *ngFor="let patient of patients">
+                <button class="person" (click)="openPatient(patient)">
+                    <span class="initials">{{ initials(patient.name) }}</span>
+                    <span class="name">{{ patient.name }}</span>
+                    <span class="pill pill-light">OPEN</span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="add-person" *ngIf="showAddPerson">
+            <form *ngIf="!newPerson" (ngSubmit)="onSubmit()" #f="ngForm">
+                <label for="sharelink">Paste an invite link to add a person</label>
+                <div class="field">
+                    <input id="sharelink" type="url" name="sharelink" [(ngModel)]="form.sharelink" required placeholder="https://">
+                    <button class="pill pill-green" type="submit" [disabled]="!f.valid">ADD</button>
+                </div>
+            </form>
+            <form *ngIf="newPerson" (ngSubmit)="onSubmitNew()" #n="ngForm">
+                <label for="name">Name of the new person</label>
+                <div class="field">
+                    <input id="name" type="text" name="name" [(ngModel)]="form.name" required>
+                    <button class="pill pill-green" type="submit" [disabled]="!n.valid">ADD</button>
+                </div>
+            </form>
+            <button class="switch" (click)="newPerson = !newPerson; error = ''">
+                {{ newPerson ? 'Have an invite link?' : 'Adding someone new?' }}
+            </button>
+            <p class="error" *ngIf="error">{{ error }}</p>
+        </div>
+    </section>
+</div>
