@@ -41,7 +41,7 @@ export class ProfileComponent implements OnInit {
       this.patients = patients
     })
     this.patientService.createInviteLink().subscribe((res) => {
-      this.inviteLink = `${window.location.origin}/#/home?token=${res.link}`
+      this.inviteLink = `${window.location.origin}/#/view?token=${res.link}`
       this.inviteExpiry = res.expiresIn.replace('h', ' hours')
     })
   }
