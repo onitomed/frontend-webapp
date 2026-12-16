@@ -20,6 +20,13 @@
     cursor: pointer;
 }
 
+.progress .name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .drop:hover .plus, .drop.dragging .plus {
     transform: scale(1.06);
     background-color: rgba(0, 97, 224, 0.06);
@@ -64,31 +71,39 @@
     font: 500 16px "Manrope", sans-serif;
 }
 
-.name {
-    width: 300px;
+.uploads .name {
+    flex-grow: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: 600;
 }
 
-.bar {
-    flex-grow: 1;
-    height: 2px;
-    background-color: #dde3ea;
+.progress {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
-.bar.active {
-    background-color: var(--primary-color);
-    opacity: 0.4;
+.track {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e3e8ee;
+    overflow: hidden;
 }
 
-.bar.done {
-    background-color: var(--primary-color);
+.fill {
+    display: block;
+    height: 100%;
+    background-color: var(--secondary-color);
+    transition: width 200ms var(--ease-out);
 }
 
 .status {
-    width: 90px;
+    width: 120px;
     text-align: right;
     color: var(--dark-color);
 }
@@ -125,13 +140,9 @@
         font-size: 16px;
     }
 
-    .name {
+    .uploads .name {
         width: auto;
         flex-grow: 1;
-    }
-
-    .bar {
-        display: none;
     }
 
     .mobile-only {

@@ -3,20 +3,27 @@
     <app-selectpatient class="mobile-only" [pill]="true"></app-selectpatient>
 
     <label class="drop" [class.dragging]="isDragging" (dragover)="onDragOver($event)" (dragleave)="isDragging = false" (drop)="onDrop($event)">
-        <input type="file" accept=".pdf" multiple (change)="handleFileInput($event)">
-        <span class="plus"></span>
-        <span class="title">
-            <span class="desktop-only">Drop PDF reports here</span>
-            <span class="mobile-only">Add PDF reports</span>
-        </span>
-        <span class="hint">Everything you add goes into {{ patientName }}'s record.</span>
-        <span class="pill pill-green">CHOOSE FILES</span>
+        <input type="file" accept=".pdf" multiple [disabled]="!!current" (change)="handleFileInput($event)">
+        <ng-container *ngIf="!current">
+            <span class="plus"></span>
+            <span class="title">
+                <span class="desktop-only">Drop PDF reports here</span>
+                <span class="mobile-only">Add PDF reports</span>
+            </span>
+            <span class="hint">Everything you add goes into {{ patientName }}'s record.</span>
+            <span class="pill pill-green">CHOOSE FILES</span>
+        </ng-container>
+        <div class="progress" *ngIf="current" role="status">
+            <span class="title">{{ current.progress < 100 ? 'Uploading' : 'Adding to record' }}</span>
+            <span class="hint name">{{ current.file.name }}</span>
+            <span class="track"><span class="fill" [style.width.%]="current.progress"></span></span>
+            <span class="hint">File {{ currentNumber }} of {{ uploads.length }}</span>
+        </div>
     </label>
 
     <ul class="uploads" *ngIf="uploads.length">
         <li *ngFor="let upload of uploads">
             <span class="name">{{ upload.file.name }}</span>
-            <span class="bar" [class.active]="upload.status === 'uploading'" [class.done]="upload.status === 'done'"></span>
             <span class="status" [class.failed]="upload.status === 'failed'">{{ upload.status }}</span>
         </li>
     </ul>

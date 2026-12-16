@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { HttpEventType } from '@angular/common/http';
 import { FileuploadService } from 'src/app/services/fileupload.service';
 import { forkJoin } from 'rxjs';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
@@ -7,7 +8,8 @@ import { SelectpatientService } from 'src/app/services/selectpatient.service';
 
 interface Upload {
   file: File,
-  status: 'waiting' | 'uploading' | 'done' | 'failed'
+  status: 'waiting' | 'uploading' | 'done' | 'failed',
+  progress: number
 }
 
 @Component({
@@ -56,13 +58,21 @@ export class HomeComponent implements OnInit {
     this.addFiles(event.dataTransfer?.files ?? null)
   }
 
+  get current(): Upload | undefined {
+    return this.uploads.find((upload) => upload.status === 'uploading')
+  }
+
+  get currentNumber(): number {
+    return this.current ? this.uploads.indexOf(this.current) + 1 : 0
+  }
+
   addFiles(files: FileList | null) {
     if (!files) {
       return
     }
     Array.from(files)
       .filter((file) => file.type === 'application/pdf')
-      .forEach((file) => this.uploads.push({ file: file, status: 'waiting' }))
+      .forEach((file) => this.uploads.push({ file: file, status: 'waiting', progress: 0 }))
     if (!this.uploads.some((upload) => upload.status === 'uploading')) {
       this.uploadNext()
     }
@@ -76,9 +86,14 @@ export class HomeComponent implements OnInit {
     }
     upload.status = 'uploading'
     this.fileUploadService.uploadFile(upload.file).subscribe({
-      next: () => {
-        upload.status = 'done'
-        this.uploadNext()
+      next: (event) => {
+        if (event.type === HttpEventType.UploadProgress && event.total) {
+          upload.progress = Math.round(100 * event.loaded / event.total)
+        }
+        if (event.type === HttpEventType.Response) {
+          upload.status = 'done'
+          this.uploadNext()
+        }
       },
       error: () => {
         upload.status = 'failed'
