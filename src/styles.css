@@ -419,6 +419,7 @@ a {
 .auth input {
     height: 56px;
     border: 1.5px solid #b3c2d4;
+    border-radius: 14px;
     background-color: #fff;
     padding: 0 18px;
     font: 500 17px "Manrope", sans-serif;
