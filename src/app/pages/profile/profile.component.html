@@ -18,16 +18,6 @@
             Invite link for {{ currentPatient?.name }} copied. Send it, then paste it in Add person. <b>Expires in {{ inviteExpiry }}.</b>
         </p>
 
-        <ul>
-            <li *ngFor="let patient of patients">
-                <button class="person" (click)="openPatient(patient)">
-                    <span class="initials">{{ initials(patient.name) }}</span>
-                    <span class="name">{{ patient.name }}</span>
-                    <span class="pill pill-light">OPEN</span>
-                </button>
-            </li>
-        </ul>
-
         <div class="add-person" *ngIf="showAddPerson">
             <form *ngIf="!newPerson" (ngSubmit)="onSubmit()" #f="ngForm">
                 <label for="sharelink">Paste an invite link to add a person</label>
@@ -48,5 +38,16 @@
             </button>
             <p class="error" *ngIf="error">{{ error }}</p>
         </div>
+
+        <ul>
+            <li *ngFor="let patient of patients">
+                <button class="person" (click)="openPatient(patient)">
+                    <span class="initials">{{ initials(patient.name) }}</span>
+                    <span class="name">{{ patient.name }}</span>
+                    <span class="pill pill-light">OPEN</span>
+                </button>
+            </li>
+        </ul>
+
     </section>
 </div>
