@@ -25,10 +25,6 @@ export class PatientService {
     return this.httpClient.get<[PatientSm]>(`${apiUrl}/user`, { responseType: 'json'});
   }
 
-  public getCurrentPatient(): Observable<Patient> {
-    return this.httpClient.get<Patient>(`${apiUrl}`, {responseType:'json'})
-  }
-
   public getPatientById(id: string): Observable<Patient> {
     
     return this.httpClient.get<Patient>(`${apiUrl}/${id}`, {responseType:'json'})

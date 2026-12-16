@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { UserService } from 'src/app/services/user.service';
+import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 import { User } from 'src/app/models/User';
 import { PatientService } from 'src/app/services/patient.service';
 import { PatientSm } from 'src/app/models/Patientsm';
-import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs';
 import { Patient } from 'src/app/models/Patient';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
 import { SelectpatientService } from 'src/app/services/selectpatient.service';
@@ -23,7 +23,7 @@ export class SelectpatientComponent implements OnInit {
   patientSm!: string;
   
 
-  constructor(private userService: UserService, private patientService: PatientService, private tokenStorageService: TokenStorageService, private selectpatientService: SelectpatientService) { }
+  constructor(private profileCache: ProfileCacheService, private patientService: PatientService, private tokenStorageService: TokenStorageService, private selectpatientService: SelectpatientService) { }
 
   sendMessage(): void {
     // send message to subscribers via observable subject
@@ -31,21 +31,18 @@ export class SelectpatientComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.userService.getUser().subscribe((user) => {
+    forkJoin([this.profileCache.getUser(), this.profileCache.getPatients()]).subscribe(([user, patients]) => {
       this.user = user
-      
-      this.patientService.getAllPatients().subscribe((obj:[PatientSm]) => {
-        this.patients=obj
-        
-        if (this.patients.length!=null) {
-          const p = this.patients.find((patient)=> patient.id==this.user.patientId)
-          if (p!=null) {
-            this.patientSm = p.name
-          }
-          else
-            this.patientSm = this.patients[0].name
+      this.patients = patients
+
+      if (this.patients.length!=null) {
+        const p = this.patients.find((patient)=> patient.id==this.user.patientId)
+        if (p!=null) {
+          this.patientSm = p.name
         }
-      })
+        else
+          this.patientSm = this.patients[0].name
+      }
     });
   }
   
@@ -63,7 +60,7 @@ export class SelectpatientComponent implements OnInit {
     if (p!=null) {
       this.patientService.getPatientById(p.id).subscribe((patient: Patient) => {
       this.tokenStorageService.saveToken(patient.token)
-      this.user.patientId = p.id
+      this.profileCache.setCurrentPatient(p.id)
       this.tokenStorageService.saveUser(this.user)
       this.sendMessage()
     })

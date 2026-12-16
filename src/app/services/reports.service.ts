@@ -2,8 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, retry } from 'rxjs/operators';
-import { UserService } from './user.service';
-import { User } from '../models/User';
 import { environment } from 'src/environments/environment';
 const url = `${environment.apiUrl}/api/patientdata`
 
@@ -21,9 +19,8 @@ interface repObject {
 })
 
 export class ReportsService {
-  user!: User;
 
-  constructor(private httpClient: HttpClient, private userService: UserService) { }
+  constructor(private httpClient: HttpClient) { }
 
   // Pass the ETag from a previously cached PDF to make this a conditional
   // request. The backend replies 304 (no body) when it's still current —
@@ -32,9 +29,6 @@ export class ReportsService {
   // caught here and turned into a plain `null` for the caller instead of
   // propagating as an error.
   public findById(ifNoneMatch?: string): Observable<HttpResponse<string> | null> {
-    this.userService.getUser().subscribe((user) => {
-      this.user = user
-    })
     let headers = new HttpHeaders();
     if (ifNoneMatch) {
       headers = headers.set('If-None-Match', ifNoneMatch);

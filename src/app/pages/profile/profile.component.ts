@@ -8,6 +8,7 @@ import { Access } from 'src/app/models/Access';
 import { UserService } from 'src/app/services/user.service';
 import { PatientService } from 'src/app/services/patient.service';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
+import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 
 @Component({
     selector: 'app-profile',
@@ -32,16 +33,16 @@ export class ProfileComponent implements OnInit {
   revoking?: Access
   revokeError = ''
 
-  constructor(private userService: UserService, private patientService: PatientService,
+  constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService,
     private tokenStorageService: TokenStorageService, private router: Router, private clipboard: Clipboard, private titleService: Title) {
     this.titleService.setTitle("Profile - ONITO");
   }
 
   ngOnInit(): void {
-    this.userService.getUser().subscribe((user) => {
+    this.profileCache.getUser().subscribe((user) => {
       this.user = user
     })
-    this.patientService.getAllPatients().subscribe((patients) => {
+    this.profileCache.getPatients().subscribe((patients) => {
       this.patients = patients
     })
     this.patientService.getGrantedAccess().subscribe((grants) => {
@@ -85,8 +86,8 @@ export class ProfileComponent implements OnInit {
   openPatient(patient: PatientSm) {
     this.patientService.getPatientById(patient.id).subscribe((p) => {
       this.tokenStorageService.saveToken(p.token)
+      this.profileCache.setCurrentPatient(patient.id)
       if (this.user) {
-        this.user.patientId = patient.id
         this.tokenStorageService.saveUser(this.user)
       }
       this.router.navigateByUrl('/reports')

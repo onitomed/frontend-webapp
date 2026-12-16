@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { FileuploadService } from 'src/app/services/fileupload.service';
-import { PatientService } from 'src/app/services/patient.service';
+import { forkJoin } from 'rxjs';
+import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 import { SelectpatientService } from 'src/app/services/selectpatient.service';
 
 interface Upload {
@@ -20,7 +21,7 @@ export class HomeComponent implements OnInit {
   isDragging = false
   uploads: Upload[] = []
 
-  constructor(private patientService: PatientService, private fileUploadService: FileuploadService, private selectpatientService: SelectpatientService, private titleService: Title) {
+  constructor(private profileCache: ProfileCacheService, private fileUploadService: FileuploadService, private selectpatientService: SelectpatientService, private titleService: Title) {
     this.titleService.setTitle("Add Reports - ONITO");
   }
 
@@ -33,8 +34,8 @@ export class HomeComponent implements OnInit {
   }
 
   loadPatient() {
-    this.patientService.getCurrentPatient().subscribe((patient) => {
-      this.patientName = patient.name
+    forkJoin([this.profileCache.getUser(), this.profileCache.getPatients()]).subscribe(([user, patients]) => {
+      this.patientName = patients.find((patient) => patient.id == user.patientId)?.name ?? ''
     })
   }
 

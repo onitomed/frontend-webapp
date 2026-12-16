@@ -4,7 +4,7 @@ import { PdfCacheService } from 'src/app/services/pdf-cache.service';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { environment } from 'src/environments/environment';
 import { User } from 'src/app/models/User';
-import { UserService } from 'src/app/services/user.service';
+import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 import { Router } from '@angular/router';
 import { SelectpatientService } from 'src/app/services/selectpatient.service';
 import { Title } from '@angular/platform-browser';
@@ -37,7 +37,7 @@ export class ReportsComponent implements OnInit {
   loadingText: string = 'loading  reports'
   
 
-  constructor(private reportsService: ReportsService, private userService: UserService, router: Router, private selectpatientService: SelectpatientService, private titleService: Title, private pdfCacheService: PdfCacheService) {
+  constructor(private reportsService: ReportsService, private profileCache: ProfileCacheService, router: Router, private selectpatientService: SelectpatientService, private titleService: Title, private pdfCacheService: PdfCacheService) {
     this.titleService.setTitle("Medical Reports - ONITO");
 
     this.host = `${window.location.origin}`
@@ -48,7 +48,7 @@ export class ReportsComponent implements OnInit {
       this.link = `${this.host}/#/view?token=${linkObj['link']}`
 
     })
-    this.userService.getUser().subscribe((user) => {
+    this.profileCache.getUser().subscribe((user) => {
       this.user = user
       this.loadReport()
     });

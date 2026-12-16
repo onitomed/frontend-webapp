@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
-import { UserService } from 'src/app/services/user.service';
+import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 
 
 @Component({
@@ -15,7 +15,7 @@ export class HeaderComponent implements OnInit {
   isHome = false
   initials = ''
 
-  constructor(private router: Router, private tokenStorage: TokenStorageService, private userService: UserService) {
+  constructor(private router: Router, private tokenStorage: TokenStorageService, private profileCache: ProfileCacheService) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.isHome = event.urlAfterRedirects.startsWith('/home')
@@ -26,7 +26,7 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     this.isLoggedIn = !!this.tokenStorage.getToken()
     if (this.isLoggedIn) {
-      this.userService.getUser().subscribe((user) => {
+      this.profileCache.getUser().subscribe((user) => {
         this.initials = user.name.split(' ').map((word) => word.charAt(0)).join('').slice(0, 2).toUpperCase()
       })
     }
