@@ -32,6 +32,10 @@ a:hover::after, .selected::after {
     padding: 0;
 }
 
+:host-context(.logged-out) .selected {
+    font-weight: 500;
+}
+
 @media screen and (max-width: 768px) {
     a {
         font-size: 20px;
