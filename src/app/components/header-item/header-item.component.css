@@ -1,24 +1,35 @@
 a {
+    position: relative;
     display: block;
     padding: 8px 0;
     font: 500 24px "Manrope", sans-serif;
     color: var(--dark-color);
-    border-bottom: 3px solid transparent;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--secondary-color);
+    transform: scaleX(0);
+    transition: transform 220ms var(--ease-out);
+}
+
+a:hover::after, .selected::after {
+    transform: scaleX(1);
 }
 
 .selected {
     font-weight: 700;
-    color: var(--dark-color);
-    border-bottom-color: var(--secondary-color);
 }
 
 :host-context(.logged-out) a {
     font-size: 36px;
     padding: 0;
-}
-
-a:hover {
-    border-bottom-color: var(--secondary-color);
 }
 
 @media screen and (max-width: 768px) {
@@ -28,5 +39,11 @@ a:hover {
 
     :host-context(.logged-out) a {
         font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a::after {
+        transition: none;
     }
 }

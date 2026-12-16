@@ -52,7 +52,20 @@ h2 {
     text-align: left;
 }
 
+.person:hover .initials {
+    transform: scale(1.06);
+}
+
+.person:hover .pill-blue {
+    background-color: #0052bf;
+}
+
+.person:active .initials {
+    transform: scale(0.97);
+}
+
 .initials {
+    transition: transform 180ms var(--ease-out);
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -96,6 +109,11 @@ h2 {
     border-radius: 8px;
     padding: 0 20px;
     font: 500 17px "Manrope", sans-serif;
+}
+
+.switch:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .switch {

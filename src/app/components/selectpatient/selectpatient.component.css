@@ -41,6 +41,15 @@ label {
     font: 500 16px "Manrope", sans-serif;
 }
 
+select {
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out);
+}
+
+select:hover {
+    background-color: rgba(0, 97, 224, 0.06);
+}
+
 :host-context(app-reports) select,
 :host-context(app-header) select {
     height: 61px;

@@ -42,6 +42,18 @@ nav {
     justify-content: center;
 }
 
+.avatar {
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.avatar:hover {
+    background-color: rgba(126, 217, 88, 0.16);
+}
+
+.avatar:active {
+    transform: scale(0.94);
+}
+
 .avatar.selected {
     background-color: var(--secondary-color);
     color: var(--dark-color);

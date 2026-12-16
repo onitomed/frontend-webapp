@@ -8,6 +8,7 @@
     --light-color: #f4f4f4;
     --success-color: #5cb85c;
     --error-color: #d9534f;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -384,6 +385,46 @@ a {
     color: var(--dark-color);
 }
 
+/* Button motion: quick tint and lift on hover, press feedback on pointer down */
+.pill, .btn {
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+        box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.pill:not(:disabled):hover, .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 34, 64, 0.12);
+}
+
+.pill:not(:disabled):active, .btn:active {
+    transform: scale(0.97);
+    box-shadow: none;
+    transition-duration: 80ms;
+}
+
+.pill-green:not(:disabled):hover {
+    background-color: #6fcb48;
+}
+
+.pill-blue:not(:disabled):hover {
+    background-color: #0052bf;
+}
+
+.pill-outline:not(:disabled):hover {
+    background-color: rgba(126, 217, 88, 0.16);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(0, 97, 224, 0.45);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pill, .btn, .pill:not(:disabled):hover, .btn:hover, .pill:not(:disabled):active, .btn:active {
+        transform: none;
+    }
+}
+
 
 /* Forms */
 .auth {
@@ -443,6 +484,11 @@ a {
 .auth .switch a {
     color: var(--primary-color);
     font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+.auth .switch a:hover {
+    text-decoration: underline;
 }
 
 .auth .invalid {

@@ -20,6 +20,21 @@
     cursor: pointer;
 }
 
+.drop:hover .plus, .drop.dragging .plus {
+    transform: scale(1.06);
+    background-color: rgba(0, 97, 224, 0.06);
+}
+
+.drop:hover .pill-green {
+    background-color: #6fcb48;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 34, 64, 0.12);
+}
+
+.drop:active .pill-green {
+    transform: scale(0.97);
+}
+
 .drop.dragging {
     outline: 2px solid var(--secondary-color);
 }
@@ -33,6 +48,7 @@
     height: 104px;
     border-radius: 50%;
     border: 1.5px solid var(--primary-color);
+    transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out);
     background: linear-gradient(var(--primary-color), var(--primary-color)) center / 36px 1.5px no-repeat,
         linear-gradient(var(--primary-color), var(--primary-color)) center / 1.5px 36px no-repeat;
 }
