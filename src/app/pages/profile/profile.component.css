@@ -12,6 +12,12 @@ aside {
     gap: 36px;
 }
 
+aside > div {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
 .email, .add-person label, .switch, .status, .error {
     font: 500 18px "Manrope", sans-serif;
     color: var(--dark-color);
