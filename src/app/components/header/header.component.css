@@ -10,6 +10,11 @@ header {
     display: block;
 }
 
+header.logged-out {
+    display: flex;
+    justify-content: space-between;
+}
+
 nav {
     display: flex;
     gap: 56px;
