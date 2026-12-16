@@ -512,7 +512,7 @@ button {
     color: var(--dark-color);
 }
 
-.auth input {
+.auth input, .field input {
     height: 56px;
     border: 1.5px solid #b3c2d4;
     border-radius: 8px;
