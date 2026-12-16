@@ -14,7 +14,7 @@ aside {
 
 .email, .add-person label, .switch, .status, .error {
     font: 500 18px "Manrope", sans-serif;
-    color: var(--muted-color);
+    color: var(--dark-color);
 }
 
 section {

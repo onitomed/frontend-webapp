@@ -46,7 +46,7 @@
 
 .hint {
     font: 500 19px "Manrope", sans-serif;
-    color: var(--muted-color);
+    color: var(--dark-color);
 }
 
 .uploads li {
@@ -83,7 +83,7 @@
 .status {
     width: 90px;
     text-align: right;
-    color: var(--muted-color);
+    color: var(--dark-color);
 }
 
 .status.failed {

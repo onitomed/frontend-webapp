@@ -5,7 +5,6 @@
     --secondary-color: #7ED958;
     --tertiary-color: #5CE1E6;
     --dark-color: #002240;
-    --muted-color: #4a5a6c;
     --light-color: #f4f4f4;
     --success-color: #5cb85c;
     --error-color: #d9534f;
@@ -444,7 +443,7 @@ a {
 .auth .switch {
     text-align: center;
     font: 500 17px "Manrope", sans-serif;
-    color: var(--muted-color);
+    color: var(--dark-color);
 }
 
 .auth .switch a {
