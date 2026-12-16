@@ -55,4 +55,9 @@ export class RegisterComponent implements OnInit {
       }
     );
   }
+
+  goHome(): void {
+    window.location.href = '/#/home'
+    window.location.reload()
+  }
 }

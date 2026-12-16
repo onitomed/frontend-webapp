@@ -1,78 +1,26 @@
-<div>
-    <div class="card">
-      
-      <h2 *ngIf="!isLoggedIn">Login</h2>
-      <form
-        *ngIf="!isLoggedIn"
-        name="form"
-        (ngSubmit)="f.form.valid && onSubmit()"
-        #f="ngForm"
-        novalidate
-      >
-        <div class="form-group" *ngIf="!isLoggedIn">
-          <label for="email"></label>
-          <input
-          placeholder="Email"
-            type="email"
-            class="form-control"
-            name="email"
-            [(ngModel)]="form.email"
-            required
-            #email="ngModel"
-          />
-          <div
-            class="alert alert-danger"
-            role="alert"
-            *ngIf="!isLoggedIn && email.errors && f.submitted"
-          >
-            Email is required!
-            <div *ngIf="!isLoggedIn && email.errors['email']">Valid email is required</div></div>
-        </div>
-        <div class="form-group" *ngIf="!isLoggedIn">
-          <label for="password"></label>
-          <input
-          placeholder="Password"
-            type="password"
-            class="form-control"
-            name="password"
-            [(ngModel)]="form.password"
-            required
-            minlength="6"
-            #password="ngModel"
-          />
-          <div
-            class="alert alert-danger"
-            role="alert"
-            *ngIf="!isLoggedIn && password.errors && f.submitted"
-          >
-            <div *ngIf="password.errors['required']">Password is required</div>
-            <div *ngIf="password.errors['minlength']">
-              Password must be at least 6 characters
-            </div>
-          </div>
-        </div>
-        <div class="form-group flex" *ngIf="!isLoggedIn">
-          <app-button text="Login" type="submit" color="dark blue">
-          </app-button>
-          
-          <app-button text="Sign Up" color = "dark blue" routerLink="/register">
-          </app-button>
-        </div>
-        <div *ngIf="isLoading" class="loader">
-          <app-spinner></app-spinner>
-        </div>
-        <div class="form-group">
-          <div
-            class="alert alert-danger"
-            role="alert"
-            *ngIf="f.submitted && isLoginFailed"
-          >
-            Login failed: {{ errorMessage }}
-          </div>
-        </div>
-      </form>
-      <div class="alert alert-success" *ngIf="isLoggedIn">
-        Welcome to ONITO
-      </div>
-    </div>
-  </div>
+<div class="auth">
+  <h1>All your medical reports in one place</h1>
+
+  <form *ngIf="!isLoggedIn" name="form" (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm" novalidate>
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="form.email" required email #email="ngModel" autocomplete="email">
+      <span class="invalid" *ngIf="email.errors && f.submitted">Enter a valid email</span>
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" [(ngModel)]="form.password" required minlength="6" #password="ngModel" autocomplete="current-password">
+      <span class="invalid" *ngIf="password.errors && f.submitted">
+        {{ password.errors['minlength'] ? 'Password must be at least 6 characters' : 'Enter your password' }}
+      </span>
+    </label>
+
+    <span class="invalid" *ngIf="f.submitted && isLoginFailed">{{ errorMessage }}</span>
+
+    <button class="pill pill-green" type="submit" [disabled]="isLoading">LOG IN</button>
+    <app-spinner *ngIf="isLoading"></app-spinner>
+  </form>
+
+  <p class="switch">New to ONITO? <a routerLink="/register">Sign up</a></p>
+</div>

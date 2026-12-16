@@ -1,102 +1,35 @@
-<div>
-    <div class="card">
-      <h2>Sign Up</h2>
-      <form
-        *ngIf="!isSuccessful"
-        name="form"
-        (ngSubmit)="myForm.form.valid && onSubmit()"
-        #myForm="ngForm"
-        novalidate
-      >
-        <div class="form-group">
-          <label for="name"></label>
-          <input
-          placeholder="Name"
-            type="text"
-            class="form-control"
-            name="name"
-            [(ngModel)]="form.name"
-            required
-            minlength="3"
-            maxlength="20"
-            #username="ngModel"
-          />
-          <div class="alert-danger" *ngIf="username.errors && myForm.submitted">
-            <div *ngIf="username.errors['required']">Username is required</div>
-            <div *ngIf="username.errors['minlength']">
-              Username must be at least 3 characters
-            </div>
-            <div *ngIf="username.errors['maxlength']">
-              Username must be at most 20 characters
-            </div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="email"></label>
-          <input
-          placeholder="Email"
-            type="email"
-            class="form-control"
-            name="email"
-            [(ngModel)]="form.email"
-            required
-            email
-            #email="ngModel"
-          />
-          <div class="alert-danger" *ngIf="email.errors && myForm.submitted">
-            <div *ngIf="email.errors['required']">Email is required</div>
-            <div *ngIf="email.errors['email']">
-              Email must be a valid email address
-            </div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="password"></label>
-          <input
-          placeholder="Password"
-            type="password"
-            class="form-control"
-            name="password"
-            [(ngModel)]="form.password"
-            required
-            minlength="6"
-            #password="ngModel"
-          />
-          <div class="alert-danger" *ngIf="password.errors && myForm.submitted">
-            <div *ngIf="password.errors['required']">Password is required</div>
-            <div *ngIf="password.errors['minlength']">
-              Password must be at least 6 characters
-            </div>
-          </div>
-        </div>
-        <!-- <div class="form-group">
-          <label for="doctor">Healthcare professional ?</label>
-          <input
-          placeholder="doctor"
-            type="checkbox"
-            class="form-control-check"
-            name="doctor"
-            [(ngModel)]="form.doctor"
-            required
-            doctor
-            #doctor="ngModel"
-          />
-        
-        </div> -->
-        <div class="form-group flex">
-          <app-button text="Sign Up" type="submit" color="dark blue" icon=false></app-button>
-          <app-button text="Login" color="dark blue" routerLink="/">
-          </app-button>
-        </div>
-        <div *ngIf="isLoading" class="loader">
-          <app-spinner></app-spinner>
-        </div>
-        <div class="alert alert-warning" *ngIf="myForm.submitted && isSignUpFailed">
-          Signup failed!<br />{{ errorMessage }}
-        </div>
-      </form>
-      <div class="alert alert-success" *ngIf="isSuccessful">
-        Your registration is successful!
-      </div>
-    </div>
-  </div>
+<div class="auth">
+  <h1>All your medical reports in one place</h1>
+
+  <form *ngIf="!isSuccessful" name="form" (ngSubmit)="myForm.form.valid && onSubmit()" #myForm="ngForm" novalidate>
+    <label>
+      Name
+      <input type="text" name="name" [(ngModel)]="form.name" required minlength="3" maxlength="20" #username="ngModel" autocomplete="name">
+      <span class="invalid" *ngIf="username.errors && myForm.submitted">Name must be 3 to 20 characters</span>
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="form.email" required email #email="ngModel" autocomplete="email">
+      <span class="invalid" *ngIf="email.errors && myForm.submitted">Enter a valid email</span>
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" [(ngModel)]="form.password" required minlength="6" #password="ngModel" autocomplete="new-password">
+      <span class="invalid" *ngIf="password.errors && myForm.submitted">Password must be at least 6 characters</span>
+    </label>
+
+    <span class="invalid" *ngIf="myForm.submitted && isSignUpFailed">{{ errorMessage }}</span>
+
+    <button class="pill pill-green" type="submit" [disabled]="isLoading">SIGN UP</button>
+    <app-spinner *ngIf="isLoading"></app-spinner>
+  </form>
+
+  <form *ngIf="isSuccessful">
+    <p class="switch">Your account is ready.</p>
+    <button class="pill pill-green" type="button" (click)="goHome()">CONTINUE</button>
+  </form>
+
+  <p class="switch" *ngIf="!isSuccessful">Already have an account? <a routerLink="/">Log in</a></p>
+</div>

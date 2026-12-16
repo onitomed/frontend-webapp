@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins&display=swap');
  
 :root {
     --primary-color: #0061E0;
@@ -356,6 +356,7 @@ a {
     border: 0;
     font: 600 15px "Poppins", sans-serif;
     letter-spacing: 0.08em;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -389,6 +390,59 @@ a {
     font-size: 14px;
     background-color: #eaf0f8;
     color: var(--primary-color);
+}
+
+/* Forms */
+.auth {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 48px 0 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.auth form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font: 600 16px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.auth input {
+    height: 56px;
+    border: 1.5px solid #b3c2d4;
+    background-color: #fff;
+    padding: 0 18px;
+    font: 500 17px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.auth .pill {
+    width: 100%;
+}
+
+.auth .switch {
+    text-align: center;
+    font: 500 17px "Manrope", sans-serif;
+    color: var(--muted-color);
+}
+
+.auth .switch a {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.auth .invalid {
+    font: 500 15px "Manrope", sans-serif;
+    color: var(--error-color);
 }
 
 h1 {
