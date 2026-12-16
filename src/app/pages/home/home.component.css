@@ -27,7 +27,6 @@
 
 .drop:hover .pill-green {
     background-color: #6fcb48;
-    transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(0, 34, 64, 0.12);
 }
 
