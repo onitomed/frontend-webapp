@@ -31,7 +31,7 @@ section {
 
 .people-header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 14px;
 }
 
@@ -39,7 +39,13 @@ h2 {
     flex-grow: 1;
     font-size: 32px;
     font-weight: 500;
+    line-height: 1.1;
     color: var(--dark-color);
+}
+
+/* Lines the button tops up with the top of the name and People text. */
+.people-header .pill {
+    margin-top: 5px;
 }
 
 .status {
