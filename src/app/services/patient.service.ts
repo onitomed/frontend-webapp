@@ -5,6 +5,7 @@ import { UserService } from './user.service';
 import { Observable } from 'rxjs';
 import { PatientSm } from '../models/Patientsm';
 import { Patient } from '../models/Patient';
+import { Access } from '../models/Access';
 
 const apiUrl = `${environment.apiUrl}/api/patient`
 
@@ -37,6 +38,12 @@ export class PatientService {
   }
   public createInviteLink(): Observable<InviteLink> {
     return this.httpClient.post<InviteLink>(`${apiUrl}/invite`, {}, { responseType: 'json'});
+  }
+  public getGrantedAccess(): Observable<Access[]> {
+    return this.httpClient.get<Access[]>(`${apiUrl}/access`, { responseType: 'json'});
+  }
+  public revokeAccess(access: Access): Observable<object> {
+    return this.httpClient.delete(`${apiUrl}/access/${access.patientId}/${access.userId}`);
   }
   public addNewPatient(name: string): Observable<Patient> {
     return this.httpClient.post<Patient>(`${apiUrl}`, { name: name, dependent: true },{ responseType: 'json'});

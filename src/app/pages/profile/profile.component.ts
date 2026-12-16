@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { User } from 'src/app/models/User';
 import { PatientSm } from 'src/app/models/Patientsm';
+import { Access } from 'src/app/models/Access';
 import { UserService } from 'src/app/services/user.service';
 import { PatientService } from 'src/app/services/patient.service';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
@@ -27,6 +28,9 @@ export class ProfileComponent implements OnInit {
     name: ''
   };
   error = ''
+  grants: Access[] = []
+  revoking?: Access
+  revokeError = ''
 
   constructor(private userService: UserService, private patientService: PatientService,
     private tokenStorageService: TokenStorageService, private router: Router, private clipboard: Clipboard, private titleService: Title) {
@@ -40,6 +44,9 @@ export class ProfileComponent implements OnInit {
     this.patientService.getAllPatients().subscribe((patients) => {
       this.patients = patients
     })
+    this.patientService.getGrantedAccess().subscribe((grants) => {
+      this.grants = grants
+    })
     this.patientService.createInviteLink().subscribe((res) => {
       this.inviteLink = `${window.location.origin}/#/view?token=${res.link}`
       this.inviteExpiry = res.expiresIn.replace('h', ' hours')
@@ -52,6 +59,27 @@ export class ProfileComponent implements OnInit {
 
   invite() {
     this.inviteCopied = this.clipboard.copy(this.inviteLink)
+  }
+
+  get ownsSeveralPatients(): boolean {
+    return new Set(this.grants.map((grant) => grant.patientId)).size > 1
+  }
+
+  revoke() {
+    const access = this.revoking
+    if (!access) {
+      return
+    }
+    this.revokeError = ''
+    this.patientService.revokeAccess(access).subscribe({
+      next: () => {
+        this.grants = this.grants.filter((grant) => grant !== access)
+        this.revoking = undefined
+      },
+      error: (e) => {
+        this.revokeError = e.error?.message ?? 'Could not revoke access'
+      }
+    })
   }
 
   openPatient(patient: PatientSm) {

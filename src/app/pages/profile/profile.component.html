@@ -55,5 +55,28 @@
             </li>
         </ul>
 
+        <h2>Granted Access</h2>
+        <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports.</p>
+        <ul>
+            <li class="person" *ngFor="let grant of grants">
+                <span class="initials">{{ initials(grant.userName) }}</span>
+                <span class="name">
+                    {{ grant.userName }}
+                    <small *ngIf="ownsSeveralPatients">{{ grant.patientName }}'s reports</small>
+                </span>
+                <button class="pill pill-blue" (click)="revoking = grant; revokeError = ''">REVOKE</button>
+            </li>
+        </ul>
     </section>
+</div>
+
+<div class="overlay" *ngIf="revoking" (click)="revoking = undefined">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="revoke-title" (click)="$event.stopPropagation()">
+        <p id="revoke-title">Are you sure you want to revoke access to your medical data from {{ revoking.userName }}?</p>
+        <p class="error" *ngIf="revokeError">{{ revokeError }}</p>
+        <div class="actions">
+            <button class="pill pill-outline" (click)="revoking = undefined">NO</button>
+            <button class="pill pill-blue" (click)="revoke()">YES</button>
+        </div>
+    </div>
 </div>
