@@ -12,6 +12,11 @@ a {
     border-bottom-color: var(--secondary-color);
 }
 
+:host-context(.logged-out) a {
+    font-size: 36px;
+    padding: 0;
+}
+
 a:hover {
     border-bottom-color: var(--secondary-color);
 }
@@ -19,5 +24,9 @@ a:hover {
 @media screen and (max-width: 768px) {
     a {
         font-size: 20px;
+    }
+
+    :host-context(.logged-out) a {
+        font-size: 26px;
     }
 }
