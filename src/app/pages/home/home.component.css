@@ -25,14 +25,6 @@
     background-color: rgba(0, 97, 224, 0.06);
 }
 
-.drop:hover .pill-green {
-    background-color: #6fcb48;
-    box-shadow: 0 6px 16px rgba(0, 34, 64, 0.12);
-}
-
-.drop:active .pill-green {
-    transform: scale(0.97);
-}
 
 .drop.dragging {
     outline: 2px solid var(--secondary-color);
