@@ -37,6 +37,12 @@ label {
     font: 500 16px "Manrope", sans-serif;
 }
 
+:host-context(app-reports) .pill {
+    height: 61px;
+    font: 400 1.2rem "Poppins", sans-serif;
+    letter-spacing: normal;
+}
+
 @media screen and (max-width: 768px) {
     * {
         margin: 0px 10px 0px 0px;
