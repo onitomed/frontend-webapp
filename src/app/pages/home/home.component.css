@@ -142,6 +142,7 @@
 
     .collect {
         display: grid;
+        justify-items: center;
         gap: 12px;
         text-align: center;
     }
