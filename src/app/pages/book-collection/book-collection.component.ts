@@ -58,10 +58,6 @@ export class BookCollectionComponent implements OnInit {
     return this.countries.find((country) => country.name == this.form.phoneCountry) ?? this.countries[0]
   }
 
-  flag(code: string): string {
-    return String.fromCodePoint(...[...code].map((letter) => 0x1F1E6 + letter.charCodeAt(0) - 65))
-  }
-
   get inIndia(): boolean {
     return this.form.country.trim().toLowerCase() == 'india'
   }

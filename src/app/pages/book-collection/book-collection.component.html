@@ -22,17 +22,13 @@
         <label>Email
             <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
         </label>
-        <label>Phone number (optional)
+        <div class="group">
+            <label for="phone">Phone number (optional)</label>
             <span class="phone">
-                <span class="code">
-                    <span aria-hidden="true">{{ flag(phoneCountry.code) }} {{ phoneCountry.dialCode }}</span>
-                    <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
-                        <option *ngFor="let country of countries" [ngValue]="country.name">{{ flag(country.code) }} {{ country.name }} ({{ country.dialCode }})</option>
-                    </select>
-                </span>
-                <input type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
+                <app-country-code [(value)]="form.phoneCountry"></app-country-code>
+                <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
             </span>
-        </label>
+        </div>
 
         <label>Address
             <input type="text" name="line1" [(ngModel)]="form.line1" required maxlength="200" autocomplete="address-line1">

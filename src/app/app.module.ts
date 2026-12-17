@@ -32,6 +32,7 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 import { BookCollectionComponent } from './pages/book-collection/book-collection.component';
 import { OrdersComponent } from './components/orders/orders.component';
+import { CountryCodeComponent } from './components/country-code/country-code.component';
 
 
 
@@ -72,7 +73,8 @@ const appRoutes: Routes = [
         ForgotPasswordComponent,
         ResetPasswordComponent,
         BookCollectionComponent,
-        OrdersComponent
+        OrdersComponent,
+        CountryCodeComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],
