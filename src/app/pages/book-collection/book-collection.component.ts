@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 import { Collection } from 'src/app/models/Collection';
-import { COUNTRIES } from 'src/app/models/Country';
+import { COUNTRIES, Country } from 'src/app/models/Country';
 import { CollectionService } from 'src/app/services/collection.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 
@@ -54,6 +54,14 @@ export class BookCollectionComponent implements OnInit {
     })
   }
 
+  get phoneCountry(): Country {
+    return this.countries.find((country) => country.name == this.form.phoneCountry) ?? this.countries[0]
+  }
+
+  flag(code: string): string {
+    return String.fromCodePoint(...[...code].map((letter) => 0x1F1E6 + letter.charCodeAt(0) - 65))
+  }
+
   get inIndia(): boolean {
     return this.form.country.trim().toLowerCase() == 'india'
   }
@@ -84,11 +92,11 @@ export class BookCollectionComponent implements OnInit {
     this.error = ''
     this.sending = true
     const phone = this.form.phone.replace(/\D/g, '')
-    const dialCode = this.countries.find((country) => country.name == this.form.phoneCountry)?.dialCode
+    const dialCode = this.phoneCountry.dialCode
     this.collectionService.bookCollection({
       name: this.form.name,
       email: this.form.email,
-      phone: phone && dialCode ? `${dialCode} ${phone}` : undefined,
+      phone: phone ? `${dialCode} ${phone}` : undefined,
       address: {
         line1: this.form.line1,
         line2: this.form.line2,
