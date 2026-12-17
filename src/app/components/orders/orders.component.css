@@ -1,24 +1,83 @@
-li {
+ul {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 12px 0;
+    flex-direction: column;
+    gap: 40px;
 }
 
-.what {
-    flex-grow: 1;
-    font-size: 22px;
+li {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.who {
+    font-size: 24px;
     font-weight: 500;
     color: var(--dark-color);
 }
 
-small {
-    display: block;
-    font: 500 16px "Manrope", sans-serif;
+.status {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: rgba(0, 97, 224, 0.1);
+    font: 700 15px "Manrope", sans-serif;
+    color: var(--primary-color);
 }
 
-.status {
-    font: 700 16px "Manrope", sans-serif;
+.status.booked {
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 20px 32px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+dt {
+    font: 700 12px "Manrope", sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--primary-color);
-    white-space: nowrap;
+}
+
+dd {
+    margin: 4px 0 0;
+    font: 500 18px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.actions {
+    display: flex;
+    gap: 14px;
+}
+
+.actions .pill {
+    width: auto;
+}
+
+.error {
+    color: var(--error-color);
+}
+
+@media (max-width: 768px) {
+    dl {
+        grid-template-columns: repeat(2, auto);
+    }
+
+    .actions .pill {
+        flex: 1;
+    }
 }

@@ -1,0 +1,23 @@
+<div class="done" role="status">
+    <h1>
+        <svg class="tick" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19.5" />
+            <path d="M13.5 22.5l6 6 11-12" />
+        </svg>
+        {{ updated ? 'Collection Updated' : 'Collection Initiated' }}
+    </h1>
+    <p class="milestone" *ngIf="!updated">Your paper history is on its way to becoming a digital health record, ready for the medicine of tomorrow.</p>
+
+    <div class="message" *ngIf="!updated">
+        <p>ONITO will email you the payment details for this report collection booking. Please pay using the payment details provided in this email to complete your collection booking.</p>
+        <p *ngIf="booking.method == 'pickup'">Upon payment, ONITO will schedule a suitable pickup time by email.</p>
+        <p *ngIf="booking.method == 'post'">Upon payment, ONITO will email you the address to mail your reports by post or courier. This email may contain other relevant details.</p>
+    </div>
+    <div class="message" *ngIf="updated">
+        <p>ONITO has your new details for this collection.</p>
+    </div>
+
+    <app-orders [orders]="[booking]" (cancelled)="cancelled.emit($event)"></app-orders>
+
+    <a class="pill pill-green home" routerLink="/home">BACK TO HOME</a>
+</div>

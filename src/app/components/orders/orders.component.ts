@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Collection } from 'src/app/models/Collection';
+import { CollectionService } from 'src/app/services/collection.service';
 
 const STATUS_LABELS = {
   booked: 'Booked',
@@ -16,13 +17,35 @@ const STATUS_LABELS = {
 })
 export class OrdersComponent {
   @Input() orders: Collection[] = []
+  @Output() cancelled = new EventEmitter<Collection>()
+  cancelling?: Collection
+  cancelError = ''
+
+  constructor(private collectionService: CollectionService) { }
 
   status(order: Collection): string {
     return STATUS_LABELS[order.status]
   }
 
-  method(order: Collection): string {
-    const method = order.method == 'pickup' ? 'Pickup' : 'Post'
-    return order.returnService ? `${method} and return` : method
+  address(order: Collection): string {
+    const { line1, line2, city, postcode, country } = order.address
+    return [line1, line2, city, postcode, country].filter((part) => part).join(', ')
+  }
+
+  cancel() {
+    const order = this.cancelling
+    if (!order) {
+      return
+    }
+    this.cancelError = ''
+    this.collectionService.cancelCollection(order.id).subscribe({
+      next: () => {
+        this.cancelling = undefined
+        this.cancelled.emit(order)
+      },
+      error: (e) => {
+        this.cancelError = e.error?.message ?? 'Could not cancel this collection'
+      }
+    })
   }
 }

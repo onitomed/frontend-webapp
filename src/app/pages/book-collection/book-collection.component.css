@@ -13,13 +13,13 @@
     }
 }
 
-.auth form, .done, section {
+.auth form, section {
     width: 100%;
     max-width: 640px;
     align-self: center;
 }
 
-.intro, .done {
+.intro {
     display: flex;
     flex-direction: column;
     gap: 16px;

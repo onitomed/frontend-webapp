@@ -1,18 +1,18 @@
 <div class="auth collection">
-    <h1>Book Collection</h1>
+    <app-collection-done *ngIf="booked" [booking]="booked" [updated]="updated" (cancelled)="cancelled($event)"></app-collection-done>
 
-    <div class="intro">
-        <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
-        <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
-        <p *ngIf="patientName && !booked">Reports will be added to {{ patientName }}'s record.</p>
-    </div>
+    <ng-container *ngIf="!booked">
+        <h1>{{ editing ? 'Edit Collection' : 'Book Collection' }}</h1>
 
-    <div class="done" role="status" *ngIf="booked">
-        <h2>Collection initiated</h2>
-        <p>ONITO will email you the payment details for this report collection booking. Please pay using the payment details provided in this email to complete your collection booking.</p>
-        <p *ngIf="booked.method == 'pickup'">Upon payment, ONITO will schedule a suitable pickup time by email.</p>
-        <p *ngIf="booked.method == 'post'">Upon payment, ONITO will email you the address to mail your reports by post or courier. This email may contain other relevant details.</p>
-    </div>
+        <div class="intro" *ngIf="!editing">
+            <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
+            <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
+            <p *ngIf="patientName">Reports will be added to {{ patientName }}'s record.</p>
+        </div>
+        <div class="intro" *ngIf="editing">
+            <p>Change the contact details or address for {{ editing.patientName }}'s collection. To change the method or return service, cancel this collection and book a new one.</p>
+        </div>
+    </ng-container>
 
     <form *ngIf="!booked" (ngSubmit)="onSubmit()" #f="ngForm">
         <label>Name
@@ -53,7 +53,7 @@
             </select>
         </label>
 
-        <fieldset>
+        <fieldset *ngIf="!editing">
             <legend>Method</legend>
             <label class="option" [class.disabled]="!inDelhi">
                 <input type="radio" name="method" value="pickup" [(ngModel)]="form.method" [disabled]="!inDelhi">
@@ -66,18 +66,19 @@
             <p class="note" *ngIf="!inDelhi">Pickup is only available for Delhi pincodes.</p>
         </fieldset>
 
-        <label class="option">
+        <label class="option" *ngIf="!editing">
             <input type="checkbox" name="returnService" [(ngModel)]="form.returnService">
             <span><b>Return service</b>ONITO returns your physical reports to you after scanning.</span>
         </label>
 
+        <p class="note" *ngIf="pickupOutsideDelhi">Pickup is only available for Delhi pincodes. To post your reports instead, cancel this collection and book a new one.</p>
         <p class="price">Price <b>₹{{ price | number }}</b></p>
         <p class="invalid" *ngIf="error">{{ error }}</p>
-        <button class="pill pill-green" type="submit" [disabled]="!f.valid || sending">BOOK COLLECTION</button>
+        <button class="pill pill-green" type="submit" [disabled]="!f.valid || sending || pickupOutsideDelhi">{{ editing ? 'SAVE CHANGES' : 'BOOK COLLECTION' }}</button>
     </form>
 
-    <section *ngIf="bookings.length">
+    <section *ngIf="bookings.length && !booked && !editing">
         <h2>Your bookings</h2>
-        <app-orders [orders]="bookings"></app-orders>
+        <app-orders [orders]="bookings" (cancelled)="cancelled($event)"></app-orders>
     </section>
 </div>

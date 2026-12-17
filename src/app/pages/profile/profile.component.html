@@ -57,7 +57,7 @@
 
         <ng-container *ngIf="orders.length">
             <h2>Orders</h2>
-            <app-orders [orders]="orders"></app-orders>
+            <app-orders [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
         </ng-container>
 
         <h2>Granted Access</h2>

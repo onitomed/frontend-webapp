@@ -1,9 +1,30 @@
 <ul>
     <li *ngFor="let order of orders">
-        <span class="what">
-            {{ order.patientName }}
-            <small>{{ method(order) }} · {{ order.createdAt | date: 'd MMM y' }} · ₹{{ order.price | number }}</small>
-        </span>
-        <span class="status">{{ status(order) }}</span>
+        <div class="top">
+            <span class="who">{{ order.patientName }}</span>
+            <span class="status" [class.booked]="order.status == 'booked'">{{ status(order) }}</span>
+        </div>
+        <dl>
+            <div><dt>Method</dt><dd>{{ order.method == 'pickup' ? 'Pickup in Delhi' : 'Post' }}</dd></div>
+            <div><dt>Return</dt><dd>{{ order.returnService ? 'Yes' : 'No' }}</dd></div>
+            <div><dt>Booked on</dt><dd>{{ order.createdAt | date: 'd MMM y' }}</dd></div>
+            <div><dt>Price</dt><dd>₹{{ order.price | number }}</dd></div>
+            <div class="wide"><dt>Address</dt><dd>{{ address(order) }}</dd></div>
+        </dl>
+        <div class="actions" *ngIf="order.status == 'booked'">
+            <a class="pill pill-outline" routerLink="/collection" [queryParams]="{ edit: order.id }">EDIT</a>
+            <button class="pill pill-blue" (click)="cancelling = order; cancelError = ''">CANCEL</button>
+        </div>
     </li>
 </ul>
+
+<div class="overlay" *ngIf="cancelling" (click)="cancelling = undefined">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="cancel-title" (click)="$event.stopPropagation()">
+        <p id="cancel-title">Are you sure you want to cancel this collection for {{ cancelling.patientName }}?</p>
+        <p class="error" *ngIf="cancelError">{{ cancelError }}</p>
+        <div class="actions">
+            <button class="pill pill-outline" (click)="cancelling = undefined">NO</button>
+            <button class="pill pill-blue" (click)="cancel()">YES</button>
+        </div>
+    </div>
+</div>

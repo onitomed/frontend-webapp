@@ -1,0 +1,100 @@
+:host {
+    display: block;
+}
+
+.done {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: rise 480ms var(--ease-out);
+}
+
+h1 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: var(--primary-color);
+}
+
+.tick {
+    flex-shrink: 0;
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tick circle {
+    stroke: var(--secondary-color);
+    stroke-dasharray: 123;
+    animation: draw 700ms var(--ease-out) both;
+}
+
+.tick path {
+    stroke: var(--primary-color);
+    stroke-dasharray: 30;
+    animation: draw 360ms 520ms var(--ease-out) both;
+}
+
+.milestone {
+    text-align: center;
+    font: 500 20px "Manrope", sans-serif;
+    line-height: 1.5;
+    color: var(--dark-color);
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font: 500 18px "Manrope", sans-serif;
+    line-height: 1.5;
+    color: var(--dark-color);
+}
+
+.milestone, .message, app-orders {
+    width: 100%;
+    max-width: 640px;
+    align-self: center;
+}
+
+.done .home {
+    width: auto;
+    align-self: center;
+}
+
+@keyframes draw {
+    from { stroke-dashoffset: var(--length, 123); }
+    to { stroke-dashoffset: 0; }
+}
+
+.tick path {
+    --length: 30;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .done, .tick circle, .tick path {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        gap: 12px;
+    }
+
+    .tick {
+        width: 32px;
+        height: 32px;
+    }
+
+    .milestone {
+        font-size: 18px;
+    }
+}

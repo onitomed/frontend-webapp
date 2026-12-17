@@ -64,6 +64,10 @@ export class ProfileComponent implements OnInit {
     return name.split(' ').map((word) => word.charAt(0)).join('').slice(0, 2).toUpperCase()
   }
 
+  orderCancelled(order: Collection) {
+    this.orders = this.orders.filter((item) => item.id != order.id)
+  }
+
   invite() {
     this.inviteCopied = this.clipboard.copy(this.inviteLink)
   }
