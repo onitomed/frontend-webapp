@@ -516,16 +516,12 @@ button {
 
 .auth input, .auth select, .field input {
     height: 56px;
-    border: 1.5px solid #b9d3f6;
+    border: 1.5px solid var(--primary-color);
     border-radius: 8px;
     background-color: #fff;
     padding: 0 18px;
     font: 500 18px "Manrope", sans-serif;
     color: var(--dark-color);
-}
-
-.collection input:not([type=radio], [type=checkbox]), .collection select {
-    border-color: var(--primary-color);
 }
 
 .auth input:not([type=radio], [type=checkbox]):focus, .auth select:focus, .field input:focus {
