@@ -15,8 +15,6 @@ export class OrdersComponent {
   @Input() orders: Collection[] = []
   @Output() cancelled = new EventEmitter<Collection>()
   cancelling?: Collection
-  steps = STATUS_LABELS
-  innerLength = 2 * Math.PI * 11.5
   cancelError = ''
 
   constructor(private collectionService: CollectionService) { }

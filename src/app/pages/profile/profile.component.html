@@ -61,7 +61,7 @@
         </ng-container>
 
         <h2>Granted Access</h2>
-        <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports.</p>
+        <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports</p>
         <ul>
             <li class="person" *ngFor="let grant of grants">
                 <span class="initials">{{ initials(grant.userName) }}</span>

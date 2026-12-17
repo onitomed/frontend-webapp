@@ -27,7 +27,7 @@ const REGIONS: Region[] = [
     keywords: 'arthritis rheumatoid autoimmune joint immune synovium',
     tools: [{
       name: 'AITP',
-      summary: 'Autoimmune treatment planner for rheumatoid arthritis.',
+      summary: 'Autoimmune treatment planner for rheumatoid arthritis',
       route: '/aitp',
       refs: [
         { label: 'RA Atlas CITEseq repository', url: 'https://github.com/Immunogenomics/RA_Atlas_CITEseq/' },
@@ -53,7 +53,7 @@ const REGIONS: Region[] = [
     keywords: 'heart cardiac ecg ekg structural heart disease',
     tools: [{
       name: 'EchoNext',
-      summary: 'Reads 12-lead ECGs for structural heart disease.',
+      summary: 'Reads 12-lead ECGs for structural heart disease',
       details: 'Developed by Pierre Elias at Columbia University, New York, United States.',
       refs: [
         { label: 'EchoNext paper', url: 'https://doi.org/10.1038/s41586-025-09227-0' },
@@ -91,7 +91,7 @@ const REGIONS: Region[] = [
     tools: [
       {
         name: 'Precision AMR',
-        summary: 'Tackles antimicrobial resistance with pathogen sequencing and drug susceptibility.',
+        summary: 'Tackles antimicrobial resistance with pathogen sequencing and drug susceptibility',
         details: 'Identifies resistant pathogens and logs the sequences of new ones. Designed by Shaikh Mohammad Omar Faruk.',
         refs: [{ label: 'Shaikh Mohammad Omar Faruk', url: 'https://connects.catalyst.harvard.edu/Profiles/display/Person/200563' }]
       },

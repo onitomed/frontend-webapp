@@ -34,6 +34,7 @@ import { BookCollectionComponent } from './pages/book-collection/book-collection
 import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
 import { RecordRingComponent } from './components/record-ring/record-ring.component';
+import { JourneyComponent } from './components/journey/journey.component';
 
 
 
@@ -76,7 +77,8 @@ const appRoutes: Routes = [
         BookCollectionComponent,
         OrdersComponent,
         CollectionDoneComponent,
-        RecordRingComponent
+        RecordRingComponent,
+        JourneyComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes, { enableViewTransitions: true }), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],

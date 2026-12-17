@@ -7,10 +7,10 @@
         <div class="intro" *ngIf="!editing">
             <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
             <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
-            <p *ngIf="patientName">Reports will be added to {{ patientName }}'s record.</p>
+            <p *ngIf="patientName">Reports will be added to {{ patientName }}'s record</p>
         </div>
         <div class="intro" *ngIf="editing">
-            <p>Change the contact details or address for {{ editing.patientName }}'s collection. To change the method or return service, cancel this collection and book a new one.</p>
+            <p>Change the contact details{{ isPickup ? ' or address' : '' }} for {{ editing.patientName }}'s collection. To change the method or return service, cancel this collection and book a new one.</p>
         </div>
     </ng-container>
 
@@ -37,43 +37,47 @@
             </div>
         </div>
 
-        <label>Address
-            <input type="text" name="line1" [(ngModel)]="form.line1" required maxlength="200" autocomplete="address-line1">
-        </label>
-        <label>Address line 2 (optional)
-            <input type="text" name="line2" [(ngModel)]="form.line2" maxlength="200" autocomplete="address-line2">
-        </label>
-        <label>City
-            <input type="text" name="city" [(ngModel)]="form.city" required maxlength="100" autocomplete="address-level2">
-        </label>
-        <label>{{ inIndia ? 'Pincode' : 'Postcode' }}
-            <input type="text" name="postcode" [(ngModel)]="form.postcode" (ngModelChange)="addressChanged()" required pattern="[A-Za-z0-9 \-]{3,12}" autocomplete="postal-code">
-        </label>
-        <label>Country
-            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
-                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
-            </select>
-        </label>
-
         <fieldset *ngIf="!editing">
             <legend>Method</legend>
-            <label class="option" [class.disabled]="!inDelhi">
-                <input type="radio" name="method" value="pickup" [(ngModel)]="form.method" [attr.disabled]="inDelhi ? null : true">
-                <span><b>Pickup in Delhi</b>ONITO collects your reports from your address.</span>
+            <label class="option">
+                <input type="radio" name="method" value="pickup" [(ngModel)]="form.method">
+                <span><b>Pickup in Delhi</b>ONITO collects your reports from your address</span>
             </label>
             <label class="option">
                 <input type="radio" name="method" value="post" [(ngModel)]="form.method">
                 <span><b>Post</b>You mail your reports to ONITO by post or courier.</span>
             </label>
-            <p class="note" *ngIf="!inDelhi">Pickup is only available for Delhi pincodes.</p>
         </fieldset>
+
+        <ng-container *ngIf="isPickup">
+            <label>Address
+                <input type="text" name="line1" [(ngModel)]="form.line1" required maxlength="200" autocomplete="address-line1">
+            </label>
+            <label>Address line 2 (optional)
+                <input type="text" name="line2" [(ngModel)]="form.line2" maxlength="200" autocomplete="address-line2">
+            </label>
+            <div class="pair">
+                <label>City
+                    <input type="text" name="city" [(ngModel)]="form.city" required maxlength="100" autocomplete="address-level2">
+                </label>
+                <label>Pincode
+                    <input type="text" name="postcode" [(ngModel)]="form.postcode" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="postal-code">
+                </label>
+            </div>
+            <p class="note" *ngIf="pickupOutsideDelhi">Pickup is only available for Delhi pincodes</p>
+        </ng-container>
+
+        <label *ngIf="!isPickup">Sending from
+            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
+                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+            </select>
+        </label>
 
         <label class="option" *ngIf="!editing">
             <input type="checkbox" name="returnService" [(ngModel)]="form.returnService">
-            <span><b>Return service</b>ONITO returns your physical reports to you after scanning.</span>
+            <span><b>Return service</b>ONITO returns your physical reports to you after scanning</span>
         </label>
 
-        <p class="note" *ngIf="pickupOutsideDelhi">Pickup is only available for Delhi pincodes. To post your reports instead, cancel this collection and book a new one.</p>
         <div class="price">
             <small>Goods &amp; Services Tax</small><small class="inclusive">Inclusive</small>
             <span>Price</span><b>₹{{ price | number }}</b>

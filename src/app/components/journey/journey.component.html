@@ -1,0 +1,12 @@
+<div role="img" [attr.aria-label]="'Status: ' + steps[current]">
+    <span class="line"><b [style.width.%]="current / (steps.length - 1) * 100"></b></span>
+    <span class="step" *ngFor="let step of steps; let i = index" [class.done]="i < current" [class.now]="i == current">
+        <i></i>{{ step }}
+    </span>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="outer" cx="24" cy="24" r="20" />
+        <circle class="inner-track" cx="24" cy="24" r="11.5" />
+        <circle class="inner" cx="24" cy="24" r="11.5" [attr.stroke-dasharray]="innerLength"
+            [style.stroke-dashoffset]="innerLength * (1 - (current + 1) / steps.length)" />
+    </svg>
+</div>

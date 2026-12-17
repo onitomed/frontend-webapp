@@ -32,7 +32,7 @@ export class BookCollectionComponent implements OnInit {
     city: '',
     postcode: '',
     country: 'India',
-    method: 'post' as 'pickup' | 'post',
+    method: 'pickup' as 'pickup' | 'post',
     returnService: false
   }
   bookings: Collection[] = []
@@ -63,7 +63,7 @@ export class BookCollectionComponent implements OnInit {
       if (id) {
         this.collectionService.getCollection(id).subscribe({
           next: (booking) => this.edit(booking),
-          error: () => this.error = 'This collection could not be found.'
+          error: () => this.error = 'This collection could not be found'
         })
       }
     })
@@ -79,10 +79,10 @@ export class BookCollectionComponent implements OnInit {
       email: booking.email,
       phoneCountry: (dialMatches.find((country) => country.name == booking.address.country) ?? dialMatches[0] ?? this.phoneCountry).name,
       phone: phone[1] ?? '',
-      line1: booking.address.line1,
+      line1: booking.address.line1 ?? '',
       line2: booking.address.line2 ?? '',
-      city: booking.address.city,
-      postcode: booking.address.postcode,
+      city: booking.address.city ?? '',
+      postcode: booking.address.postcode ?? '',
       country: booking.address.country,
       method: booking.method,
       returnService: booking.returnService
@@ -103,33 +103,26 @@ export class BookCollectionComponent implements OnInit {
     return `assets/flags/${code.toLowerCase()}.png`
   }
 
-  get inIndia(): boolean {
-    return this.form.country.trim().toLowerCase() == 'india'
+  get isPickup(): boolean {
+    return (this.editing?.method ?? this.form.method) == 'pickup'
   }
 
-  get inDelhi(): boolean {
-    return this.inIndia && /^1100(0[1-9]|[1-9]\d)$/.test(this.form.postcode.trim())
+  get inIndia(): boolean {
+    return this.isPickup || this.form.country.trim().toLowerCase() == 'india'
+  }
+
+  get pickupOutsideDelhi(): boolean {
+    return this.isPickup && /^\d{6}$/.test(this.form.postcode.trim()) && !/^1100(0[1-9]|[1-9]\d)$/.test(this.form.postcode.trim())
   }
 
   get price(): number {
-    const prices = this.form.method == 'pickup' ? PRICES.pickup : this.inIndia ? PRICES.india : PRICES.international
+    const prices = this.isPickup ? PRICES.pickup : this.inIndia ? PRICES.india : PRICES.international
     return prices[this.form.returnService ? 1 : 0]
   }
 
   countryChanged() {
     if (!this.form.phone) {
       this.form.phoneCountry = this.form.country
-    }
-    this.addressChanged()
-  }
-
-  get pickupOutsideDelhi(): boolean {
-    return !!this.editing && this.editing.method == 'pickup' && !this.inDelhi
-  }
-
-  addressChanged() {
-    if (!this.editing && !this.inDelhi && this.form.method == 'pickup') {
-      this.form.method = 'post'
     }
   }
 
@@ -141,13 +134,9 @@ export class BookCollectionComponent implements OnInit {
       name: this.form.name,
       email: this.form.email,
       phone: phone ? `${this.phoneCountry.dialCode} ${phone}` : undefined,
-      address: {
-        line1: this.form.line1,
-        line2: this.form.line2,
-        city: this.form.city,
-        postcode: this.form.postcode,
-        country: this.form.country
-      }
+      address: this.isPickup
+        ? { line1: this.form.line1, line2: this.form.line2, city: this.form.city, postcode: this.form.postcode, country: 'India' }
+        : { country: this.form.country }
     }
     const request = this.editing
       ? this.collectionService.updateCollection(this.editing.id, details)

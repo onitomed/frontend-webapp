@@ -4,17 +4,15 @@
             <circle cx="22" cy="22" r="19.5" />
             <path d="M13.5 22.5l6 6 11-12" />
         </svg>
-        {{ updated ? 'Collection Updated' : 'Collection Initiated' }}
+        {{ updated ? 'Collection Details Updated' : 'Collection Initiated' }}
     </h1>
     <p class="milestone" *ngIf="!updated">Your medical history is becoming an <span>ONITO health record</span><br class="break"> ready for the medicine of tomorrow.</p>
 
     <div class="message" *ngIf="!updated">
-        <p>ONITO will email you the payment details for this report collection booking. Please pay using the payment details provided in this email to complete your collection booking.</p>
+        <p>ONITO will email you the payment details for this report collection booking.</p>
+        <p>Please pay using the payment details provided in this email to complete your collection booking.</p>
         <p *ngIf="booking.method == 'pickup'">Upon payment, ONITO will schedule a suitable pickup time by email.</p>
         <p *ngIf="booking.method == 'post'">Upon payment, ONITO will email you the address to mail your reports by post or courier. This email may contain other relevant details.</p>
-    </div>
-    <div class="message" *ngIf="updated">
-        <p>ONITO has your new details for this collection.</p>
     </div>
 
     <app-orders [orders]="[booking]" (cancelled)="cancelled.emit($event)"></app-orders>

@@ -1,29 +1,27 @@
 <ul>
     <li *ngFor="let order of sorted">
         <span class="who">{{ order.patientName }}</span>
-        <div class="journey" role="img" [attr.aria-label]="'Status: ' + status(order)">
-            <span class="line"><b [style.width.%]="stepIndex(order) / (steps.length - 1) * 100"></b></span>
-            <span class="step" *ngFor="let step of steps; let i = index" [class.done]="i < stepIndex(order)" [class.now]="i == stepIndex(order)">
-                <i></i>{{ step }}
-            </span>
-            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-                <circle class="outer" cx="24" cy="24" r="20" />
-                <circle class="inner-track" cx="24" cy="24" r="11.5" />
-                <circle class="inner" cx="24" cy="24" r="11.5" [attr.stroke-dasharray]="innerLength"
-                    [style.stroke-dashoffset]="innerLength * (1 - (stepIndex(order) + 1) / steps.length)" />
-            </svg>
-        </div>
         <dl>
             <div><dt>Method</dt><dd>{{ order.method == 'pickup' ? 'Pickup in Delhi' : 'Post' }}</dd></div>
             <div><dt>Return</dt><dd>{{ order.returnService ? 'Yes' : 'No' }}</dd></div>
             <div><dt>Booked on</dt><dd>{{ order.createdAt | date: 'd MMM y' }}</dd></div>
             <div><dt>Price</dt><dd>₹{{ order.price | number }}</dd></div>
-            <div class="wide"><dt>Address</dt><dd>{{ address(order) }}</dd></div>
         </dl>
-        <div class="actions" *ngIf="order.status == 'booked'">
-            <a class="pill pill-outline" routerLink="/collection" [queryParams]="{ edit: order.id }">EDIT</a>
-            <button class="pill pill-blue" (click)="cancelling = order; cancelError = ''">CANCEL</button>
+        <div class="end">
+            <ng-container *ngIf="order.status == 'booked'">
+                <a class="icon edit" routerLink="/collection" [queryParams]="{ edit: order.id }" aria-label="Edit collection" title="Edit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+                </a>
+                <button class="icon cancel" (click)="cancelling = order; cancelError = ''" aria-label="Cancel collection" title="Cancel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+            </ng-container>
+            <span class="status" [class.booked]="order.status == 'booked'">{{ status(order) }}</span>
         </div>
+        <dl class="address" *ngIf="order.method == 'pickup' && order.address.line1">
+            <dt>Address</dt><dd>{{ address(order) }}</dd>
+        </dl>
+        <app-journey class="journey" [status]="order.status"></app-journey>
     </li>
 </ul>
 
