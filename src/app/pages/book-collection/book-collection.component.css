@@ -56,7 +56,7 @@ h2 {
     align-items: center;
     gap: 12px;
     padding: 0 14px;
-    border: 1.5px solid var(--primary-color);
+    border: 1.5px solid #b3c2d4;
     border-radius: 8px;
     background-color: #fff;
     font: 500 18px "Manrope", sans-serif;

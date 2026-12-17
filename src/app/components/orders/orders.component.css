@@ -45,7 +45,11 @@ dl.address {
     grid-area: end;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
+}
+
+.status {
+    margin-right: 8px;
 }
 
 .icon {

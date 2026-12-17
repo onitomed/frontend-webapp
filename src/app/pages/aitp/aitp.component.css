@@ -36,7 +36,7 @@ select{
   text-align: center;
   
   border-radius: 10px;
-  border: 1px solid var(--primary-color);
+  border: 1px solid #b3c2d4;
   margin: 10px;
   width: 200px;
   
