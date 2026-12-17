@@ -4,6 +4,7 @@
     <div class="intro">
         <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
         <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
+        <p *ngIf="patientName && !booked">Reports will be added to {{ patientName }}'s record.</p>
     </div>
 
     <div class="done" role="status" *ngIf="booked">
@@ -14,8 +15,6 @@
     </div>
 
     <form *ngIf="!booked" (ngSubmit)="onSubmit()" #f="ngForm">
-        <p class="for" *ngIf="patientName">Reports will be added to {{ patientName }}'s record.</p>
-
         <label>Name
             <input type="text" name="name" [(ngModel)]="form.name" required maxlength="100" autocomplete="name">
         </label>

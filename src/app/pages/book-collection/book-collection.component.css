@@ -24,7 +24,7 @@ h2 {
     color: var(--dark-color);
 }
 
-.for, .note, .option span {
+.note, .option span {
     font: 500 16px "Manrope", sans-serif;
     color: var(--dark-color);
 }
