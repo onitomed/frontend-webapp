@@ -51,18 +51,7 @@ select:hover {
 }
 
 :host-context(app-reports) select,
-:host-context(app-header) select {
-    height: 61px;
-    margin: 0;
-    padding: 0 16px;
-    field-sizing: content;
-    border-radius: 999px;
-    border: 1px solid var(--primary-color);
-    background-color: #fff;
-    font: 400 1.2rem "Poppins", sans-serif;
-    letter-spacing: normal;
-}
-
+:host-context(app-header) select,
 :host(.title-select) select {
     height: auto;
     margin: 0;
@@ -72,9 +61,35 @@ select:hover {
     border-radius: 0;
     background-color: transparent;
     color: var(--primary-color);
+    letter-spacing: normal;
+    field-sizing: content;
+    box-shadow: none;
+    transform: none;
+    transition: border-color 180ms var(--ease-out);
+}
+
+:host-context(app-reports) select,
+:host-context(app-header) select {
+    font: 400 1.2rem "Poppins", sans-serif;
+}
+
+:host(.title-select) select {
     font: inherit;
     letter-spacing: inherit;
-    field-sizing: content;
+}
+
+:host-context(app-reports) select:hover,
+:host-context(app-header) select:hover,
+:host(.title-select) select:hover {
+    background-color: transparent;
+    border-bottom-color: var(--primary-color);
+    box-shadow: none;
+}
+
+:host-context(app-reports) select:active,
+:host-context(app-header) select:active,
+:host(.title-select) select:active {
+    transform: none;
 }
 
 @media screen and (max-width: 768px) {
@@ -83,6 +98,9 @@ select:hover {
     }
     label {
         
+        font-size: 1.4rem;
+    }
+    :host-context(app-reports) select {
         font-size: 1.4rem;
     }
 }
