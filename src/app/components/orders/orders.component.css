@@ -14,6 +14,7 @@ li {
 
 .who {
     grid-area: who;
+    transform: translateY(1.5px);
     font-size: 24px;
     font-weight: 500;
     color: var(--dark-color);
@@ -132,6 +133,10 @@ dd {
 @media (max-width: 768px) {
     li {
         gap: 16px;
+    }
+
+    .who {
+        transform: none;
     }
 
     dl {
