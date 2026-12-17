@@ -523,6 +523,11 @@ button {
     color: var(--dark-color);
 }
 
+.auth input:not([type=radio], [type=checkbox]):focus, .auth select:focus, .field input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
 .auth .pill {
     width: 100%;
 }
