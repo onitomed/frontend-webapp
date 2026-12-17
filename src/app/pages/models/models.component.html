@@ -1,128 +1,25 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<div class="container">
-<h1 class="title">Precision Medicine Tools</h1>
-    <div class="model"><div class="mtitle">
-        <h2 class="model-title">
-            AITP
-        </h2>
-        <a routerLink='/aitp'><app-button text="Open" color="dark blue"></app-button></a></div>
-            <div class="model-info">
-            <p>Autoimmune Treatment Planner for rheumatoid arthritis</p><br>
-            <p>Refs: [1. <a href='https://github.com/Immunogenomics/RA_Atlas_CITEseq/'>RA Atlas CITEseq repository</a>,     2. <a href='https://immunogenomics.io/ampra2/'>Immunogenomics Cell-Gene Cluster</a>]</p>
-            
+<div class="tools">
+    <h1>Precision Medicine Tools</h1>
+
+    <input class="search" type="search" [(ngModel)]="query" placeholder="Search by body part, condition or tool" aria-label="Search tools">
+
+    <div class="land">
+        <section *ngFor="let region of regions" [class.lit]="available(region)">
+            <h2>{{ region.name }}<span class="glow" *ngIf="available(region)" aria-hidden="true"></span></h2>
+            <div class="tool" *ngFor="let tool of region.tools">
+                <h3>{{ tool.name }}</h3>
+                <p>{{ tool.summary }}</p>
+                <a *ngIf="tool.route" class="pill pill-blue" [routerLink]="tool.route">OPEN</a>
+                <a *ngIf="tool.url" class="pill pill-blue" [href]="tool.url">OPEN</a>
+                <span *ngIf="!tool.route && !tool.url" class="soon">In development</span>
+                <details *ngIf="tool.details || tool.refs.length">
+                    <summary>Details</summary>
+                    <p *ngIf="tool.details">{{ tool.details }}</p>
+                    <a *ngFor="let ref of tool.refs" [href]="ref.url">{{ ref.label }}</a>
+                </details>
             </div>
+        </section>
     </div>
-    <div class="model"><div class="mtitle">
-        <h2 class="model-title">
-            OnCo
-        </h2>
-        <a href="https://onco.cc/"><app-button text="Open" color="dark blue"></app-button></a></div>
-            <div class="model-info">
-            <p>Cancer information website lists cancers by type, approved treatments, new biotechnologies, clinical trials and more</p><br>
-            <p>Refs: [1. <a href='https://github.com/judegomila/OnCo'>OnCo repository</a>,     2. <a href='https://judegomila.com/'>Jude Gomila</a>]</p>
-            
-            </div>
-    </div>
-    <div class="model">
-        <h2 class="model-title">
-            EchoNext
-        </h2>
-        
-        <div class="model-info">
 
-            <p>ECG reader for Structural Heart Disease</p><br>
-            <p>Refs: [1. <a href='https://doi.org/10.1038/s41586-025-09227-0'>EchoNext paper</a>, 2. <a href='https://github.com/PierreElias/IntroECG'>EchoNext repository</a>]</p><br>
-            <p>
-                Diagnoses structural heart disease from 12-lead ECG. Developed by <a href='https://www.columbiacardiology.org/profile/pierre-elias-md'>Pierre Elias</a> at Columbia University, New York, United States.
-            </p>
-
-        </div>
-    </div>
-    <div class="model">
-        <h2 class="model-title">
-            HumanGEO
-        </h2>
-
-        <div class="model-info">
-
-            <p>Metabolic digital twin</p><br>
-            <p>Refs: [1. <a href='https://github.com/matrixdex/diabetessubtype/tree/main'>HumanGEMlib repository</a>, 2. <a href='https://matrixdex.github.io/researchdex/subtypesoftype2diabetesfromgeneticknockoutsinhumangemgenomescalemodelshow5signaturemetabolicstates.html'>Application Note</a>]</p><br>
-            <p>
-                Digital software models liver, stomach, gastric, and intestinal health; collectively called metabolic health. Input data are kidney function test (KFT), liver function test (LFT), complete blood count (CBC), Hb1Ac level, insulin level, and urine routine reports. Trained to model metabolism over time on real patient data, HumanGEO latent representation holds mechanistic insight into metabolic dysregulation, liver fat deposition, pancreatic failure and digestive hormone dysregulation. Powered by HumanGEMlib Python library. Made by CTO Noorul Ali.
-            </p>
-
-        </div>
-
-        
-    </div>
-    
-    <div class="model">
-        <h2 class="model-title">
-            PPBag
-        </h2>
-
-        <div class="model-info">
-
-            <p>Smart Urine Bag</p><br>
-            <p>Refs: [1. <a href='https://www.instagram.com/reel/DK--rN6onX-/?utm_source=ig_web_copy_link'>Early prototype video</a>]</p><br>
-            <p>
-                Smart urine bag for automated urine measurement and diagnostics. Gauge urine volume. Paper-based urine test. Digital report data in 1 hour. Bluetooth/WiFi connectivity.
-            </p>
-
-        </div>
-    </div>
-    <div class="model">
-        <h2 class="model-title">
-            STDinfo
-        </h2>
-
-        <div class="model-info">
-
-            <p>AIDS Risk Quantifier</p><br>
-            <p>Refs: [1. <a href='https://matrixdex.github.io/researchdex/stdinfosecuremultipartycomputationtoinfertransmissionriskfrom2sexuallytransmitteddiseasesstdstestreports.html'>Application Note</a>, 2. <a href='https://github.com/alinoorul/stdinfo'>STDinfo repository</a>]
-            </p><br>
-            <p>
-                Software plugin to determine transmission risk of sexually transmitted diseases (STD) between 2 persons without sharing medical reports. Cryptographically secure to hide sensitive patient data. Made by CTO Noorul Ali.
-            </p>
-
-        </div>
-
-        
-    </div>
-    <div class="model">
-        <h2 class="model-title">
-            Precision AMR
-        </h2>
-
-        <div class="model-info">
-
-            
-            <!-- <p>Refs: [1. <a href='https://www.instagram.com/reel/DK--rN6onX-/?utm_source=ig_web_copy_link'>Early prototype video</a>]</p><br> -->
-            <p>
-                Tackle antimicrobial resistance (AMR) with pathogen sequencing, antimicrobial susceptibility and resistance drug identification and sequence logging of novel resistant pathogens. Designed by <a href='https://connects.catalyst.harvard.edu/Profiles/display/Person/200563'>Shaikh Mohammad Omar Faruk</a>.
-            </p>
-
-        </div>
-    </div>
-    <div class="model">
-        <h2 class="model-title">
-            Patient Similarity Search
-        </h2>
-        <div class="model-info">
-           <p>Horizontal vector search on longitudinal health records. Search similar patients, treatments, eligible clinical trials, and outcomes.</p> 
-            <!-- Patient Similarity Search is an algorithm to increase medical experience of doctors by tapping into the vast repository of longitudinal patient records on ONITO. This algorithm finds similar patients based on disease, age, sex and other biologically relevant traits. Treatments and treatment outcomes of these patients are ranked by this algorithm to recommend effective treatment for new patients. This tool is useful for complex medical cases for whom doctors lack medical experience. Coming soon. -->
-        </div>
-    </div>
-    <!-- <div class="model">
-        <h2 class="model-title">
-            HOMEPAGE
-        </h2>
-        <p class="model-info">
-            ONITO was founded in Delhi, India by <a href='https://www.linkedin.com/in/noorulali'>Noorul Ali</a> and <a href='https://www.linkedin.com/in/ahmedhasanali'>Ahmed Hasan Ali</a> in 2021. Currently, Noorul Ali serves as CEO and CTO of ONITO.
-            
-        </p>
-        
-    </div> -->
-    
-
+    <p class="none" *ngIf="!regions.length">No tools match “{{ query }}”.</p>
 </div>

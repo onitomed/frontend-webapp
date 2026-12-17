@@ -1,0 +1,6 @@
+<svg viewBox="0 0 56 56" aria-hidden="true">
+    <circle class="track" cx="28" cy="28" r="26.5" />
+    <circle class="fill" cx="28" cy="28" r="26.5" [attr.stroke-dasharray]="circumference"
+        [style.stroke-dashoffset]="circumference * (1 - fill)" />
+    <text x="28" y="33.5" text-anchor="middle">{{ initials }}</text>
+</svg>

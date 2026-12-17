@@ -2,12 +2,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Collection } from 'src/app/models/Collection';
 import { CollectionService } from 'src/app/services/collection.service';
 
-const STATUS_LABELS = {
-  booked: 'Booked',
-  in_transit: 'In transit',
-  digitizing: 'Digitizing',
-  completed: 'Completed'
-}
+const STATUSES = ['booked', 'in_transit', 'digitizing', 'completed']
+const STATUS_LABELS = ['Booked', 'In transit', 'Digitizing', 'Completed']
 
 @Component({
     selector: 'app-orders',
@@ -19,6 +15,8 @@ export class OrdersComponent {
   @Input() orders: Collection[] = []
   @Output() cancelled = new EventEmitter<Collection>()
   cancelling?: Collection
+  steps = STATUS_LABELS
+  innerLength = 2 * Math.PI * 11.5
   cancelError = ''
 
   constructor(private collectionService: CollectionService) { }
@@ -28,8 +26,12 @@ export class OrdersComponent {
     return [...this.orders].sort((a, b) => completed(a) - completed(b) || b.createdAt.localeCompare(a.createdAt))
   }
 
+  stepIndex(order: Collection): number {
+    return STATUSES.indexOf(order.status)
+  }
+
   status(order: Collection): string {
-    return STATUS_LABELS[order.status]
+    return STATUS_LABELS[this.stepIndex(order)]
   }
 
   address(order: Collection): string {

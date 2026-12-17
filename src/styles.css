@@ -614,3 +614,50 @@ body { margin: 0; }
         display: none;
     }
 }
+
+/* Pages grow from the button that opened them and shrink back into it on the way back */
+app-header header {
+    view-transition-name: site-header;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+        animation: none;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-grow 460ms var(--ease-out) both;
+    }
+
+    .vt-back::view-transition-new(root) {
+        animation: none;
+    }
+
+    .vt-back::view-transition-old(root) {
+        z-index: 1;
+        animation: page-shrink 380ms var(--ease-out) both;
+    }
+}
+
+@keyframes page-grow {
+    from {
+        clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+        clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+}
+
+@keyframes page-shrink {
+    from {
+        clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+        clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+}

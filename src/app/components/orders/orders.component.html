@@ -1,8 +1,17 @@
 <ul>
     <li *ngFor="let order of sorted">
-        <div class="top">
-            <span class="who">{{ order.patientName }}</span>
-            <span class="status" [class.booked]="order.status == 'booked'">{{ status(order) }}</span>
+        <span class="who">{{ order.patientName }}</span>
+        <div class="journey" role="img" [attr.aria-label]="'Status: ' + status(order)">
+            <span class="line"><b [style.width.%]="stepIndex(order) / (steps.length - 1) * 100"></b></span>
+            <span class="step" *ngFor="let step of steps; let i = index" [class.done]="i < stepIndex(order)" [class.now]="i == stepIndex(order)">
+                <i></i>{{ step }}
+            </span>
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="outer" cx="24" cy="24" r="20" />
+                <circle class="inner-track" cx="24" cy="24" r="11.5" />
+                <circle class="inner" cx="24" cy="24" r="11.5" [attr.stroke-dasharray]="innerLength"
+                    [style.stroke-dashoffset]="innerLength * (1 - (stepIndex(order) + 1) / steps.length)" />
+            </svg>
         </div>
         <dl>
             <div><dt>Method</dt><dd>{{ order.method == 'pickup' ? 'Pickup in Delhi' : 'Post' }}</dd></div>

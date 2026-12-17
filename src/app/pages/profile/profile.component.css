@@ -72,7 +72,7 @@ h2 {
     display: block;
 }
 
-.person:hover .initials {
+.person:hover .ring {
     transform: scale(1.06);
 }
 
@@ -80,12 +80,15 @@ h2 {
     background-color: #0052bf;
 }
 
-.person:active .initials {
+.person:active .ring {
     transform: scale(0.97);
 }
 
-.initials {
+.ring {
     transition: transform 180ms var(--ease-out);
+}
+
+.initials {
     width: 56px;
     height: 56px;
     border-radius: 50%;

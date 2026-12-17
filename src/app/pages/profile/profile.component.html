@@ -48,7 +48,7 @@
         <ul>
             <li *ngFor="let patient of patients">
                 <button class="person" (click)="openPatient(patient)">
-                    <span class="initials">{{ initials(patient.name) }}</span>
+                    <app-record-ring class="ring" [name]="patient.name" [pages]="patient.pages"></app-record-ring>
                     <span class="name">{{ patient.name }}</span>
                     <span class="pill pill-blue">OPEN</span>
                 </button>

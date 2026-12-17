@@ -33,6 +33,7 @@ import { ResetPasswordComponent } from './pages/reset-password/reset-password.co
 import { BookCollectionComponent } from './pages/book-collection/book-collection.component';
 import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
+import { RecordRingComponent } from './components/record-ring/record-ring.component';
 
 
 
@@ -74,9 +75,10 @@ const appRoutes: Routes = [
         ResetPasswordComponent,
         BookCollectionComponent,
         OrdersComponent,
-        CollectionDoneComponent
+        CollectionDoneComponent,
+        RecordRingComponent
     ],
     bootstrap: [AppComponent], 
-    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],
+    imports: [BrowserModule, RouterModule.forRoot(appRoutes, { enableViewTransitions: true }), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],
     providers: [authInterceptorProviders, { provide: LocationStrategy, useClass: HashLocationStrategy }, provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
