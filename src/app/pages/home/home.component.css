@@ -6,6 +6,10 @@
     padding: 24px 0 48px;
 }
 
+h1 {
+    color: var(--primary-color);
+}
+
 .drop {
     flex-grow: 1;
     min-height: 420px;
