@@ -1,6 +1,16 @@
 .auth.collection {
     max-width: 880px;
-    padding-top: 24px;
+    padding-top: 28px;
+}
+
+.auth.collection h1 {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .auth.collection {
+        padding-top: 16px;
+    }
 }
 
 .auth form, .done, section {
