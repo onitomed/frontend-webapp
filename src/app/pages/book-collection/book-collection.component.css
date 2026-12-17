@@ -1,0 +1,88 @@
+.auth.collection {
+    max-width: 640px;
+    padding-top: 24px;
+}
+
+.intro, .done {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font: 500 18px "Manrope", sans-serif;
+    line-height: 1.5;
+    color: var(--dark-color);
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.for, .note, .option span {
+    font: 500 16px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.phone {
+    display: flex;
+    gap: 12px;
+}
+
+.phone input:first-child {
+    width: 88px;
+}
+
+.phone input:last-child {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+legend {
+    margin-bottom: 8px;
+    font: 600 16px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.auth .option {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.option input {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: var(--primary-color);
+}
+
+.option b {
+    display: block;
+    font-weight: 700;
+}
+
+.option.disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.price {
+    font: 500 22px "Poppins", sans-serif;
+    color: var(--dark-color);
+}
+
+.price b {
+    font-weight: 500;
+    color: var(--primary-color);
+}

@@ -30,12 +30,15 @@ import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { BookCollectionComponent } from './pages/book-collection/book-collection.component';
+import { OrdersComponent } from './components/orders/orders.component';
 
 
 
 const appRoutes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'profile', component: ProfileComponent},
+  {path: 'collection', component: BookCollectionComponent},
   {path: 'add-reports', redirectTo: 'home'},
   {path: 'models', component: ModelsComponent},
   {path: 'register', component: RegisterComponent},
@@ -67,7 +70,9 @@ const appRoutes: Routes = [
         HomeComponent,
         ProfileComponent,
         ForgotPasswordComponent,
-        ResetPasswordComponent
+        ResetPasswordComponent,
+        BookCollectionComponent,
+        OrdersComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],

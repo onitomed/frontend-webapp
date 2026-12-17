@@ -1,0 +1,9 @@
+<ul>
+    <li *ngFor="let order of orders">
+        <span class="what">
+            {{ order.patientName }}
+            <small>{{ method(order) }} · {{ order.createdAt | date: 'd MMM y' }} · ₹{{ order.price | number }}</small>
+        </span>
+        <span class="status">{{ status(order) }}</span>
+    </li>
+</ul>

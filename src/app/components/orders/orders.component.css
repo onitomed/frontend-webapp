@@ -1,0 +1,24 @@
+li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 0;
+}
+
+.what {
+    flex-grow: 1;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+small {
+    display: block;
+    font: 500 16px "Manrope", sans-serif;
+}
+
+.status {
+    font: 700 16px "Manrope", sans-serif;
+    color: var(--primary-color);
+    white-space: nowrap;
+}

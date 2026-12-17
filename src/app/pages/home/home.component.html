@@ -1,5 +1,8 @@
 <div class="home">
-    <h1>Add reports for <span class="desktop-only">{{ patientName }}</span><app-selectpatient class="mobile-only title-select" [pill]="true"></app-selectpatient></h1>
+    <div class="page-head">
+        <h1>Add reports for <span class="desktop-only">{{ patientName }}</span><app-selectpatient class="mobile-only title-select" [pill]="true"></app-selectpatient></h1>
+        <a class="pill pill-outline desktop-only" routerLink="/collection">BOOK COLLECTION</a>
+    </div>
 
     <label class="drop" [class.dragging]="isDragging" (dragover)="onDragOver($event)" (dragleave)="isDragging = false" (drop)="onDrop($event)">
         <input type="file" accept=".pdf" multiple [disabled]="!!current" (change)="handleFileInput($event)">
@@ -19,6 +22,11 @@
             <span class="hint">File {{ currentNumber }} of {{ uploads.length }}</span>
         </div>
     </label>
+
+    <div class="collect mobile-only">
+        <p class="hint">Too many paper reports? ONITO can collect them.</p>
+        <a class="pill pill-outline" routerLink="/collection">BOOK COLLECTION</a>
+    </div>
 
     <ul class="uploads" *ngIf="uploads.length">
         <li *ngFor="let upload of uploads">

@@ -112,10 +112,6 @@
     color: var(--error-color);
 }
 
-.mobile-only {
-    display: none;
-}
-
 @media screen and (max-width: 768px) {
     .home {
         min-height: calc(100vh - 76px);
@@ -140,20 +136,13 @@
         font-size: 16px;
     }
 
-    .uploads .name {
-        width: auto;
-        flex-grow: 1;
-    }
-
-    .mobile-only {
-        display: block;
-    }
-
     h1 .mobile-only {
         display: inline-block;
     }
 
-    .desktop-only {
-        display: none;
+    .collect {
+        display: grid;
+        gap: 12px;
+        text-align: center;
     }
 }

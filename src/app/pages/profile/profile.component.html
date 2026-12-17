@@ -55,6 +55,11 @@
             </li>
         </ul>
 
+        <ng-container *ngIf="orders.length">
+            <h2>Orders</h2>
+            <app-orders [orders]="orders"></app-orders>
+        </ng-container>
+
         <h2>Granted Access</h2>
         <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports.</p>
         <ul>

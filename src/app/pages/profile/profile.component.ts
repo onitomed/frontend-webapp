@@ -5,10 +5,12 @@ import { Title } from '@angular/platform-browser';
 import { User } from 'src/app/models/User';
 import { PatientSm } from 'src/app/models/Patientsm';
 import { Access } from 'src/app/models/Access';
+import { Collection } from 'src/app/models/Collection';
 import { UserService } from 'src/app/services/user.service';
 import { PatientService } from 'src/app/services/patient.service';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
+import { CollectionService } from 'src/app/services/collection.service';
 
 @Component({
     selector: 'app-profile',
@@ -30,10 +32,11 @@ export class ProfileComponent implements OnInit {
   };
   error = ''
   grants: Access[] = []
+  orders: Collection[] = []
   revoking?: Access
   revokeError = ''
 
-  constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService,
+  constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService, private collectionService: CollectionService,
     private tokenStorageService: TokenStorageService, private router: Router, private clipboard: Clipboard, private titleService: Title) {
     this.titleService.setTitle("Profile - ONITO");
   }
@@ -44,6 +47,9 @@ export class ProfileComponent implements OnInit {
     })
     this.profileCache.getPatients().subscribe((patients) => {
       this.patients = patients
+    })
+    this.collectionService.getCollections().subscribe((orders) => {
+      this.orders = orders
     })
     this.patientService.getGrantedAccess().subscribe((grants) => {
       this.grants = grants

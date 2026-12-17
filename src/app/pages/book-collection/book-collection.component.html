@@ -1,0 +1,75 @@
+<div class="auth collection">
+    <h1>Book Collection</h1>
+
+    <div class="intro">
+        <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
+        <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
+    </div>
+
+    <div class="done" role="status" *ngIf="booked">
+        <h2>Collection initiated</h2>
+        <p>ONITO will email you the payment details for this report collection booking. Please pay using the payment details provided in this email to complete your collection booking.</p>
+        <p *ngIf="booked.method == 'pickup'">Upon payment, ONITO will schedule a suitable pickup time by email.</p>
+        <p *ngIf="booked.method == 'post'">Upon payment, ONITO will email you the address to mail your reports by post or courier. This email may contain other relevant details.</p>
+    </div>
+
+    <form *ngIf="!booked" (ngSubmit)="onSubmit()" #f="ngForm">
+        <p class="for" *ngIf="patientName">Reports will be added to {{ patientName }}'s record.</p>
+
+        <label>Name
+            <input type="text" name="name" [(ngModel)]="form.name" required maxlength="100" autocomplete="name">
+        </label>
+        <label>Email
+            <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
+        </label>
+        <label>Phone number (optional)
+            <span class="phone">
+                <input type="text" name="countryCode" [(ngModel)]="form.countryCode" required pattern="\+\d{1,4}" aria-label="Country code" autocomplete="tel-country-code">
+                <input type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
+            </span>
+        </label>
+
+        <label>Address
+            <input type="text" name="line1" [(ngModel)]="form.line1" required maxlength="200" autocomplete="address-line1">
+        </label>
+        <label>Address line 2 (optional)
+            <input type="text" name="line2" [(ngModel)]="form.line2" maxlength="200" autocomplete="address-line2">
+        </label>
+        <label>City
+            <input type="text" name="city" [(ngModel)]="form.city" required maxlength="100" autocomplete="address-level2">
+        </label>
+        <label>{{ inIndia ? 'Pincode' : 'Postcode' }}
+            <input type="text" name="postcode" [(ngModel)]="form.postcode" (ngModelChange)="addressChanged()" required pattern="[A-Za-z0-9 \-]{3,12}" autocomplete="postal-code">
+        </label>
+        <label>Country
+            <input type="text" name="country" [(ngModel)]="form.country" (ngModelChange)="addressChanged()" required maxlength="60" autocomplete="country-name">
+        </label>
+
+        <fieldset>
+            <legend>Method</legend>
+            <label class="option" [class.disabled]="!inDelhi">
+                <input type="radio" name="method" value="pickup" [(ngModel)]="form.method" [disabled]="!inDelhi">
+                <span><b>Pickup in Delhi</b>ONITO collects your reports from your address.</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="method" value="post" [(ngModel)]="form.method">
+                <span><b>Post</b>You mail your reports to ONITO by post or courier.</span>
+            </label>
+            <p class="note" *ngIf="!inDelhi">Pickup is only available for Delhi pincodes.</p>
+        </fieldset>
+
+        <label class="option">
+            <input type="checkbox" name="returnService" [(ngModel)]="form.returnService">
+            <span><b>Return service</b>ONITO returns your physical reports to you after scanning.</span>
+        </label>
+
+        <p class="price">Price <b>₹{{ price | number }}</b></p>
+        <p class="invalid" *ngIf="error">{{ error }}</p>
+        <button class="pill pill-green" type="submit" [disabled]="!f.valid || sending">BOOK COLLECTION</button>
+    </form>
+
+    <section *ngIf="bookings.length">
+        <h2>Your bookings</h2>
+        <app-orders [orders]="bookings"></app-orders>
+    </section>
+</div>
