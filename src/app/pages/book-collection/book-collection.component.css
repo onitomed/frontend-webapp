@@ -1,6 +1,12 @@
 .auth.collection {
-    max-width: 640px;
+    max-width: 880px;
     padding-top: 24px;
+}
+
+.auth form, .done, section {
+    width: 100%;
+    max-width: 640px;
+    align-self: center;
 }
 
 .intro, .done {
