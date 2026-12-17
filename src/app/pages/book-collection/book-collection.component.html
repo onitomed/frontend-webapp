@@ -24,7 +24,9 @@
         </label>
         <label>Phone number (optional)
             <span class="phone">
-                <input type="text" name="countryCode" [(ngModel)]="form.countryCode" required pattern="\+\d{1,4}" aria-label="Country code" autocomplete="tel-country-code">
+                <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
+                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.dialCode }} {{ country.name }}</option>
+                </select>
                 <input type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
             </span>
         </label>
@@ -42,7 +44,9 @@
             <input type="text" name="postcode" [(ngModel)]="form.postcode" (ngModelChange)="addressChanged()" required pattern="[A-Za-z0-9 \-]{3,12}" autocomplete="postal-code">
         </label>
         <label>Country
-            <input type="text" name="country" [(ngModel)]="form.country" (ngModelChange)="addressChanged()" required maxlength="60" autocomplete="country-name">
+            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
+                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+            </select>
         </label>
 
         <fieldset>

@@ -28,11 +28,12 @@ h2 {
     gap: 12px;
 }
 
-.phone input:first-child {
-    width: 88px;
+.phone select {
+    width: 40%;
+    padding: 0 8px 0 14px;
 }
 
-.phone input:last-child {
+.phone input {
     flex-grow: 1;
     min-width: 0;
 }
