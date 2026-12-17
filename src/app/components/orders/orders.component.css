@@ -23,8 +23,13 @@ dl {
     grid-area: fields;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 16px;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 16px;
+}
+
+dl > div:last-child {
+    text-align: right;
 }
 
 dl.address {
@@ -127,6 +132,14 @@ dd {
 
     dl {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    dl > div:last-child {
+        text-align: right;
+    }
+
+    dl > div:nth-child(odd) {
+        text-align: left;
     }
 
     dl > div:nth-child(even) {
