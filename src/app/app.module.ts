@@ -33,6 +33,7 @@ import { ResetPasswordComponent } from './pages/reset-password/reset-password.co
 import { BookCollectionComponent } from './pages/book-collection/book-collection.component';
 import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
+import { OnitoMarkComponent } from './components/onito-mark/onito-mark.component';
 
 
 
@@ -74,7 +75,8 @@ const appRoutes: Routes = [
         ResetPasswordComponent,
         BookCollectionComponent,
         OrdersComponent,
-        CollectionDoneComponent
+        CollectionDoneComponent,
+        OnitoMarkComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],

@@ -8,7 +8,7 @@
             <div><dt>Price</dt><dd>₹{{ order.price | number }}</dd></div>
         </dl>
         <div class="end">
-            <span class="status" [class.booked]="order.status == 'booked'">{{ status(order) }}</span>
+            <span class="status"><app-onito-mark [progress]="(stepIndex(order) + 1) / 4"></app-onito-mark>{{ status(order) }}</span>
             <ng-container *ngIf="order.status == 'booked'">
                 <a class="icon edit" routerLink="/collection" [queryParams]="{ edit: order.id }" aria-label="Edit collection" title="Edit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>

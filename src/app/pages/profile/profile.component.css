@@ -73,7 +73,7 @@ h2 {
     display: block;
 }
 
-.person:hover .initials {
+.person:hover .mark {
     transform: scale(1.06);
 }
 
@@ -81,12 +81,17 @@ h2 {
     background-color: #0052bf;
 }
 
-.person:active .initials {
+.person:active .mark {
     transform: scale(0.97);
 }
 
-.initials {
+.mark {
+    width: 56px;
+    height: 56px;
     transition: transform 180ms var(--ease-out);
+}
+
+.initials {
     width: 56px;
     height: 56px;
     border-radius: 50%;
