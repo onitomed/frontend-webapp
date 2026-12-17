@@ -31,7 +31,7 @@ section {
 
 .people-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px;
 }
 
@@ -43,10 +43,6 @@ h2 {
     color: var(--dark-color);
 }
 
-/* Lines the button tops up with the top of the name and People text. */
-.people-header .pill {
-    margin-top: 5px;
-}
 
 .status {
     color: var(--dark-color);
