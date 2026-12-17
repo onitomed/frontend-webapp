@@ -39,10 +39,17 @@ h1 {
 }
 
 .milestone {
+    margin: 8px 0;
     text-align: center;
-    font: 500 20px "Manrope", sans-serif;
-    line-height: 1.5;
+    font: 400 28px "Poppins", sans-serif;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
     color: var(--dark-color);
+}
+
+.milestone span {
+    color: var(--primary-color);
+    white-space: nowrap;
 }
 
 .message {
@@ -58,6 +65,10 @@ h1 {
     width: 100%;
     max-width: 640px;
     align-self: center;
+}
+
+.done .milestone {
+    max-width: none;
 }
 
 .done .home {
@@ -95,6 +106,10 @@ h1 {
     }
 
     .milestone {
-        font-size: 18px;
+        font-size: 22px;
+    }
+
+    .break {
+        display: none;
     }
 }

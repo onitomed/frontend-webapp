@@ -5,6 +5,7 @@
 
 .auth.collection h1 {
     margin-top: 0;
+    color: var(--primary-color);
 }
 
 @media (max-width: 768px) {
