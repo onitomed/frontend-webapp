@@ -25,7 +25,7 @@
         <label>Phone number (optional)
             <span class="phone">
                 <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
-                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.dialCode }} {{ country.name }}</option>
+                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }} {{ country.dialCode }}</option>
                 </select>
                 <input type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
             </span>
