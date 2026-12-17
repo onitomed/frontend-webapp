@@ -23,6 +23,11 @@ export class OrdersComponent {
 
   constructor(private collectionService: CollectionService) { }
 
+  get sorted(): Collection[] {
+    const completed = (order: Collection) => order.status == 'completed' ? 1 : 0
+    return [...this.orders].sort((a, b) => completed(a) - completed(b) || b.createdAt.localeCompare(a.createdAt))
+  }
+
   status(order: Collection): string {
     return STATUS_LABELS[order.status]
   }

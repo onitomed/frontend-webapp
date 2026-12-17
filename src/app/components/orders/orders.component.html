@@ -1,5 +1,5 @@
 <ul>
-    <li *ngFor="let order of orders">
+    <li *ngFor="let order of sorted">
         <div class="top">
             <span class="who">{{ order.patientName }}</span>
             <span class="status" [class.booked]="order.status == 'booked'">{{ status(order) }}</span>
