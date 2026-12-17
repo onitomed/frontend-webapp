@@ -5,9 +5,8 @@
         <h1>{{ editing ? 'Edit Collection' : 'Book Collection' }}</h1>
 
         <div class="intro" *ngIf="!editing">
-            <p>For large collections of paper medical reports, ONITO offers physical report collection instead of manual uploads. Book ONITO's report collection with the form below. ONITO collects your reports, scans and adds them to your personal health record.</p>
-            <p>Collections are currently limited to Delhi, India. Please mail us your physical reports if you are located elsewhere.</p>
-            <p *ngIf="patientName">Reports will be added to {{ patientName }}'s record</p>
+            <p>For many medical reports, ONITO will scan and upload for you. Mail us your physical reports.</p>
+            <p>Report collections available in Delhi, India</p>
         </div>
         <div class="intro" *ngIf="editing">
             <p>Change the contact details{{ isPickup ? ' or address' : '' }} for {{ editing.patientName }}'s collection. To change the method or return service, cancel this collection and book a new one.</p>
