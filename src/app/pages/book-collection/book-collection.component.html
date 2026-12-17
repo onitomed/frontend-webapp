@@ -18,21 +18,23 @@
         <label>Name
             <input type="text" name="name" [(ngModel)]="form.name" required maxlength="100" autocomplete="name">
         </label>
-        <label>Email
-            <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
-        </label>
-        <div class="group">
-            <label for="phone">Phone number (optional)</label>
-            <span class="phone">
-                <span class="code">
-                    <img [src]="flag(phoneCountry.code)" alt="" width="24" height="18">
-                    {{ phoneCountry.dialCode }}
-                    <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
-                        <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }} ({{ country.dialCode }})</option>
-                    </select>
+        <div class="pair">
+            <label>Email
+                <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
+            </label>
+            <div class="group">
+                <label for="phone">Phone number (optional)</label>
+                <span class="phone">
+                    <span class="code">
+                        <img [src]="flag(phoneCountry.code)" alt="" width="24" height="18">
+                        {{ phoneCountry.dialCode }}
+                        <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
+                            <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }} ({{ country.dialCode }})</option>
+                        </select>
+                    </span>
+                    <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
                 </span>
-                <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
-            </span>
+            </div>
         </div>
 
         <label>Address
@@ -56,7 +58,7 @@
         <fieldset *ngIf="!editing">
             <legend>Method</legend>
             <label class="option" [class.disabled]="!inDelhi">
-                <input type="radio" name="method" value="pickup" [(ngModel)]="form.method" [disabled]="!inDelhi">
+                <input type="radio" name="method" value="pickup" [(ngModel)]="form.method" [attr.disabled]="inDelhi ? null : true">
                 <span><b>Pickup in Delhi</b>ONITO collects your reports from your address.</span>
             </label>
             <label class="option">
@@ -72,7 +74,10 @@
         </label>
 
         <p class="note" *ngIf="pickupOutsideDelhi">Pickup is only available for Delhi pincodes. To post your reports instead, cancel this collection and book a new one.</p>
-        <p class="price">Price <b>₹{{ price | number }}</b></p>
+        <div class="price">
+            <small>Goods &amp; Services Tax</small><small class="inclusive">Inclusive</small>
+            <span>Price</span><b>₹{{ price | number }}</b>
+        </div>
         <p class="invalid" *ngIf="error">{{ error }}</p>
         <button class="pill pill-green" type="submit" [disabled]="!f.valid || sending || pickupOutsideDelhi">{{ editing ? 'SAVE CHANGES' : 'BOOK COLLECTION' }}</button>
     </form>

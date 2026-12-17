@@ -23,8 +23,8 @@
         <p id="cancel-title">Are you sure you want to cancel this collection for {{ cancelling.patientName }}?</p>
         <p class="error" *ngIf="cancelError">{{ cancelError }}</p>
         <div class="actions">
-            <button class="pill pill-outline" (click)="cancelling = undefined">NO</button>
-            <button class="pill pill-blue" (click)="cancel()">YES</button>
+            <button class="pill pill-green" (click)="cancelling = undefined">NO</button>
+            <button class="pill pill-outline" (click)="cancel()">YES</button>
         </div>
     </div>
 </div>

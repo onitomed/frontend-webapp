@@ -40,7 +40,6 @@ h1 {
 
 .milestone {
     margin: 8px 0;
-    text-align: center;
     font: 400 28px "Poppins", sans-serif;
     line-height: 1.35;
     letter-spacing: -0.015em;
@@ -61,15 +60,7 @@ h1 {
     color: var(--dark-color);
 }
 
-.milestone, .message, app-orders {
-    width: 100%;
-    max-width: 640px;
-    align-self: center;
-}
 
-.done .milestone {
-    max-width: none;
-}
 
 .done .home {
     width: auto;

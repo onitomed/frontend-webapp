@@ -1,5 +1,5 @@
 .auth.collection {
-    max-width: 880px;
+    max-width: 780px;
     padding-top: 28px;
 }
 
@@ -12,12 +12,22 @@
     .auth.collection {
         padding-top: 16px;
     }
+
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
 }
 
-.auth form, section {
+.auth form {
     width: 100%;
     max-width: 640px;
-    align-self: center;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
 }
 
 .intro {
@@ -133,11 +143,28 @@ legend {
 }
 
 .price {
-    font: 500 22px "Poppins", sans-serif;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: baseline;
     color: var(--dark-color);
 }
 
-.price b {
-    font-weight: 500;
+.price small {
+    font: 600 16px "Manrope", sans-serif;
+}
+
+.price .inclusive {
     color: var(--primary-color);
+    text-align: right;
+}
+
+.price span {
+    font: 500 22px "Poppins", sans-serif;
+}
+
+.price b {
+    font: 500 22px "Poppins", sans-serif;
+    color: var(--primary-color);
+    text-align: right;
 }
