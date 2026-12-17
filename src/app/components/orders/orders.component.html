@@ -21,7 +21,6 @@
         <dl class="address" *ngIf="order.method == 'pickup' && order.address.line1">
             <dt>Address</dt><dd>{{ address(order) }}</dd>
         </dl>
-        <app-journey class="journey" [status]="order.status"></app-journey>
     </li>
 </ul>
 

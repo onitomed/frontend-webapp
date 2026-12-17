@@ -6,7 +6,6 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
-    animation: rise 480ms var(--ease-out);
 }
 
 h1 {
@@ -76,12 +75,8 @@ h1 {
     --length: 30;
 }
 
-@keyframes rise {
-    from { opacity: 0; transform: translateY(8px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .done, .tick circle, .tick path {
+    .tick circle, .tick path {
         animation: none;
     }
 }

@@ -1,120 +1,87 @@
-.tools {
+.title {
+    color: var(--primary-color);
+    margin: 30px 0;
+}
+
+.model-title {
+    color: var(--primary-color);
+    margin: 10px 0;
+}
+.mtitle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px;
+  
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    
+}
+.model-info {
+    color: black;
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    padding: 28px 0 64px;
+    margin-bottom: 30px;
 }
 
-h1 {
-    color: var(--primary-color);
-}
-
-.search {
-    max-width: 640px;
-    height: 56px;
-    border: 1.5px solid #b3c2d4;
-    border-radius: 8px;
-    background-color: #fff;
-    padding: 0 18px;
-    font: 500 17px "Manrope", sans-serif;
-    color: var(--dark-color);
-}
-
-.search:focus {
-    outline: none;
-    border-color: var(--secondary-color);
-}
-
-.land {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-section {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding: 28px;
-}
-
-section.lit {
-    background-color: #fff;
-}
-
-h2 {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 26px;
-    font-weight: 400;
-    color: var(--dark-color);
-}
-
-.lit h2 {
-    color: var(--primary-color);
-}
-
-.glow {
-    flex-shrink: 0;
-    margin-top: 12px;
-    width: 12px;
-    height: 12px;
+.fa {
+    padding: 10px;
+    font-size: 20px;
+    width: 40px;
+    text-align: center;
+    text-decoration: none;
     border-radius: 50%;
-    background-color: var(--secondary-color);
-    box-shadow: 0 0 0 6px rgba(126, 217, 88, 0.25);
 }
+.fa a {
+    text-decoration: none;
+    
+}
+  
+  /* Add a hover effect if you want */
+  .fa:hover {
+    opacity: 0.7;
+  }
+  
+  /* Set a specific color for each brand */
+  
+  /* Facebook */
+  .fa-github {
+    background: #1B1F24;
+    color: white;
+  }
+  
+  /* Twitter */
+  .fa-instagram {
+    background: #8a3ab9;
+    color: white;
+  }
+  .fa-linkedin {
+    background: #0072b1;
+    color: white;
+  }
+  .fa-envelope {
+    background: var(--secondary-color);
+    color: white;
+  }
 
-.tool {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+    
+}
+@media screen and (max-width: 500px) {
+  .container {
+    padding: 0 10px;
+  }
+  
+  .mtitle  {
+    
     gap: 10px;
-    font: 500 17px "Manrope", sans-serif;
-    color: var(--dark-color);
-}
-
-h3 {
-    font: 800 19px "Manrope", sans-serif;
-}
-
-.tool .pill {
-    height: 48px;
-}
-
-.soon {
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-details[open] {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-details a {
-    color: var(--primary-color);
-    text-underline-offset: 3px;
-}
-
-.none {
-    font: 500 18px "Manrope", sans-serif;
-}
-
-@media (max-width: 768px) {
-    .land {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    section {
-        padding: 24px 20px;
-    }
+  }
+    
 }

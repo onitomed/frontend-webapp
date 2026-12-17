@@ -7,7 +7,7 @@ ul {
 li {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr) auto;
-    grid-template-areas: "who fields end" "address address address" "journey journey journey";
+    grid-template-areas: "who fields end" "address address address";
     align-items: center;
     gap: 20px 24px;
 }
@@ -101,9 +101,6 @@ dl.address {
     color: var(--dark-color);
 }
 
-.journey {
-    grid-area: journey;
-}
 
 dt {
     font: 700 12px "Manrope", sans-serif;
@@ -126,7 +123,7 @@ dd {
 @media (max-width: 768px) {
     li {
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "who end" "fields fields" "address address" "journey journey";
+        grid-template-areas: "who end" "fields fields" "address address";
         gap: 16px;
     }
 
