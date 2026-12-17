@@ -37,7 +37,7 @@ app-button {
     color: var(--secondary-color);
     text-align: center;
     /*padding-top: 200px;*/
-    font-size: 1.4rem;
+    font-size: 24px;
     font-weight: bolder;
     letter-spacing: 3px;
 }

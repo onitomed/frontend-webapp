@@ -49,7 +49,7 @@ h2 {
 }
 
 .status {
-    color: #1f4f0d;
+    color: var(--dark-color);
 }
 
 .person {
@@ -64,7 +64,7 @@ h2 {
 }
 
 .empty, .name small {
-    font: 500 16px "Manrope", sans-serif;
+    font: 500 15px "Manrope", sans-serif;
     color: var(--dark-color);
 }
 
@@ -91,7 +91,7 @@ h2 {
     border-radius: 50%;
     border: 3px solid var(--secondary-color);
     color: var(--secondary-color);
-    font: 800 16px "Manrope", sans-serif;
+    font: 800 15px "Manrope", sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -99,7 +99,7 @@ h2 {
 
 .name {
     flex-grow: 1;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 500;
     color: var(--dark-color);
 }
@@ -176,7 +176,7 @@ h2 {
 
     h2 {
         width: 100%;
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .people-header .pill {

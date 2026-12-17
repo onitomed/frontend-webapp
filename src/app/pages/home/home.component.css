@@ -56,14 +56,14 @@ h1 {
 }
 
 .title {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--dark-color);
 }
 
 .hint {
-    font: 500 19px "Manrope", sans-serif;
+    font: 500 18px "Manrope", sans-serif;
     color: var(--dark-color);
 }
 
@@ -72,7 +72,7 @@ h1 {
     align-items: center;
     gap: 24px;
     padding: 6px 0;
-    font: 500 16px "Manrope", sans-serif;
+    font: 500 15px "Manrope", sans-serif;
 }
 
 .uploads .name {
@@ -95,7 +95,7 @@ h1 {
     width: 100%;
     height: 8px;
     border-radius: 4px;
-    background-color: #e3e8ee;
+    background-color: #b9d3f6;
     overflow: hidden;
 }
 
@@ -137,7 +137,7 @@ h1 {
     }
 
     .hint {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     h1 .mobile-only {

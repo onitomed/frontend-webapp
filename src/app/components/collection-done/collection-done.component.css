@@ -39,7 +39,7 @@ h1 {
 
 .milestone {
     margin: 8px 0;
-    font: 400 28px "Poppins", sans-serif;
+    font: 400 32px "Poppins", sans-serif;
     line-height: 1.35;
     letter-spacing: -0.015em;
     color: var(--dark-color);
@@ -92,7 +92,7 @@ h1 {
     }
 
     .milestone {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .break {

@@ -22,7 +22,7 @@ a {
     
 }
 .model-info {
-    color: black;
+    color: var(--dark-color);
     display: flex;
     flex-direction: column;
     margin-bottom: 30px;
@@ -30,7 +30,7 @@ a {
 
 .fa {
     padding: 10px;
-    font-size: 20px;
+    font-size: 18px;
     width: 40px;
     text-align: center;
     text-decoration: none;

@@ -8,7 +8,7 @@ h1 {
     font-weight: 500;
 }
 p {
-    font-size: 1.1rem;
+    font-size: 18px;
 }
 @media screen and (max-width: 1150px) {
     div {

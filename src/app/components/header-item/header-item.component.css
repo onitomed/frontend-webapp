@@ -28,7 +28,7 @@ a:hover::after, .selected::after {
 }
 
 :host-context(.logged-out) a {
-    font-size: 36px;
+    font-size: 32px;
     padding: 0;
 }
 
@@ -39,12 +39,12 @@ a:hover::after, .selected::after {
 @media screen and (max-width: 768px) {
     /* Lowercase text sits low in its box; lift it to centre on the logo and profile icon. */
     a {
-        font-size: 20px;
+        font-size: 18px;
         padding: 6px 0 10px;
     }
 
     :host-context(.logged-out) a {
-        font-size: 26px;
+        font-size: 24px;
     }
 }
 

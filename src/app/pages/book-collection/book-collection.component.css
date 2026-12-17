@@ -8,17 +8,6 @@
     color: var(--primary-color);
 }
 
-@media (max-width: 768px) {
-    .auth.collection {
-        padding-top: 16px;
-    }
-
-    .pair {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-    }
-}
-
 .auth form {
     width: 100%;
     max-width: 640px;
@@ -47,7 +36,7 @@ h2 {
 }
 
 .note, .option span {
-    font: 500 16px "Manrope", sans-serif;
+    font: 500 15px "Manrope", sans-serif;
     color: var(--dark-color);
 }
 
@@ -67,10 +56,10 @@ h2 {
     align-items: center;
     gap: 12px;
     padding: 0 14px;
-    border: 1.5px solid #b3c2d4;
+    border: 1.5px solid #b9d3f6;
     border-radius: 8px;
     background-color: #fff;
-    font: 500 17px "Manrope", sans-serif;
+    font: 500 18px "Manrope", sans-serif;
     white-space: nowrap;
 }
 
@@ -114,7 +103,7 @@ fieldset {
 
 legend {
     margin-bottom: 8px;
-    font: 600 16px "Manrope", sans-serif;
+    font: 600 15px "Manrope", sans-serif;
     color: var(--dark-color);
 }
 
@@ -153,7 +142,7 @@ legend {
 }
 
 .price small {
-    font: 500 22px "Poppins", sans-serif;
+    font: 500 24px "Poppins", sans-serif;
 }
 
 .price .inclusive {
@@ -162,11 +151,22 @@ legend {
 }
 
 .price span {
-    font: 500 22px "Poppins", sans-serif;
+    font: 500 24px "Poppins", sans-serif;
 }
 
 .price b {
-    font: 500 22px "Poppins", sans-serif;
+    font: 500 24px "Poppins", sans-serif;
     color: var(--primary-color);
     text-align: right;
+}
+
+@media (max-width: 768px) {
+    .auth.collection {
+        padding-top: 16px;
+    }
+
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
 }

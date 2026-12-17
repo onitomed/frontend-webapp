@@ -11,7 +11,7 @@
 
 select{
     color: var(--primary-color);
-    font-size: 1.2rem;
+    font-size: 18px;
     text-align: center;
     
     border-radius: 10px;
@@ -20,7 +20,7 @@ select{
 }
 label {
     color: var(--primary-color);
-    font-size: 1.2rem;
+    font-size: 18px;
     text-align: center; 
 }
 .field {
@@ -38,7 +38,7 @@ label {
     border: 1px solid var(--primary-color);
     background-color: #fff;
     color: var(--primary-color);
-    font: 500 16px "Manrope", sans-serif;
+    font: 500 15px "Manrope", sans-serif;
 }
 
 select {
@@ -70,7 +70,7 @@ select:hover {
 
 :host-context(app-reports) select,
 :host-context(app-header) select {
-    font: 400 1.2rem "Poppins", sans-serif;
+    font: 400 18px "Poppins", sans-serif;
 }
 
 :host(.title-select) select {
@@ -98,9 +98,9 @@ select:hover {
     }
     label {
         
-        font-size: 1.4rem;
+        font-size: 24px;
     }
     :host-context(app-reports) select {
-        font-size: 1.4rem;
+        font-size: 24px;
     }
 }
