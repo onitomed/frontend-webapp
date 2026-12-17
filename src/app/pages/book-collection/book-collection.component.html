@@ -25,7 +25,13 @@
         <div class="group">
             <label for="phone">Phone number (optional)</label>
             <span class="phone">
-                <app-country-code [(value)]="form.phoneCountry"></app-country-code>
+                <span class="code">
+                    <img [src]="flag(phoneCountry.code)" alt="" width="24" height="18">
+                    {{ phoneCountry.dialCode }}
+                    <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
+                        <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }} ({{ country.dialCode }})</option>
+                    </select>
+                </span>
                 <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
             </span>
         </div>

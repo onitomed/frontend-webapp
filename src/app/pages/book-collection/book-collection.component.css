@@ -33,6 +33,42 @@ h2 {
     min-width: 0;
 }
 
+.code {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: 1.5px solid #b3c2d4;
+    border-radius: 8px;
+    background-color: #fff;
+    font: 500 17px "Manrope", sans-serif;
+    white-space: nowrap;
+}
+
+.code::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: -4px;
+    border: solid var(--dark-color);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.code:focus-within {
+    border-color: var(--secondary-color);
+}
+
+.code select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
 .group {
     display: flex;
     flex-direction: column;

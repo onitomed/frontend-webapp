@@ -58,6 +58,10 @@ export class BookCollectionComponent implements OnInit {
     return this.countries.find((country) => country.name == this.form.phoneCountry) ?? this.countries[0]
   }
 
+  flag(code: string): string {
+    return `assets/flags/${code.toLowerCase()}.png`
+  }
+
   get inIndia(): boolean {
     return this.form.country.trim().toLowerCase() == 'india'
   }
