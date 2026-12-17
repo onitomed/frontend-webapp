@@ -6,8 +6,8 @@ ul {
 
 li {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) auto;
-    grid-template-areas: "who fields end" "address address address";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "who end" "fields fields" "address address";
     align-items: center;
     gap: 20px 24px;
 }
@@ -23,7 +23,7 @@ dl {
     grid-area: fields;
     margin: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 0.8fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px 16px;
 }
 
@@ -122,8 +122,6 @@ dd {
 
 @media (max-width: 768px) {
     li {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "who end" "fields fields" "address address";
         gap: 16px;
     }
 
