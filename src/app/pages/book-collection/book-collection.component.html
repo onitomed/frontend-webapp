@@ -63,7 +63,7 @@
                     <input type="text" name="postcode" [(ngModel)]="form.postcode" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="postal-code">
                 </label>
             </div>
-            <p class="note" *ngIf="pickupOutsideDelhi">Pickup is only available for Delhi pincodes</p>
+            <p class="invalid" *ngIf="pickupOutsideDelhi">Pickup only available in Delhi</p>
         </ng-container>
 
         <label *ngIf="!isPickup">Sending from

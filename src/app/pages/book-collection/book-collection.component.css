@@ -33,7 +33,7 @@ section {
     color: var(--dark-color);
 }
 
-.note, .option span {
+.option span {
     font: 500 15px "Manrope", sans-serif;
     color: var(--dark-color);
 }
