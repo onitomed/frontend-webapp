@@ -1,5 +1,5 @@
 .aitp {
-    max-width: 960px;
+    max-width: 880px;
     padding-bottom: 64px;
     color: var(--dark-color);
 }
@@ -9,7 +9,6 @@ p {
 }
 
 .top {
-    text-align: center;
     margin: 28px 0 32px;
 }
 
@@ -39,21 +38,25 @@ h1 {
 }
 
 .ring {
+    position: relative;
     width: 100%;
     max-width: 300px;
     margin: 0 auto;
     fill: none;
 }
 
-.ring text {
-    fill: var(--dark-color);
-    font: 500 5.5px "Manrope", sans-serif;
-    text-anchor: middle;
+.ring p {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
 }
 
-.ring .total {
-    font-size: 12px;
-    font-weight: 800;
+.ring b {
+    font-size: 32px;
 }
 
 .label {
@@ -139,6 +142,7 @@ details a {
 
     .top {
         margin-top: 16px;
+        text-align: center;
     }
 
     .result {

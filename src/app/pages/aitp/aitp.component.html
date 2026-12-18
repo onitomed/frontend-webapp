@@ -10,11 +10,12 @@
     </div>
 
     <div class="result">
-        <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Synovium cell type proportions">
-            <circle *ngFor="let cell of cells" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" [attr.stroke]="cell.color" [attr.stroke-width]="cell.highlight ? 16 : 12" [attr.stroke-dasharray]="cell.dash" [attr.stroke-dashoffset]="cell.offset" />
-            <text x="50" y="49" class="total">{{ total | number }}</text>
-            <text x="50" y="59">total cells</text>
-        </svg>
+        <div class="ring">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Synovium cell type proportions">
+                <circle *ngFor="let cell of cells" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" [attr.stroke]="cell.color" [attr.stroke-width]="cell.highlight ? 16 : 12" [attr.stroke-dasharray]="cell.dash" [attr.stroke-dashoffset]="cell.offset" />
+            </svg>
+            <p><b>{{ total | number }}</b>total cells</p>
+        </div>
         <div>
             <p class="label">Recommended drug</p>
             <p class="drug" [class.none]="!patient.ctap.length">{{ patient.drug }}</p>
@@ -22,7 +23,6 @@
             <p class="label">Cell type abundance phenotype</p>
             <p class="value">{{ patient.ctap.length ? patient.ctap.join(' + ') : 'None' }}</p>
             <p class="why" *ngIf="patient.ctap.length"><b>{{ ctapCells }}</b> make up <b>{{ share }}%</b> of synovium cells</p>
-            <p class="why" *ngIf="!patient.ctap.length">No cell type stands out, so no drug is recommended</p>
         </div>
     </div>
 
