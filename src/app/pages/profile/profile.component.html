@@ -55,10 +55,7 @@
             </li>
         </ul>
 
-        <ng-container *ngIf="orders.length">
-            <h2 class="bookings">Collection Bookings</h2>
-            <app-orders [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
-        </ng-container>
+        <app-orders *ngIf="orders.length" class="bookings" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
 
         <h2 [class.after-bookings]="orders.length">Granted Access</h2>
         <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports</p>

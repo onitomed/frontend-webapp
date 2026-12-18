@@ -1,3 +1,16 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--dark-color);
+}
+
 ul {
     display: flex;
     flex-direction: column;
@@ -131,6 +144,10 @@ dd {
 }
 
 @media (max-width: 768px) {
+    h2 {
+        font-size: 24px;
+    }
+
     li {
         gap: 16px;
     }

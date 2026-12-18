@@ -14,6 +14,10 @@
     align-self: center;
 }
 
+section {
+    margin-top: 26px;
+}
+
 .pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -26,12 +30,6 @@
     gap: 16px;
     font: 500 18px "Manrope", sans-serif;
     line-height: 1.5;
-    color: var(--dark-color);
-}
-
-h2 {
-    font-size: 32px;
-    font-weight: 500;
     color: var(--dark-color);
 }
 

@@ -86,7 +86,6 @@
     </form>
 
     <section *ngIf="bookings.length && !booked && !editing">
-        <h2>Your bookings</h2>
-        <app-orders [orders]="bookings" (cancelled)="cancelled($event)"></app-orders>
+        <app-orders heading="Collection Bookings" [orders]="bookings" (cancelled)="cancelled($event)"></app-orders>
     </section>
 </div>

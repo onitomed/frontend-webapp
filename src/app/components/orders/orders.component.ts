@@ -13,6 +13,7 @@ const STATUS_LABELS = ['Booked', 'In transit', 'Digitizing', 'Completed']
 })
 export class OrdersComponent {
   @Input() orders: Collection[] = []
+  @Input() heading = ''
   @Output() cancelled = new EventEmitter<Collection>()
   cancelling?: Collection
   cancelError = ''
