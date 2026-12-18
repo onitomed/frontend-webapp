@@ -21,7 +21,7 @@ export const SEXES: { value: Sex, label: string }[] = [
 
 export const INFO_CATEGORIES: { value: InfoCategory, label: string, example: string }[] = [
     { value: 'allergy', label: 'Allergies', example: 'Peanut' },
-    { value: 'reaction', label: 'Adverse drug reactions', example: 'Penicillin' },
+    { value: 'reaction', label: 'Drug reactions', example: 'Penicillin' },
     { value: 'medical', label: 'Notes', example: 'Type 2 diabetes' }
 ]
 

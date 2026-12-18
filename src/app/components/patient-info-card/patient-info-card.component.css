@@ -44,7 +44,14 @@ dl > div:last-child {
     }
 
     .who {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
         font-size: 18px;
+    }
+
+    .desktop-only {
+        display: none;
     }
 
     dl {
