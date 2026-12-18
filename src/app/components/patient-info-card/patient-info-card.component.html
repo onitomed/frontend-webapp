@@ -6,11 +6,9 @@
         </a>
     </div>
     <p class="who" *ngIf="name"><span>{{ name }}</span><span class="mobile-only">{{ brief }}</span></p>
-    <dl class="desktop-only" [class.pair]="!info.items.length">
-        <div><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
-        <div><dt>Sex</dt><dd>{{ sex }}</dd></div>
-    </dl>
-    <dl *ngIf="info.items.length">
+    <dl [class.desktop-only]="!info.items.length">
+        <div class="desktop-only"><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
+        <div class="desktop-only"><dt>Sex</dt><dd>{{ sex }}</dd></div>
         <ng-container *ngFor="let category of categories">
             <div *ngIf="summary(category.value)"><dt>{{ category.label }}</dt><dd>{{ summary(category.value) }}</dd></div>
         </ng-container>

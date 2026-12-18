@@ -23,27 +23,13 @@ h2 {
 
 dl {
     display: grid;
-    grid-auto-flow: column;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 36px 24px;
-    margin: 36px 0 0;
+    margin: 35px 0 0;
 }
 
-dl > div:last-child:not(:first-child) {
+dl > div:nth-child(3n) {
     text-align: right;
-}
-
-.who + dl {
-    margin-top: 35px;
-}
-
-dl.pair {
-    justify-content: start;
-    column-gap: 56px;
-}
-
-dl.pair > div:last-child {
-    text-align: left;
 }
 
 @media (max-width: 768px) {
@@ -68,7 +54,6 @@ dl.pair > div:last-child {
     }
 
     dl {
-        grid-auto-flow: row;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
