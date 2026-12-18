@@ -41,6 +41,10 @@ export class ProfileComponent implements OnInit {
     this.titleService.setTitle("Profile - ONITO");
   }
 
+  get currentName(): string {
+    return (this.patients.find((patient) => patient.id == this.user?.patientId) ?? this.patients[0])?.name ?? ''
+  }
+
   ngOnInit(): void {
     this.profileCache.getUser().subscribe((user) => {
       this.user = user

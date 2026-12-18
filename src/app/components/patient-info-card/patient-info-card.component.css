@@ -1,0 +1,40 @@
+:host {
+    display: block;
+    margin-top: 53px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--dark-color);
+}
+
+.who {
+    margin: 18px 0 0;
+    font: 500 24px "Poppins", sans-serif;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px 32px;
+    margin: 20px 0 0;
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 24px;
+    }
+
+    .who {
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,14 @@
+<ng-container *ngIf="info">
+    <div class="head">
+        <h2>Patient Info</h2>
+        <a class="icon open" routerLink="/patient-info" aria-label="Open patient info" title="Open">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7" /><path d="M9 7h8v8" /></svg>
+        </a>
+    </div>
+    <p class="who" *ngIf="name">{{ name }}</p>
+    <dl>
+        <div><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
+        <div><dt>Sex</dt><dd>{{ sex }}</dd></div>
+        <div *ngFor="let category of categories"><dt>{{ category.label }}</dt><dd>{{ summary(category.value) }}</dd></div>
+    </dl>
+</ng-container>

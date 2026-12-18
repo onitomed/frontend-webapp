@@ -55,6 +55,8 @@
             </li>
         </ul>
 
+        <app-patient-info-card [name]="currentName"></app-patient-info-card>
+
         <app-orders *ngIf="orders.length" class="bookings" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
 
         <h2 [class.after-bookings]="orders.length">Granted Access</h2>

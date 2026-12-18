@@ -33,6 +33,7 @@ import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
 import { JourneyComponent } from './components/journey/journey.component';
 import { RecordMarkComponent } from './components/record-mark/record-mark.component';
+import { PatientInfoCardComponent } from './components/patient-info-card/patient-info-card.component';
 
 
 
@@ -76,7 +77,9 @@ const appRoutes: Routes = [
         OrdersComponent,
         CollectionDoneComponent,
         JourneyComponent,
-        RecordMarkComponent
+        RecordMarkComponent,
+        PatientInfoCardComponent,
+        PatientInfoComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule],

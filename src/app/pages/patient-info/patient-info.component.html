@@ -1,7 +1,75 @@
-<div class="container">
-    <h1>Patient Information</h1>
-    <p>Allergies<br>Long-term diseases<br>Adverse reactions to medicines</p>
+<div class="container patient-info" *ngIf="info">
+    <h1>Patient Info</h1>
+    <p class="who" *ngIf="name">{{ name }}</p>
 
-    <br><h2 style="color: var(--secondary-color);">Coming soon</h2>
-    
+    <form class="basics" (ngSubmit)="saveBasics()">
+        <label>Date of birth
+            <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" min="1900-01-01" [max]="today"></span>
+        </label>
+        <label>Sex
+            <span class="field">
+                <select name="sex" [(ngModel)]="sex">
+                    <option [ngValue]="null">Select</option>
+                    <option *ngFor="let option of sexes" [ngValue]="option.value">{{ option.label }}</option>
+                </select>
+            </span>
+        </label>
+        <button class="pill pill-green" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
+        <p class="status" *ngIf="basicsMessage" role="status">{{ basicsMessage }}</p>
+    </form>
+
+    <section *ngFor="let category of categories">
+        <div class="head">
+            <h2>{{ category.label }}</h2>
+            <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
+        </div>
+        <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form"></ng-container>
+        <p class="empty" *ngIf="!itemsIn(category.value).length && !(draft && !draft.id && draft.category == category.value)">None added</p>
+        <ul>
+            <li *ngFor="let item of itemsIn(category.value)">
+                <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form"></ng-container>
+                <ng-template #view>
+                    <div class="text">
+                        <b>{{ item.title }}</b>
+                        <span *ngIf="item.details">{{ item.details }}</span>
+                    </div>
+                    <div class="end">
+                        <button class="icon edit" (click)="startEdit(item)" aria-label="Edit" title="Edit">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4l11-11-4-4-11 11v4z" /><path d="M13.5 6l4 4" /></svg>
+                        </button>
+                        <button class="icon cancel" (click)="deleting = item; error = ''" aria-label="Delete" title="Delete">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                        </button>
+                    </div>
+                </ng-template>
+            </li>
+        </ul>
+    </section>
+</div>
+
+<ng-template #form>
+    <form class="draft" *ngIf="draft" (ngSubmit)="saveDraft()" #d="ngForm">
+        <label>Title
+            <span class="field"><input type="text" name="title" [(ngModel)]="draft.title" required maxlength="120"></span>
+        </label>
+        <label>Details (optional)
+            <span class="field"><textarea name="details" [(ngModel)]="draft.details" rows="3" maxlength="2000"></textarea></span>
+        </label>
+        <p class="error" *ngIf="error">{{ error }}</p>
+        <div class="actions">
+            <button class="pill pill-green" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
+            <button class="pill pill-outline" type="button" (click)="draft = undefined">CANCEL</button>
+        </div>
+    </form>
+</ng-template>
+
+<div class="overlay" *ngIf="deleting" (click)="deleting = undefined">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
+        <p id="delete-title">Are you sure you want to delete {{ deleting.title }}?</p>
+        <p class="error" *ngIf="error">{{ error }}</p>
+        <div class="actions">
+            <button class="pill pill-blue" (click)="deleting = undefined">NO</button>
+            <button class="pill pill-green" (click)="confirmDelete()">YES</button>
+        </div>
     </div>
+</div>
