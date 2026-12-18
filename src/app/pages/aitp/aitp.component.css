@@ -1,94 +1,159 @@
-.title {
-  color: var(--primary-color);
-  margin: 10px 0;
-}
-.rflex {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-}
-.rflex p {
-  margin: 10px;
-}
-.mtitle app-button{
-  margin: 0px 20px;
-}
-.error-red-info {
-  color: var(--error-color);
-  
-}
-.info {
+.aitp {
+    max-width: 960px;
+    padding-bottom: 64px;
     color: var(--dark-color);
-    font-size: 15px; 
-    margin-top: 10px; 
 }
-.container {
-    padding: 0 40px;    
+
+p {
+    margin: 0;
 }
-a {
-  color: var(--primary-color);
-  text-decoration: underline;
-  
+
+.top {
+    text-align: center;
+    margin: 28px 0 32px;
 }
-select{
-  color: var(--primary-color);
-  font-size: 15px;
-  text-align: center;
-  
-  border-radius: 10px;
-  border: 1px solid #b3c2d4;
-  margin: 10px;
-  width: 200px;
-  
+
+h1 {
+    margin: 0 0 4px;
+    color: var(--primary-color);
 }
-div {
-  display: inline;
-  padding: 0;
+
+.demo {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--error-color);
 }
-label {
-  color: var(--primary-color);
-  font-size: 18px;
-  text-align: center; 
-  margin: 0px 10px 10px 0px;
+
+.pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
 }
-.field {
-  color: var(--secondary-color);
+
+.result {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 28px 56px;
+    align-items: center;
+}
+
+.ring {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    fill: none;
+}
+
+.ring text {
+    fill: var(--dark-color);
+    font: 500 5.5px "Manrope", sans-serif;
+    text-anchor: middle;
+}
+
+.ring .total {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.label {
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.drug, .value {
+    font: 400 44px/1.1 "Poppins", sans-serif;
+    color: var(--primary-color);
+}
+
+.drug.none {
+    color: var(--dark-color);
 }
 
 .value {
-  color: var(--primary-color);
-}
-
-
-@media screen and (max-width: 768px) {
-  .container {
-    padding: 0 20px;
-  }
-  label {
-    margin: 0px 10px 10px 0px;
     font-size: 24px;
-  }
-  select {
-    margin: 10px 10px 10px 0px;
-  }
-
-    
+    color: var(--dark-color);
 }
-@media screen and (max-width: 500px) {
-  .container {
-    padding: 0 10px;
-  }
-  .mtitle {
-    flex-direction: column;
-    margin: 10px 0px;
-  }
-  .mtitle app-button {
-    
-    margin: 0px 0px;
-  }
-  .rflex {
-    display: flex;
-    flex-direction: column;
-    
-  }
+
+.why {
+    margin-top: 22px;
+}
+
+.why b, .highlight span {
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 28px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.legend li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 10px;
+}
+
+.legend i {
+    width: 16px;
+    height: 16px;
+    margin-top: 5px;
+}
+
+.legend small {
+    grid-column: 2;
+    white-space: nowrap;
+}
+
+details {
+    margin-top: 44px;
+}
+
+summary {
+    font: 500 18px "Poppins", sans-serif;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+details p {
+    max-width: 72ch;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+details a {
+    color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .aitp {
+        padding: 0 20px 48px;
+    }
+
+    .top {
+        margin-top: 16px;
+    }
+
+    .result {
+        grid-template-columns: 1fr;
+    }
+
+    .ring {
+        max-width: 240px;
+    }
+
+    .drug {
+        font-size: 32px;
+    }
+
+    .legend {
+        column-gap: 16px;
+    }
 }

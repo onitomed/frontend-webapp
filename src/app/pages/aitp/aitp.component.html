@@ -1,46 +1,42 @@
-<div class="container">
-    <h2 class="title">
-        AUTOIMMUNE DISEASE TREATMENT PLANNER (AITP)
-    </h2>
-    <p class="error-red-info">Demo for illustration purposes only</p>
-   
-    <!-- <div *ngIf="isLoggedIn" class="rflex">
-        <app-selectpatient></app-selectpatient>
-        <p class="error-red-info">Synovium scRNAseq data not found</p>
-    </div> -->
-    <!-- <app-file-upload format=".h5ad" labeltext="Upload scRNAseq count matrix" [dummy]="true"></app-file-upload> -->
+<div class="container aitp">
+    <div class="top">
+        <h1>AITP</h1>
+        <p>Autoimmune Treatment Planner</p>
+        <p class="demo">Demo for illustration purposes only</p>
+    </div>
 
-    <label class='value' for="p">Choose patient:</label>
-    <select class='form-control' name="p" id="p" [(ngModel)]="patientSm" (ngModelChange)="onChange($event)">
-        <option value="" disabled>Select Patient</option>
-        <option *ngFor="let patient of patients" [ngValue]="patient">{{patient}}</option>
-    </select>
+    <div class="pick" role="group" aria-label="Demo patient">
+        <button *ngFor="let p of patients" class="pill" [ngClass]="p == patient ? (p.healthy ? 'pill-green' : 'pill-blue') : 'pill-outline'" [attr.aria-pressed]="p == patient" (click)="select(p)">{{ p.name | uppercase }}</button>
+    </div>
 
-        <ngx-charts-bar-horizontal-normalized
-        [view]="view"
-        [scheme]="colorScheme"
-        [results]="p1"
-        [legendPosition]="legendPosition"
-        (window:resize)="onResize($event)"
-        [xAxis]="showXAxis"
-        [legend]="showLegend"
-        [showXAxisLabel]="showXAxisLabel"
-        [showYAxisLabel]="showYAxisLabel"
-        [xAxisLabel]="xAxisLabel"
-        (select)="onSelect($event)">
-    </ngx-charts-bar-horizontal-normalized>
-    <br><br><br>
-    
+    <div class="result">
+        <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Synovium cell type proportions">
+            <circle *ngFor="let cell of cells" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" [attr.stroke]="cell.color" [attr.stroke-width]="cell.highlight ? 16 : 12" [attr.stroke-dasharray]="cell.dash" [attr.stroke-dashoffset]="cell.offset" />
+            <text x="50" y="49" class="total">{{ total | number }}</text>
+            <text x="50" y="59">total cells</text>
+        </svg>
+        <div>
+            <p class="label">Recommended drug</p>
+            <p class="drug" [class.none]="!patient.ctap.length">{{ patient.drug }}</p>
+            <p *ngIf="patient.how">{{ patient.how }}</p>
+            <p class="label">Cell type abundance phenotype</p>
+            <p class="value">{{ patient.ctap.length ? patient.ctap.join(' + ') : 'None' }}</p>
+            <p class="why" *ngIf="patient.ctap.length"><b>{{ ctapCells }}</b> make up <b>{{ share }}%</b> of synovium cells</p>
+            <p class="why" *ngIf="!patient.ctap.length">No cell type stands out, so no drug is recommended</p>
+        </div>
+    </div>
 
-    <h3 class="value">Cell Type Abundance Phenotype (CTAP): <div class='error-red-info'>{{ pdata.ctap }}</div></h3>
-    <h3 class="value">Total number of cells: <div class='error-red-info'>{{ pdata.total_cells }}</div></h3>
-    <h3 class="value">Recommended drug: <div class='error-red-info'>{{ pdata.rec }}</div></h3>
+    <ul class="legend">
+        <li *ngFor="let cell of cells" [class.highlight]="cell.highlight">
+            <i [style.background-color]="cell.color"></i>
+            <span>{{ cell.name }}</span>
+            <small>{{ cell.percent | number: '1.1-1' }}% ({{ cell.count | number }} cells)</small>
+        </li>
+    </ul>
 
-
-    <p class="info">AITP analyzes synovium single-cell RNA sequencing data from patients with rheumatoid arthritis to determine numbers of different immune cell types and cell-type abundance phenotype (CTAP). AITP recommends drugs based on CTAP to specifically target immune dysregulation. AITP chooses from 14 drugs approved by US FDA for rheumatoid arthritis.</p>
-
-    <p class="info">
-        RA is a heterogenous autoimmune disease. Drugs work on some patients and fail on others. RA patients have different types of dysregulated immune cells, known as disease heterogeneity. Medicines for RA target specific causes of inflammation (Tumor Necrosis Factor-alpha, Interleukin 6, B cells) caused by specific dysregulated immune cells. Dysregulated immune cell type is not easily determined from traditional diagnosis, but synovium biopsy scRNAseq data of a patient processed with AITP machine learning model determines dysregulated immune cell types and numbers (abundance). AITP uses these immune cell types and numbers with known biologic drug mechanisms in a transparent and explainable rule-based approach to determine best drug treatment. Based on research by <a href='https://www.broadinstitute.org/bios/soumya-raychaudhuri'>Soumya Raychaudhuri</a> at Broad Institute of MIT and Harvard, Boston, United States. 
-        </p>
-    
+    <details>
+        <summary>How AITP works</summary>
+        <p>AITP analyzes synovium single-cell RNA sequencing data from patients with rheumatoid arthritis to determine numbers of different immune cell types and cell-type abundance phenotype (CTAP). AITP recommends drugs based on CTAP to specifically target immune dysregulation. AITP chooses from 14 drugs approved by US FDA for rheumatoid arthritis.</p>
+        <p>RA is a heterogenous autoimmune disease. Drugs work on some patients and fail on others. RA patients have different types of dysregulated immune cells, known as disease heterogeneity. Medicines for RA target specific causes of inflammation (Tumor Necrosis Factor-alpha, Interleukin 6, B cells) caused by specific dysregulated immune cells. Dysregulated immune cell type is not easily determined from traditional diagnosis, but synovium biopsy scRNAseq data of a patient processed with AITP machine learning model determines dysregulated immune cell types and numbers (abundance). AITP uses these immune cell types and numbers with known biologic drug mechanisms in a transparent and explainable rule-based approach to determine best drug treatment. Based on research by <a href="https://www.broadinstitute.org/bios/soumya-raychaudhuri">Soumya Raychaudhuri</a> at Broad Institute of MIT and Harvard, Boston, United States.</p>
+    </details>
 </div>

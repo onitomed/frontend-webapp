@@ -1,95 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { TokenStorageService } from 'src/app/services/token-storage.service';
-import { LegendPosition, NgxChartsModule, ScaleType } from '@swimlane/ngx-charts';
 
-const p1 = [{
-    "name": "Healthy patient 1",
-    "series": [
-      {
-        "name": "Endothelial",
-        "value": 377
-      },
-      {
-        "name": "Fibroblast",
-        "value": 486
-      },
-      {
-        "name": "Myeloid",
-        "value": 110
-      },
-      {
-        "name": "T cell",
-        "value": 53
-      },
-      {
-        "name": "B cell",
-        "value": 20
-      },
-      {
-        "name": "Natural Killer cell",
-        "value": 15
-      },
-    ]
-}]
-const p2 = [{
-  "name": "RA patient 1",
-  "series": [
-    {
-      "name": "Endothelial",
-      "value": 100
-    },
-    {
-      "name": "Fibroblast",
-      "value": 36
-    },
-    {
-      "name": "Myeloid",
-      "value": 340
-    },
-    {
-      "name": "T cell",
-      "value": 780
-    },
-    {
-      "name": "B cell",
-      "value": 796
-    },
-    {
-      "name": "Natural Killer cell",
-      "value": 58
-    },
-  ]
-}]
-const p3 = [{
-  "name": "RA patient 2",
-  "series": [
-    {
-      "name": "Endothelial",
-      "value": 107
-    },
-    {
-      "name": "Fibroblast",
-      "value": 586
-    },
-    {
-      "name": "Myeloid",
-      "value": 123
-    },
-    {
-      "name": "T cell",
-      "value": 114
-    },
-    {
-      "name": "B cell",
-      "value": 118
-    },
-    {
-      "name": "Natural Killer cell",
-      "value": 22
-    },
-  ]
-}]
+const CELL_TYPES = [
+  { name: 'Endothelial', plural: 'Endothelial cells', color: '#002240' },
+  { name: 'Fibroblast', plural: 'Fibroblasts', color: '#7ed958' },
+  { name: 'Myeloid', plural: 'Myeloid cells', color: '#0061e0' },
+  { name: 'T cell', plural: 'T cells', color: '#d9534f' },
+  { name: 'B cell', plural: 'B cells', color: '#f5c33b' },
+  { name: 'Natural Killer cell', plural: 'Natural killer cells', color: '#b9d3f6' }
+]
+const RADIUS = 40
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 @Component({
     selector: 'app-aitp',
@@ -97,93 +18,43 @@ const p3 = [{
     styleUrls: ['./aitp.component.css'],
     standalone: false
 })
-export class AitpComponent implements OnInit {
-
-  patientSm!:string
-  patients = ['Healthy patient 1', 'RA patient 1', 'RA patient 2']
-  isLoggedIn = false
-  p1: any[] = [];
-  view:[number,number] = [1000, 204];
-  mdview:[number,number] = [600, 204];
-  smview:[number,number] = [400, 204];
-  pdata = {
-    ctap: "None",
-    total_cells: 1061,
-    rec: 'None'
-  }
-
-
-  // options
-  showXAxis: boolean = true;
-  showYAxis: boolean = true;
-  gradient: boolean = true;
-  showLegend: boolean = true;
-  showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'SYNOVIUM CELL TYPE PROPORTION';
-  showYAxisLabel: boolean = false;
-  yAxisLabel: string = '';
-  public legendPosition: LegendPosition = LegendPosition.Below
-  colorScheme = {
-    name: 'new',
-    selectable: true,
-    group: ScaleType.Ordinal,
-    domain: [
-    '#002240',
-    '#5CE1E6',
-    '#004AAB',
-    '#7ED958',
-    '#d9534f',
-    '#a7b61a',
+export class AitpComponent {
+  patients = [
+    { name: 'Healthy patient 1', healthy: true, counts: [377, 486, 110, 53, 20, 15], ctap: [] as string[], drug: 'None', how: '' },
+    { name: 'RA patient 1', healthy: false, counts: [100, 36, 340, 780, 796, 58], ctap: ['T cell', 'B cell'], drug: 'Rituximab', how: 'Targets B cells through CD20' },
+    { name: 'RA patient 2', healthy: false, counts: [107, 586, 123, 114, 118, 22], ctap: ['Fibroblast'], drug: 'Sarilumab', how: 'Blocks the interleukin 6 receptor' }
   ]
-};
+  patient = this.patients[0]
+  total = 0
+  cells: { name: string, color: string, count: number, percent: number, highlight: boolean, dash: string, offset: number }[] = []
+  share = 0
+  ctapCells = ''
 
-
-  constructor(private titleService: Title, private tokenStorageService: TokenStorageService) {
+  constructor(private titleService: Title) {
     this.titleService.setTitle("Autoimmune disease treatment planner - ONITO");
-    Object.assign(this, { p1 });
-    this.view = [innerWidth / 1.3, 204];
+    this.select(this.patient)
   }
-  
 
-  ngOnInit(): void {
-    if (this.tokenStorageService.getToken()) {
-      this.isLoggedIn = true;
-    }
-    this.patientSm = 'Healthy patient 1'
-    
-  }
-  onChange(patientName: string) {
-    if (patientName == 'Healthy patient 1') {
-      this.p1 = p1
-      this.pdata = {
-        ctap: "None",
-        total_cells: 1061,
-        rec: 'None'
+  select(patient: typeof this.patients[0]) {
+    this.patient = patient
+    this.total = patient.counts.reduce((sum, count) => sum + count, 0)
+    let offset = 0
+    this.cells = CELL_TYPES.map((type, i) => {
+      const count = patient.counts[i]
+      const length = count / this.total * CIRCUMFERENCE
+      const cell = {
+        name: type.name,
+        color: type.color,
+        count,
+        percent: count / this.total * 100,
+        highlight: patient.ctap.includes(type.name),
+        dash: `${Math.max(length - 0.8, 0.01)} ${CIRCUMFERENCE}`,
+        offset: -offset
       }
-    }
-    if (patientName == 'RA patient 1') {
-      this.p1 = p2
-      this.pdata = {
-        ctap: "T cell + B cell",
-        total_cells: 2110,
-        rec: 'Rituximab'
-      }
-    }
-    if (patientName == 'RA patient 2') {
-      this.p1 = p3
-      this.pdata = {
-        ctap: "Fibroblast",
-        total_cells: 1070,
-        rec: 'Sarilumab'
-      }
-    }
-    
+      offset += length
+      return cell
+    })
+    this.share = Math.round(this.cells.filter(cell => cell.highlight).reduce((sum, cell) => sum + cell.percent, 0))
+    this.ctapCells = CELL_TYPES.filter(type => patient.ctap.includes(type.name)).map(type => type.plural).join(' and ')
   }
-  onSelect(event: any) {
-    console.log(event);
-  }
-  onResize(event: any) {
-    this.view = [event.target.innerWidth/1.28, 204];
-}
-
 }
