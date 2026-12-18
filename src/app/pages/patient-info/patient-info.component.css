@@ -105,17 +105,25 @@ ul {
 
 li {
     margin-top: 36px;
+    transition: background-color 600ms var(--ease-out);
 }
 
 .item {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: start;
     column-gap: 16px;
 }
 
 .item b {
-    font: 500 18px "Poppins", sans-serif;
+    max-width: 60ch;
+    padding-top: 6.5px;
+    font: 500 18px/27px "Poppins", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+li.target {
+    background-color: rgba(0, 97, 224, 0.08);
 }
 
 .error {

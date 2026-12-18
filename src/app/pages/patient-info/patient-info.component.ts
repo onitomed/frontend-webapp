@@ -27,6 +27,7 @@ export class PatientInfoComponent implements OnInit {
   sex: Sex | null = null
   savingBasics = false
   saved?: 'basics' | InfoCategory
+  target?: string
   private savedTimer?: ReturnType<typeof setTimeout>
   basicsError = ''
   draft?: Draft
@@ -44,6 +45,8 @@ export class PatientInfoComponent implements OnInit {
       const add = this.route.snapshot.queryParamMap.get('add')
       const category = this.categories.find((option) => option.value == add)
       if (category) this.startAdd(category.value)
+      const item = this.route.snapshot.queryParamMap.get('item')
+      if (item && info.items.some((other) => other._id == item)) this.showItem(item)
     })
     this.profileCache.getUser().subscribe((user) => {
       this.profileCache.getPatients().subscribe((patients) => {
@@ -85,6 +88,12 @@ export class PatientInfoComponent implements OnInit {
       this.saved = key
       this.savedTimer = setTimeout(() => this.saved = undefined, 5000)
     })
+  }
+
+  showItem(id: string) {
+    this.target = id
+    setTimeout(() => document.getElementById('item-' + id)?.scrollIntoView({ block: 'center' }))
+    setTimeout(() => this.target = undefined, 2500)
   }
 
   focusDraft() {

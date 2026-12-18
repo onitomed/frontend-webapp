@@ -33,6 +33,24 @@ dl > div:nth-child(3n) {
     text-align: right;
 }
 
+dd a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+dd a:hover {
+    text-decoration: underline;
+}
+
+.entry {
+    display: inline-block;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
 @media (max-width: 768px) {
     h2 {
         font-size: 24px;
@@ -56,6 +74,10 @@ dl > div:nth-child(3n) {
 
     dl {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .entry {
+        max-width: 100%;
     }
 
     dl > div:nth-child(odd) {

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { INFO_CATEGORIES, InfoCategory, PatientInfo, SEXES, ageFrom } from 'src/app/models/PatientInfo';
+import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, ageFrom } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 
 @Component({
@@ -32,9 +32,7 @@ export class PatientInfoCardComponent implements OnInit {
     return [this.age != null ? `${this.age} years` : '', sex ?? ''].filter(Boolean).join(', ')
   }
 
-  summary(category: InfoCategory): string {
-    const titles = this.info?.items.filter((item) => item.category == category).map((item) => item.name) ?? []
-    if (!titles.length) return ''
-    return titles.slice(0, 3).join(', ') + (titles.length > 3 ? ` +${titles.length - 3} more` : '')
+  itemsIn(category: InfoCategory): PatientInfoItem[] {
+    return this.info?.items.filter((item) => item.category == category) ?? []
   }
 }
