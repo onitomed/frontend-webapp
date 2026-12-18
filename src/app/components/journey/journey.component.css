@@ -44,7 +44,7 @@ div {
 }
 
 .step.done::before, .step.done::after, .step.now::before, .link.done {
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
 }
 
 .step i {
@@ -61,5 +61,9 @@ div {
 
 .step.done i, .step.now i {
     border: none;
+    background-color: var(--primary-color);
+}
+
+.step.now:not(:last-child) i {
     background-color: var(--secondary-color);
 }
