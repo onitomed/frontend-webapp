@@ -10,6 +10,7 @@ p {
 
 .top {
     margin: 28px 0 32px;
+    text-align: center;
 }
 
 h1 {
@@ -33,7 +34,8 @@ h1 {
 
 .result {
     display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    grid-template-columns: 300px auto;
+    justify-content: center;
     gap: 28px 56px;
     align-items: center;
 }
@@ -91,8 +93,9 @@ h1 {
 
 .legend {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 28px;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 12px 96px;
     margin: 36px 0 0;
     padding: 0;
     list-style: none;
@@ -121,6 +124,7 @@ details {
 }
 
 summary {
+    text-align: center;
     font: 500 18px "Poppins", sans-serif;
     color: var(--primary-color);
     cursor: pointer;
@@ -128,7 +132,7 @@ summary {
 
 details p {
     max-width: 72ch;
-    margin-top: 12px;
+    margin: 12px auto 0;
     font-size: 15px;
 }
 
@@ -143,11 +147,10 @@ details a {
 
     .top {
         margin-top: 16px;
-        text-align: center;
     }
 
     .result {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .ring {
@@ -159,6 +162,7 @@ details a {
     }
 
     .legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 16px;
     }
 }
