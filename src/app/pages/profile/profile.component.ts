@@ -35,6 +35,10 @@ export class ProfileComponent implements OnInit {
   orders: Collection[] = []
   revoking?: Access
   revokeError = ''
+  deleting?: PatientSm
+  deleteError = ''
+  deletingNow = false
+  cardKey = 0
 
   constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService, private collectionService: CollectionService,
     private tokenStorageService: TokenStorageService, private router: Router, private clipboard: Clipboard, private titleService: Title) {
@@ -78,6 +82,48 @@ export class ProfileComponent implements OnInit {
 
   get ownsSeveralPatients(): boolean {
     return new Set(this.grants.map((grant) => grant.patientId)).size > 1
+  }
+
+  deleteDependent() {
+    const patient = this.deleting
+    if (!patient) {
+      return
+    }
+    this.deletingNow = true
+    this.deleteError = ''
+    this.patientService.deleteDependent(patient.id).subscribe({
+      next: () => {
+        this.patients = this.patients.filter((other) => other.id != patient.id)
+        this.profileCache.clearPatients()
+        this.deleting = undefined
+        this.deletingNow = false
+        this.collectionService.getCollections().subscribe((orders) => this.orders = orders)
+        this.patientService.getGrantedAccess().subscribe((grants) => this.grants = grants)
+        if (this.user?.patientId == patient.id) {
+          this.switchToSelf()
+        }
+      },
+      error: (e) => {
+        this.deleteError = e.error?.message ?? 'Could not delete'
+        this.deletingNow = false
+      }
+    })
+  }
+
+  switchToSelf() {
+    const self = this.patients.find((patient) => patient.root) ?? this.patients[0]
+    if (!self) {
+      return
+    }
+    this.patientService.getPatientById(self.id).subscribe((p) => {
+      this.tokenStorageService.saveToken(p.token)
+      this.profileCache.setCurrentPatient(self.id)
+      if (this.user) {
+        this.user.patientId = self.id
+        this.tokenStorageService.saveUser(this.user)
+      }
+      this.cardKey++
+    })
   }
 
   revoke() {

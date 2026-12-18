@@ -30,6 +30,10 @@ export class ProfileCacheService {
     return this.patients$
   }
 
+  clearPatients() {
+    this.patients$ = undefined
+  }
+
   setCurrentPatient(patientId: string) {
     this.getUser().subscribe((user) => {
       user.patientId = patientId

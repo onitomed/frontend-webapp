@@ -46,16 +46,19 @@
         </div>
 
         <ul>
-            <li *ngFor="let patient of patients">
+            <li class="row" *ngFor="let patient of patients">
                 <button class="person" (click)="openPatient(patient)">
                     <span class="initials">{{ initials(patient.name) }}</span>
                     <span class="name">{{ patient.name }}</span>
-                    <span class="pill pill-blue">OPEN</span>
                 </button>
+                <button *ngIf="patient.dependent && !patient.root && patient.owner" class="icon cancel" (click)="deleting = patient; deleteError = ''" [attr.aria-label]="'Delete ' + patient.name" title="Delete">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+                <button class="pill pill-blue open" (click)="openPatient(patient)">OPEN</button>
             </li>
         </ul>
 
-        <app-patient-info-card [name]="currentName"></app-patient-info-card>
+        <app-patient-info-card *ngFor="let key of [cardKey]" [name]="currentName"></app-patient-info-card>
 
         <app-orders *ngIf="orders.length" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
 
@@ -72,6 +75,17 @@
             </li>
         </ul>
     </section>
+</div>
+
+<div class="overlay" *ngIf="deleting" (click)="deleting = undefined">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
+        <p id="delete-title">Are you sure you want to delete {{ deleting.name }} and all of their reports and medical information?</p>
+        <p class="error" *ngIf="deleteError">{{ deleteError }}</p>
+        <div class="actions">
+            <button class="pill pill-blue" (click)="deleting = undefined">NO</button>
+            <button class="pill pill-green" (click)="deleteDependent()" [disabled]="deletingNow">YES</button>
+        </div>
+    </div>
 </div>
 
 <div class="overlay" *ngIf="revoking" (click)="revoking = undefined">

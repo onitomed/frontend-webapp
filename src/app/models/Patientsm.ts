@@ -3,4 +3,5 @@ export interface PatientSm {
     name: string,
     dependent: boolean,
     root: boolean,
+    owner?: boolean,
 }

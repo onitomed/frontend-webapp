@@ -25,6 +25,10 @@ export class PatientService {
     return this.httpClient.get<[PatientSm]>(`${apiUrl}/user`, { responseType: 'json'});
   }
 
+  public deleteDependent(id: string): Observable<{ id: string }> {
+    return this.httpClient.delete<{ id: string }>(`${apiUrl}/${id}`, { responseType: 'json' });
+  }
+
   public getPatientById(id: string): Observable<Patient> {
     
     return this.httpClient.get<Patient>(`${apiUrl}/${id}`, {responseType:'json'})
