@@ -21,12 +21,12 @@ export class PatientInfoService {
     return this.httpClient.put<PatientInfo>(apiUrl, { dateOfBirth, sex }, { responseType: 'json' });
   }
 
-  public addItem(category: InfoCategory, title: string, details: string): Observable<PatientInfoItem> {
-    return this.httpClient.post<PatientInfoItem>(`${apiUrl}/items`, { category, title, details }, { responseType: 'json' });
+  public addItem(category: InfoCategory, name: string): Observable<PatientInfoItem> {
+    return this.httpClient.post<PatientInfoItem>(`${apiUrl}/items`, { category, name }, { responseType: 'json' });
   }
 
-  public updateItem(id: string, category: InfoCategory, title: string, details: string): Observable<PatientInfoItem> {
-    return this.httpClient.put<PatientInfoItem>(`${apiUrl}/items/${id}`, { category, title, details }, { responseType: 'json' });
+  public updateItem(id: string, category: InfoCategory, name: string): Observable<PatientInfoItem> {
+    return this.httpClient.put<PatientInfoItem>(`${apiUrl}/items/${id}`, { category, name }, { responseType: 'json' });
   }
 
   public deleteItem(id: string): Observable<{ id: string }> {

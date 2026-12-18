@@ -7,8 +7,7 @@ import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 interface Draft {
   id?: string
   category: InfoCategory
-  title: string
-  details: string
+  name: string
 }
 
 @Component({
@@ -81,21 +80,21 @@ export class PatientInfoComponent implements OnInit {
   }
 
   startAdd(category: InfoCategory) {
-    this.draft = { category, title: '', details: '' }
+    this.draft = { category, name: '' }
     this.error = ''
   }
 
   startEdit(item: PatientInfoItem) {
-    this.draft = { id: item._id, category: item.category, title: item.title, details: item.details ?? '' }
+    this.draft = { id: item._id, category: item.category, name: item.name }
     this.error = ''
   }
 
   saveDraft() {
     if (!this.draft || !this.info) return
-    const { id, category, title, details } = this.draft
+    const { id, category, name } = this.draft
     const request = id
-      ? this.patientInfoService.updateItem(id, category, title, details)
-      : this.patientInfoService.addItem(category, title, details)
+      ? this.patientInfoService.updateItem(id, category, name)
+      : this.patientInfoService.addItem(category, name)
     this.savingDraft = true
     request.subscribe({
       next: (saved) => {

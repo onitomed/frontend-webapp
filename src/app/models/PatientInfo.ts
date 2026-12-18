@@ -4,8 +4,7 @@ export type InfoCategory = 'allergy' | 'reaction' | 'medical'
 export interface PatientInfoItem {
     _id: string,
     category: InfoCategory,
-    title: string,
-    details?: string
+    name: string
 }
 
 export interface PatientInfo {
@@ -20,10 +19,10 @@ export const SEXES: { value: Sex, label: string }[] = [
     { value: 'other', label: 'Other' }
 ]
 
-export const INFO_CATEGORIES: { value: InfoCategory, label: string }[] = [
-    { value: 'allergy', label: 'Allergies' },
-    { value: 'reaction', label: 'Adverse drug reactions' },
-    { value: 'medical', label: 'Notes' }
+export const INFO_CATEGORIES: { value: InfoCategory, label: string, example: string }[] = [
+    { value: 'allergy', label: 'Allergies', example: 'Peanut' },
+    { value: 'reaction', label: 'Adverse drug reactions', example: 'Penicillin' },
+    { value: 'medical', label: 'Notes', example: 'Type 2 diabetes' }
 ]
 
 export function ageFrom(dateOfBirth: string): number {

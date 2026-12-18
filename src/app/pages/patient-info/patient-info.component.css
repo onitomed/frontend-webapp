@@ -81,10 +81,8 @@ section:first-of-type {
     width: 100%;
 }
 
-textarea {
-    height: auto;
-    padding: 14px 18px;
-    resize: vertical;
+.draft .field {
+    flex: 1 1 240px;
 }
 
 ul {
@@ -106,11 +104,6 @@ li {
 
 .item b {
     font: 500 18px "Poppins", sans-serif;
-}
-
-.item span {
-    grid-column: 1 / -1;
-    font-size: 15px;
 }
 
 .error {

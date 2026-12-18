@@ -33,13 +33,13 @@
             <h2>{{ category.label }}</h2>
             <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
         </div>
-        <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form"></ng-container>
+        <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
         <ul *ngIf="itemsIn(category.value).length">
             <li *ngFor="let item of itemsIn(category.value)">
-                <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form"></ng-container>
+                <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
                 <ng-template #view>
                     <div class="item">
-                        <b>{{ item.title }}</b>
+                        <b>{{ item.name }}</b>
                         <div class="end">
                             <button class="icon edit" (click)="startEdit(item)" aria-label="Edit" title="Edit">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4l11-11-4-4-11 11v4z" /><path d="M13.5 6l4 4" /></svg>
@@ -48,7 +48,6 @@
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                             </button>
                         </div>
-                        <span *ngIf="item.details">{{ item.details }}</span>
                     </div>
                 </ng-template>
             </li>
@@ -56,14 +55,9 @@
     </section>
 </div>
 
-<ng-template #form>
+<ng-template #form let-category>
     <form class="draft" *ngIf="draft" (ngSubmit)="saveDraft()" #d="ngForm">
-        <label>Title
-            <span class="field"><input type="text" name="title" [(ngModel)]="draft.title" required maxlength="120"></span>
-        </label>
-        <label>Details (optional)
-            <span class="field"><textarea name="details" [(ngModel)]="draft.details" rows="3" maxlength="2000"></textarea></span>
-        </label>
+        <span class="field"><input type="text" name="name" [(ngModel)]="draft.name" required maxlength="140" [placeholder]="category.example" [attr.aria-label]="category.label"></span>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
             <button class="pill pill-green" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
@@ -74,7 +68,7 @@
 
 <div class="overlay" *ngIf="deleting" (click)="deleting = undefined">
     <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
-        <p id="delete-title">Are you sure you want to delete {{ deleting.title }}?</p>
+        <p id="delete-title">Are you sure you want to delete {{ deleting.name }}?</p>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
             <button class="pill pill-blue" (click)="deleting = undefined">NO</button>
