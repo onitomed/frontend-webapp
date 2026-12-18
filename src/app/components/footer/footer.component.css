@@ -5,6 +5,8 @@
 }
 
 .fa {
+    display: inline-block;
+    line-height: 1;
     padding: 10px;
     font-size: 18px;
     width: 40px;
@@ -12,6 +14,13 @@
     text-decoration: none;
     border-radius: 50%;
 }
+.fa svg {
+    display: block;
+    height: 1em;
+    margin: 0 auto;
+    fill: currentColor;
+}
+
   /* Add a hover effect if you want */
   .fa:hover {
     opacity: 0.7;
