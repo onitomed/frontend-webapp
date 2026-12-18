@@ -34,9 +34,11 @@
         </li>
     </ul>
 
-    <details>
-        <summary>How AITP works</summary>
+    <details #about>
+        <summary (click)="toggleAbout($event)">How AITP works</summary>
+        <div class="about">
         <p>AITP analyzes synovium single-cell RNA sequencing data from patients with rheumatoid arthritis to determine numbers of different immune cell types and cell-type abundance phenotype (CTAP). AITP recommends drugs based on CTAP to specifically target immune dysregulation. AITP chooses from 14 drugs approved by US FDA for rheumatoid arthritis.</p>
         <p>RA is a heterogenous autoimmune disease. Drugs work on some patients and fail on others. RA patients have different types of dysregulated immune cells, known as disease heterogeneity. Medicines for RA target specific causes of inflammation (Tumor Necrosis Factor-alpha, Interleukin 6, B cells) caused by specific dysregulated immune cells. Dysregulated immune cell type is not easily determined from traditional diagnosis, but synovium biopsy scRNAseq data of a patient processed with AITP machine learning model determines dysregulated immune cell types and numbers (abundance). AITP uses these immune cell types and numbers with known biologic drug mechanisms in a transparent and explainable rule-based approach to determine best drug treatment. Based on research by <a href="https://www.broadinstitute.org/bios/soumya-raychaudhuri">Soumya Raychaudhuri</a> at Broad Institute of MIT and Harvard, Boston, United States.</p>
+        </div>
     </details>
 </div>

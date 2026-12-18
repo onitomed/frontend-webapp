@@ -1,5 +1,4 @@
 .aitp {
-    interpolate-size: allow-keywords;
     max-width: 880px;
     padding-bottom: 64px;
 }
@@ -129,16 +128,8 @@ summary {
     cursor: pointer;
 }
 
-details::details-content {
-    block-size: 0;
+.about {
     overflow: hidden;
-    opacity: 0;
-    transition: block-size 300ms ease, opacity 300ms ease, content-visibility 300ms allow-discrete;
-}
-
-details[open]::details-content {
-    block-size: auto;
-    opacity: 1;
 }
 
 details p {
@@ -149,12 +140,6 @@ details p {
 
 details a {
     color: var(--primary-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    details::details-content {
-        transition: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -168,6 +153,7 @@ details a {
 
     .result {
         grid-template-columns: minmax(0, 1fr);
+        text-align: center;
     }
 
     .ring {

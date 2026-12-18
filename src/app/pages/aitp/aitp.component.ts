@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 
 const CELL_TYPES = [
@@ -19,6 +19,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
     standalone: false
 })
 export class AitpComponent {
+  @ViewChild('about') about!: ElementRef<HTMLDetailsElement>
   patients = [
     { name: 'Healthy patient 1', healthy: true, counts: [377, 486, 110, 53, 20, 15], ctap: [] as string[], drug: 'None', how: '' },
     { name: 'RA patient 1', healthy: false, counts: [100, 36, 340, 780, 796, 58], ctap: ['T cell', 'B cell'], drug: 'Rituximab', how: 'Targets B cells through CD20' },
@@ -56,5 +57,20 @@ export class AitpComponent {
     })
     this.share = Math.round(this.cells.filter(cell => cell.highlight).reduce((sum, cell) => sum + cell.percent, 0))
     this.ctapCells = CELL_TYPES.filter(type => patient.ctap.includes(type.name)).map(type => type.plural).join(' and ')
+  }
+
+  toggleAbout(event: Event) {
+    event.preventDefault()
+    const details = this.about.nativeElement
+    const body = details.querySelector('.about') as HTMLElement
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!details.open) {
+      details.open = true
+      if (!still) body.animate([{ height: 0, opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 300, easing: 'ease-out' })
+    } else if (still) {
+      details.open = false
+    } else {
+      body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: 250, easing: 'ease-in' }).onfinish = () => details.open = false
+    }
   }
 }
