@@ -1,0 +1,62 @@
+:host {
+    display: block;
+}
+
+div {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 36px;
+    align-items: start;
+}
+
+.line {
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    width: calc((100% - 36px) * 0.75);
+    height: 2px;
+    background-color: #b9d3f6;
+}
+
+.line b {
+    display: block;
+    height: 100%;
+    background-color: var(--secondary-color);
+}
+
+.step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font: 500 15px "Manrope", sans-serif;
+    color: var(--dark-color);
+}
+
+.step i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--light-color);
+    box-shadow: inset 0 0 0 2px #b9d3f6;
+}
+
+.step.done i, .step.now i {
+    background-color: var(--secondary-color);
+    box-shadow: none;
+}
+
+.step.now {
+    font-weight: 800;
+}
+
+.step.now i {
+    box-shadow: 0 0 0 5px rgba(126, 217, 88, 0.3);
+}
+
+app-onito-mark {
+    width: 36px;
+    height: 36px;
+    margin-top: -9px;
+}

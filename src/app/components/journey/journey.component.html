@@ -1,0 +1,7 @@
+<div role="img" [attr.aria-label]="'Status: ' + steps[current]">
+    <span class="line"><b [style.width.%]="current / (steps.length - 1) * 100"></b></span>
+    <span class="step" *ngFor="let step of steps; let i = index" [class.done]="i < current" [class.now]="i == current">
+        <i></i>{{ step }}
+    </span>
+    <app-onito-mark [progress]="(current + 1) / steps.length"></app-onito-mark>
+</div>

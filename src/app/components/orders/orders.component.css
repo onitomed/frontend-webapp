@@ -20,7 +20,7 @@ ul {
 li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "who end" "fields fields" "address address";
+    grid-template-areas: "who end" "fields fields" "journey address";
     align-items: center;
     gap: 20px 24px;
 }
@@ -48,6 +48,12 @@ dl > div:last-child {
 dl.address {
     grid-area: address;
     display: block;
+    text-align: right;
+}
+
+.journey {
+    grid-area: journey;
+    width: min(100%, 480px);
 }
 
 .address dd {
@@ -56,14 +62,12 @@ dl.address {
 
 .end {
     grid-area: end;
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.status:not(:last-child) {
-    margin-right: 8px;
-}
 
 .icon {
     width: 40px;
@@ -109,22 +113,6 @@ dl.address {
     background-color: rgba(217, 83, 79, 0.08);
 }
 
-.status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 24px;
-    font-weight: 500;
-    color: var(--dark-color);
-    white-space: nowrap;
-}
-
-app-onito-mark {
-    width: 26px;
-    height: 26px;
-}
-
-
 dt {
     font: 700 15px "Manrope", sans-serif;
     letter-spacing: 0.1em;
@@ -149,16 +137,20 @@ dd {
     }
 
     li {
+        grid-template-areas: "who end" "journey journey" "fields fields" "address address";
         gap: 16px;
     }
 
-    .who, .status {
-        font-size: 18px;
+    dl.address {
+        text-align: left;
     }
 
-    app-onito-mark {
-        width: 22px;
-        height: 22px;
+    .journey {
+        width: 100%;
+    }
+
+    .who {
+        font-size: 18px;
     }
 
     .end {
