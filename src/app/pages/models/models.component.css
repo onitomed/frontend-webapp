@@ -54,10 +54,6 @@ p {
     color: var(--dark-color);
 }
 
-.summary {
-    font-weight: 700;
-}
-
 .refs {
     display: flex;
     flex-wrap: wrap;
