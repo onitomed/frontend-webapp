@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 
 @Component({
     selector: 'app-record-mark',
@@ -6,7 +6,10 @@ import { Component } from '@angular/core';
     styleUrls: ['./record-mark.component.css'],
     standalone: false
 })
-export class RecordMarkComponent {
+export class RecordMarkComponent implements OnDestroy {
+  runs = [0]
+  timer = setInterval(() => this.runs = [this.runs[0] + 1], 7000)
+
   bits = [70, 58, 84, 50, 76].flatMap((width, row) => [
     { x: 74, w: 0, color: 'secondary' },
     { x: 86, w: width, color: 'dark' },
@@ -16,4 +19,8 @@ export class RecordMarkComponent {
     ...bit,
     style: `--x: ${(k * 73) % 220 - 110}px; --y: ${(k * 47) % 120 - 60}px; --r: ${(k * 37) % 90 - 45}deg; animation-delay: ${0.2 + k * 0.05}s`
   }))
+
+  ngOnDestroy() {
+    clearInterval(this.timer)
+  }
 }
