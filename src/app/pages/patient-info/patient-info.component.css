@@ -73,6 +73,19 @@ section:first-of-type {
     flex-basis: 200px;
 }
 
+.basics .dob {
+    flex-basis: 320px;
+}
+
+.dob .field {
+    display: flex;
+    gap: 8px;
+}
+
+.dob select {
+    padding: 0 12px;
+}
+
 .btn {
     position: relative;
     display: inline-flex;

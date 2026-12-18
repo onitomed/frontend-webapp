@@ -23,8 +23,11 @@ export class PatientInfoComponent implements OnInit {
   categories = INFO_CATEGORIES
   kinds: Record<InfoCategory, string> = { allergy: 'allergy', reaction: 'drug reaction', medical: 'note' }
   sexes = SEXES
-  today = new Date().toLocaleDateString('en-CA')
-  dateOfBirth = ''
+  months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  years = Array.from({ length: new Date().getFullYear() - 1899 }, (_, i) => new Date().getFullYear() - i)
+  day: number | null = null
+  month: number | null = null
+  year: number | null = null
   sex: Sex | null = null
   savingBasics = false
   saved?: 'basics' | InfoCategory
@@ -57,8 +60,31 @@ export class PatientInfoComponent implements OnInit {
 
   setInfo(info: PatientInfo) {
     this.info = info
-    this.dateOfBirth = info.dateOfBirth?.slice(0, 10) ?? ''
+    const [year, month, day] = info.dateOfBirth ? info.dateOfBirth.slice(0, 10).split('-').map(Number) : [null, null, null]
+    this.year = year
+    this.month = month
+    this.day = day
     this.sex = info.sex
+  }
+
+  get days(): number[] {
+    const count = this.month ? new Date(this.year ?? 2000, this.month, 0).getDate() : 31
+    return Array.from({ length: count }, (_, i) => i + 1)
+  }
+
+  clampDay() {
+    if (this.day && this.day > this.days.length) this.day = this.days.length
+  }
+
+  get dateOfBirth(): string {
+    if (!this.day || !this.month || !this.year) return ''
+    return `${this.year}-${String(this.month).padStart(2, '0')}-${String(this.day).padStart(2, '0')}`
+  }
+
+  get dobValid(): boolean {
+    const parts = [this.day, this.month, this.year].filter((part) => part != null).length
+    if (parts == 0) return true
+    return parts == 3 && this.dateOfBirth <= new Date().toLocaleDateString('en-CA')
   }
 
   get basicsChanged(): boolean {

@@ -9,8 +9,21 @@
 
     <section>
         <form class="basics" (ngSubmit)="saveBasics()">
-            <label>Date of birth
-                <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" min="1900-01-01" [max]="today"></span>
+            <label class="dob">Date of birth
+                <span class="field">
+                    <select name="day" [(ngModel)]="day" aria-label="Day">
+                        <option [ngValue]="null">Day</option>
+                        <option *ngFor="let option of days" [ngValue]="option">{{ option }}</option>
+                    </select>
+                    <select name="month" [(ngModel)]="month" (ngModelChange)="clampDay()" aria-label="Month">
+                        <option [ngValue]="null">Month</option>
+                        <option *ngFor="let option of months; let i = index" [ngValue]="i + 1">{{ option }}</option>
+                    </select>
+                    <select name="year" [(ngModel)]="year" (ngModelChange)="clampDay()" aria-label="Year">
+                        <option [ngValue]="null">Year</option>
+                        <option *ngFor="let option of years" [ngValue]="option">{{ option }}</option>
+                    </select>
+                </span>
             </label>
             <label>Sex
                 <span class="field">
@@ -21,7 +34,7 @@
                 </span>
             </label>
             <span class="btn">
-                <button class="pill pill-blue" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
+                <button class="pill pill-blue" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid">SAVE</button>
                 <app-check *ngIf="saved == 'basics'"></app-check>
             </span>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
