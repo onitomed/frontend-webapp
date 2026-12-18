@@ -6,7 +6,7 @@
         </a>
     </div>
     <p class="who" *ngIf="name"><span>{{ name }}</span><span class="mobile-only">{{ brief }}</span></p>
-    <dl class="desktop-only">
+    <dl class="desktop-only" [class.pair]="!info.items.length">
         <div><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
         <div><dt>Sex</dt><dd>{{ sex }}</dd></div>
     </dl>

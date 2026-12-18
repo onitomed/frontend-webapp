@@ -6,7 +6,6 @@
 .head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
 }
 
@@ -34,8 +33,26 @@ dl > div:last-child {
     text-align: right;
 }
 
+dl.pair {
+    justify-content: start;
+    column-gap: 56px;
+}
+
+dl.pair > div:last-child {
+    text-align: left;
+}
+
 dl > div:last-child {
     text-align: right;
+}
+
+dl.pair {
+    justify-content: start;
+    column-gap: 56px;
+}
+
+dl.pair > div:last-child {
+    text-align: left;
 }
 
 @media (max-width: 768px) {

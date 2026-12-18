@@ -78,7 +78,7 @@ section:first-of-type {
     display: inline-flex;
 }
 
-.btn .pill, .actions .pill-blue {
+.btn .pill, .draft .pill-blue {
     width: 120px;
 }
 
@@ -141,7 +141,7 @@ li {
         gap: 48px;
     }
 
-    .btn .pill, .actions .pill-blue {
+    .btn .pill, .draft .pill-blue {
         width: 100px;
     }
 

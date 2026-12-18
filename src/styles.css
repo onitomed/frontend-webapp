@@ -442,6 +442,10 @@ button {
     gap: 14px;
 }
 
+.dialog .actions .pill {
+    width: 100px;
+}
+
 @keyframes fade-in {
     from { opacity: 0; }
 }
