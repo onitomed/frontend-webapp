@@ -35,7 +35,7 @@ export class PatientInfoComponent implements OnInit {
   error = ''
 
   constructor(private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private titleService: Title) {
-    this.titleService.setTitle("Patient Information - ONITO");
+    this.titleService.setTitle("Medical Information - ONITO");
   }
 
   ngOnInit(): void {
