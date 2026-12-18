@@ -33,7 +33,6 @@ import { ResetPasswordComponent } from './pages/reset-password/reset-password.co
 import { BookCollectionComponent } from './pages/book-collection/book-collection.component';
 import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
-import { OnitoMarkComponent } from './components/onito-mark/onito-mark.component';
 import { JourneyComponent } from './components/journey/journey.component';
 
 
@@ -77,7 +76,6 @@ const appRoutes: Routes = [
         BookCollectionComponent,
         OrdersComponent,
         CollectionDoneComponent,
-        OnitoMarkComponent,
         JourneyComponent
     ],
     bootstrap: [AppComponent], 

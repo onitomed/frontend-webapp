@@ -63,6 +63,7 @@ dl.address {
 .end {
     grid-area: end;
     justify-self: end;
+    transform: translateY(-1px);
     display: flex;
     align-items: center;
     gap: 16px;
@@ -132,6 +133,10 @@ dd {
 }
 
 @media (max-width: 768px) {
+    .end {
+        transform: translateY(-0.5px);
+    }
+
     h2 {
         font-size: 24px;
     }

@@ -11,7 +11,7 @@
         <div class="end">
             <ng-container *ngIf="order.status == 'booked'">
                 <a class="icon edit" routerLink="/collection" [queryParams]="{ edit: order.id }" aria-label="Edit collection" title="Edit">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4l11-11-4-4-11 11v4z" /><path d="M13.5 6l4 4" /></svg>
                 </a>
                 <button class="icon cancel" (click)="cancelling = order; cancelError = ''" aria-label="Cancel collection" title="Cancel">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
