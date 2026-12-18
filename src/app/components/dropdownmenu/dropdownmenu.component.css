@@ -3,32 +3,6 @@
     display: inline-flex;
   }
   
-  .add-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 11px 11px;
-    background-color: var(--primary-color);
-    color: #fff;
-    
-    cursor: pointer;
-    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
-    white-space: nowrap;
-    border: 5px solid var(--primary-color);
-    border-radius: 111px;
-    font-size: 18px;
-  }
-  
-  .add-btn:active {
-    transform: scale(0.97);
-  }
-
-  .add-btn:hover {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 5px solid var(--primary-color);
-  }
-  
   .add-btn .chev {
     transition: transform 0.18s ease;
   }
@@ -113,13 +87,6 @@
     line-height: 1.3;
   }
   @media (max-width: 550px) {
-    .add-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 9px;
-      font-size: 18px; 
-    }
     .menu {
       position: fixed;
       top: auto;

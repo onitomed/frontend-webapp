@@ -141,23 +141,6 @@ a {
     color: var(--dark-color);
 }
 
-.btn {
-    display: inline-block;
-    padding: 10px 30px;
-    cursor: pointer;
-    background-color: var(--primary-color);
-    color: #f6f6f6;
-    border: 5px solid var(--primary-color);
-    border-radius: 111px;
-    font-size: 18px;
-}
-
-.btn:hover {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 5px solid var(--primary-color);
-}
-
 /* Background & colored buttons*/
 .bg-primary,
 .btn-primary {
@@ -387,16 +370,16 @@ a {
 }
 
 /* Button motion: quick tint on hover, press feedback on pointer down */
-.pill, .btn {
+.pill {
     transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out),
         box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
-.pill:not(:disabled):hover, .btn:hover {
+.pill:not(:disabled):hover {
     box-shadow: 0 6px 16px rgba(0, 34, 64, 0.12);
 }
 
-.pill:not(:disabled):active, .btn:active {
+.pill:not(:disabled):active {
     transform: scale(0.97);
     box-shadow: none;
     transition-duration: 80ms;
@@ -420,7 +403,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pill:not(:disabled):active, .btn:active {
+    .pill:not(:disabled):active {
         transform: none;
     }
 }
