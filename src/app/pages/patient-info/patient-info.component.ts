@@ -32,6 +32,7 @@ export class PatientInfoComponent implements OnInit {
   sex: Sex | null = null
   savingBasics = false
   basicsSaved = false
+  private savedTimer?: ReturnType<typeof setTimeout>
   basicsError = ''
   draft?: Draft
   savingDraft = false
@@ -70,6 +71,8 @@ export class PatientInfoComponent implements OnInit {
         this.setInfo({ ...info, items: this.info?.items ?? info.items })
         this.basicsSaved = true
         this.savingBasics = false
+        clearTimeout(this.savedTimer)
+        this.savedTimer = setTimeout(() => this.basicsSaved = false, 5000)
       },
       error: (e) => {
         this.basicsError = e.error?.message ?? 'Could not save'

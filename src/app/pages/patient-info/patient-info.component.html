@@ -8,7 +8,6 @@
     <p class="who" *ngIf="name">{{ name }}</p>
 
     <section>
-        <h2>Date of birth and sex</h2>
         <form class="basics" (ngSubmit)="saveBasics()">
             <label>Date of birth
                 <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" (ngModelChange)="basicsSaved = false" min="1900-01-01" [max]="today"></span>
@@ -23,7 +22,7 @@
             </label>
             <div class="actions">
                 <button class="pill pill-green" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
-                <app-check *ngIf="basicsSaved"></app-check>
+                <span class="saved"><app-check *ngIf="basicsSaved"></app-check></span>
             </div>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
         </form>

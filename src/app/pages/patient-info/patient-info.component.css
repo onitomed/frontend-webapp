@@ -65,8 +65,21 @@ label {
     font: 600 15px "Manrope", sans-serif;
 }
 
+.basics {
+    margin-top: 0;
+}
+
+section:first-of-type {
+    margin-top: 52px;
+}
+
 .basics label {
     flex-basis: 200px;
+}
+
+.saved {
+    width: 36px;
+    height: 36px;
 }
 
 .field > * {
