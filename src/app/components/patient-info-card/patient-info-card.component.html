@@ -9,6 +9,8 @@
     <dl>
         <div><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
         <div><dt>Sex</dt><dd>{{ sex }}</dd></div>
+    </dl>
+    <dl *ngIf="info.items.length">
         <ng-container *ngFor="let category of categories">
             <div *ngIf="summary(category.value)"><dt>{{ category.label }}</dt><dd>{{ summary(category.value) }}</dd></div>
         </ng-container>

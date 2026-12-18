@@ -23,7 +23,6 @@ import { FooterComponent } from './components/footer/footer.component';
 import { AitpComponent } from './pages/aitp/aitp.component';
 import { DropdownmenuComponent } from './components/dropdownmenu/dropdownmenu.component';
 import { PatientInfoComponent } from './pages/patient-info/patient-info.component';
-import { NotesComponent } from './pages/notes/notes.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
@@ -43,6 +42,7 @@ const appRoutes: Routes = [
   {path: 'profile', component: ProfileComponent},
   {path: 'collection', component: BookCollectionComponent},
   {path: 'add-reports', redirectTo: 'home'},
+  {path: 'notes', redirectTo: 'patient-info'},
   {path: 'models', component: ModelsComponent},
   {path: 'register', component: RegisterComponent},
   {path: 'forgot-password', component: ForgotPasswordComponent},
@@ -51,7 +51,6 @@ const appRoutes: Routes = [
   {path: 'reports', component: ReportsComponent},
   {path: 'view', component: ViewComponent},
   {path: 'aitp', component: AitpComponent},
-  {path: 'notes', component: NotesComponent},
   {path: 'patient-info', component: PatientInfoComponent},
 ]
 

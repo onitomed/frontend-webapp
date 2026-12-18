@@ -24,9 +24,18 @@ h2 {
 
 dl {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 36px 32px;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    gap: 36px 24px;
     margin: 36px 0 0;
+}
+
+dl > div:last-child {
+    text-align: right;
+}
+
+dl > div:last-child {
+    text-align: right;
 }
 
 @media (max-width: 768px) {
@@ -36,5 +45,18 @@ dl {
 
     .who {
         font-size: 18px;
+    }
+
+    dl {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    dl > div:nth-child(odd) {
+        text-align: left;
+    }
+
+    dl > div:nth-child(even) {
+        text-align: right;
     }
 }
