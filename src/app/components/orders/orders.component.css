@@ -27,7 +27,6 @@ li {
 
 .who {
     grid-area: who;
-    transform: translateY(1.5px);
     font-size: 24px;
     font-weight: 500;
     color: var(--dark-color);
@@ -113,15 +112,16 @@ dl.address {
 .status {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font: 700 15px "Manrope", sans-serif;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 500;
     color: var(--dark-color);
     white-space: nowrap;
 }
 
 app-onito-mark {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
 }
 
 
@@ -152,8 +152,17 @@ dd {
         gap: 16px;
     }
 
-    .who {
-        transform: none;
+    .who, .status {
+        font-size: 18px;
+    }
+
+    app-onito-mark {
+        width: 22px;
+        height: 22px;
+    }
+
+    .end {
+        gap: 12px;
     }
 
     dl {
