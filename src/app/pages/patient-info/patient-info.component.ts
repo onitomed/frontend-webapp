@@ -21,19 +21,25 @@ export class PatientInfoComponent implements OnInit {
   info?: PatientInfo
   name = ''
   categories = INFO_CATEGORIES
+  hints: Record<InfoCategory, string> = {
+    allergy: 'Medicines, foods or anything else that causes an allergic reaction',
+    reaction: 'Medicines that caused side effects or a bad reaction',
+    medical: 'Long-term conditions, surgeries, implants, blood group and anything useful in an emergency or at home'
+  }
   sexes = SEXES
   today = new Date().toLocaleDateString('en-CA')
   dateOfBirth = ''
   sex: Sex | null = null
   savingBasics = false
-  basicsMessage = ''
+  basicsSaved = false
+  basicsError = ''
   draft?: Draft
   savingDraft = false
   deleting?: PatientInfoItem
   error = ''
 
   constructor(private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private titleService: Title) {
-    this.titleService.setTitle("Patient Info - ONITO");
+    this.titleService.setTitle("Patient Information - ONITO");
   }
 
   ngOnInit(): void {
@@ -57,15 +63,16 @@ export class PatientInfoComponent implements OnInit {
 
   saveBasics() {
     this.savingBasics = true
-    this.basicsMessage = ''
+    this.basicsSaved = false
+    this.basicsError = ''
     this.patientInfoService.updateBasics(this.dateOfBirth || null, this.sex).subscribe({
       next: (info) => {
         this.setInfo({ ...info, items: this.info?.items ?? info.items })
-        this.basicsMessage = 'Saved'
+        this.basicsSaved = true
         this.savingBasics = false
       },
       error: (e) => {
-        this.basicsMessage = e.error?.message ?? 'Could not save'
+        this.basicsError = e.error?.message ?? 'Could not save'
         this.savingBasics = false
       }
     })

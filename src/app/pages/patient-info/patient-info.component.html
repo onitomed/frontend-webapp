@@ -1,45 +1,57 @@
 <div class="container patient-info" *ngIf="info">
-    <h1>Patient Info</h1>
+    <div class="top">
+        <a class="icon open" routerLink="/profile" aria-label="Back to profile" title="Back to profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
+        </a>
+        <h1>Patient Information</h1>
+    </div>
     <p class="who" *ngIf="name">{{ name }}</p>
 
-    <form class="basics" (ngSubmit)="saveBasics()">
-        <label>Date of birth
-            <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" min="1900-01-01" [max]="today"></span>
-        </label>
-        <label>Sex
-            <span class="field">
-                <select name="sex" [(ngModel)]="sex">
-                    <option [ngValue]="null">Select</option>
-                    <option *ngFor="let option of sexes" [ngValue]="option.value">{{ option.label }}</option>
-                </select>
-            </span>
-        </label>
-        <button class="pill pill-green" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
-        <p class="status" *ngIf="basicsMessage" role="status">{{ basicsMessage }}</p>
-    </form>
+    <section>
+        <h2>Date of birth and sex</h2>
+        <form class="basics" (ngSubmit)="saveBasics()">
+            <label>Date of birth
+                <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" (ngModelChange)="basicsSaved = false" min="1900-01-01" [max]="today"></span>
+            </label>
+            <label>Sex
+                <span class="field">
+                    <select name="sex" [(ngModel)]="sex" (ngModelChange)="basicsSaved = false">
+                        <option [ngValue]="null">Select</option>
+                        <option *ngFor="let option of sexes" [ngValue]="option.value">{{ option.label }}</option>
+                    </select>
+                </span>
+            </label>
+            <div class="actions">
+                <button class="pill pill-green" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
+                <app-check *ngIf="basicsSaved"></app-check>
+            </div>
+            <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
+        </form>
+    </section>
 
     <section *ngFor="let category of categories">
         <div class="head">
             <h2>{{ category.label }}</h2>
             <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
         </div>
+        <p class="hint">{{ hints[category.value] }}</p>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form"></ng-container>
         <p class="empty" *ngIf="!itemsIn(category.value).length && !(draft && !draft.id && draft.category == category.value)">None added</p>
-        <ul>
+        <ul *ngIf="itemsIn(category.value).length">
             <li *ngFor="let item of itemsIn(category.value)">
                 <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form"></ng-container>
                 <ng-template #view>
-                    <div class="text">
+                    <div class="item">
                         <b>{{ item.title }}</b>
+                        <div class="end">
+                            <button class="icon edit" (click)="startEdit(item)" aria-label="Edit" title="Edit">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4l11-11-4-4-11 11v4z" /><path d="M13.5 6l4 4" /></svg>
+                            </button>
+                            <button class="icon cancel" (click)="deleting = item; error = ''" aria-label="Delete" title="Delete">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                            </button>
+                        </div>
                         <span *ngIf="item.details">{{ item.details }}</span>
-                    </div>
-                    <div class="end">
-                        <button class="icon edit" (click)="startEdit(item)" aria-label="Edit" title="Edit">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h4l11-11-4-4-11 11v4z" /><path d="M13.5 6l4 4" /></svg>
-                        </button>
-                        <button class="icon cancel" (click)="deleting = item; error = ''" aria-label="Delete" title="Delete">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                        </button>
                     </div>
                 </ng-template>
             </li>

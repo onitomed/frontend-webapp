@@ -3,8 +3,24 @@
     padding-bottom: 64px;
 }
 
+.top, .head, .end, .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.top {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    margin-top: 28px;
+}
+
+h1, .who {
+    text-align: center;
+}
+
 h1 {
-    margin: 28px 0 0;
+    margin: 0;
     color: var(--primary-color);
 }
 
@@ -13,54 +29,8 @@ h1 {
     font: 500 24px "Poppins", sans-serif;
 }
 
-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 16px 20px;
-}
-
-.basics {
-    margin: 32px 0 56px;
-}
-
-label {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font: 600 15px "Manrope", sans-serif;
-}
-
-.basics label {
-    flex: 1 1 200px;
-}
-
-.draft {
-    margin: 16px 0 24px;
-}
-
-.draft label {
-    flex: 1 1 100%;
-}
-
-.field input, .field select, .field textarea {
-    width: 100%;
-}
-
-textarea {
-    height: auto;
-    padding: 14px 18px;
-    resize: vertical;
-}
-
 section {
-    margin-bottom: 48px;
-}
-
-.head, li, .end, .actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    margin-top: 50px;
 }
 
 .head {
@@ -71,6 +41,42 @@ h2 {
     margin: 0;
     font-size: 32px;
     font-weight: 500;
+    color: var(--primary-color);
+}
+
+.hint {
+    margin: 8px 0 0;
+    font-size: 15px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 36px 20px;
+    margin-top: 33px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 100%;
+    font: 600 15px "Manrope", sans-serif;
+}
+
+.basics label {
+    flex-basis: 200px;
+}
+
+.field > * {
+    width: 100%;
+}
+
+textarea {
+    height: auto;
+    padding: 14px 18px;
+    resize: vertical;
 }
 
 ul {
@@ -80,27 +86,27 @@ ul {
 }
 
 li {
-    justify-content: space-between;
-    padding: 18px 0 0;
+    margin-top: 36px;
 }
 
-.text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
+.item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
 }
 
-.text b {
+.item b {
     font: 500 18px "Poppins", sans-serif;
 }
 
-.text span, .empty, .status {
+.item span {
+    grid-column: 1 / -1;
     font-size: 15px;
 }
 
 .empty {
-    margin: 16px 0 0;
+    margin: 36px 0 0;
 }
 
 .error {
@@ -115,8 +121,11 @@ li {
         padding: 0 20px 48px;
     }
 
-    h1 {
+    .top {
         margin-top: 16px;
+    }
+
+    h1 {
         font-size: 32px;
     }
 

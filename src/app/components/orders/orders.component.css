@@ -11,6 +11,10 @@ h2 {
     color: var(--dark-color);
 }
 
+:host-context(app-profile) h2 {
+    color: var(--primary-color);
+}
+
 ul {
     display: flex;
     flex-direction: column;

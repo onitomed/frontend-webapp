@@ -40,14 +40,10 @@ h2 {
     font-size: 32px;
     font-weight: 500;
     line-height: 1.1;
-    color: var(--dark-color);
+    color: var(--primary-color);
 }
 
 
-
-.bookings {
-    margin-top: 10px;
-}
 
 .after-bookings {
     margin-top: 38px;

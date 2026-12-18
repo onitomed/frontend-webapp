@@ -57,7 +57,7 @@
 
         <app-patient-info-card [name]="currentName"></app-patient-info-card>
 
-        <app-orders *ngIf="orders.length" class="bookings" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
+        <app-orders *ngIf="orders.length" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
 
         <h2 [class.after-bookings]="orders.length">Granted Access</h2>
         <p class="empty" *ngIf="!grants.length">No one else has access to your medical reports</p>
