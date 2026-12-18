@@ -22,7 +22,6 @@ import { SpinnerComponent } from './components/spinner/spinner.component';
 import { SelectpatientComponent } from './components/selectpatient/selectpatient.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { AitpComponent } from './pages/aitp/aitp.component';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DropdownmenuComponent } from './components/dropdownmenu/dropdownmenu.component';
 import { PatientInfoComponent } from './pages/patient-info/patient-info.component';
 import { NotesComponent } from './pages/notes/notes.component';
@@ -81,6 +80,6 @@ const appRoutes: Routes = [
         RecordMarkComponent
     ],
     bootstrap: [AppComponent], 
-    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule, NgxChartsModule],
+    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule],
     providers: [authInterceptorProviders, { provide: LocationStrategy, useClass: HashLocationStrategy }, provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }

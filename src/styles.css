@@ -606,16 +606,3 @@ h3, h4, h5, h6 {
 small, input, select, textarea, button {
     font-size: 15px;
 }
-
-.ngx-charts text {
-    font-size: 15px !important;
-}
-
-.ngx-charts-outer .legend-title-text {
-    font-size: 15px;
-}
-
-.ngx-charts-outer .legend-label-text {
-    color: var(--dark-color);
-    font-size: 15px !important;
-}
