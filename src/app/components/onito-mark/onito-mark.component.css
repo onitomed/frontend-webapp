@@ -18,11 +18,6 @@ circle {
     stroke-width: 13.93;
 }
 
-.track {
-    stroke: rgba(0, 97, 224, 0.18);
-    stroke-width: 9.45;
-}
-
 .blue {
     stroke: var(--primary-color);
     stroke-width: 9.45;
