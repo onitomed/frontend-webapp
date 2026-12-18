@@ -23,9 +23,14 @@ h2 {
 
 dl {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
     gap: 36px 24px;
     margin: 35px 0 0;
+}
+
+dl > div:nth-child(3n + 2) {
+    text-align: center;
 }
 
 dl > div:nth-child(3n) {
