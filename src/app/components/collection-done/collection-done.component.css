@@ -46,6 +46,7 @@ h1 {
 
 app-record-mark {
     width: min(100%, 400px);
+    transform: translateY(-14px);
 }
 
 .milestone p {

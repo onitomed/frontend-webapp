@@ -77,7 +77,7 @@
         <p id="revoke-title">Are you sure you want to revoke access to your medical data from {{ revoking.userName }}?</p>
         <p class="error" *ngIf="revokeError">{{ revokeError }}</p>
         <div class="actions">
-            <button class="pill pill-green" (click)="revoking = undefined">NO</button>
+            <button class="pill pill-blue" (click)="revoking = undefined">NO</button>
             <button class="pill pill-outline" (click)="revoke()">YES</button>
         </div>
     </div>
