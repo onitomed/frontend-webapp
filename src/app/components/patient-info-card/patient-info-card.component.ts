@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, ageFrom } from 'src/app/models/PatientInfo';
+import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, ageFrom, excerpt } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 
 @Component({
@@ -30,6 +30,10 @@ export class PatientInfoCardComponent implements OnInit {
   get brief(): string {
     const sex = SEXES.find((option) => option.value == this.info?.sex)?.label
     return [this.age != null ? `${this.age} years` : '', sex ?? ''].filter(Boolean).join(', ')
+  }
+
+  short(text: string): string {
+    return excerpt(text)
   }
 
   itemsIn(category: InfoCategory): PatientInfoItem[] {

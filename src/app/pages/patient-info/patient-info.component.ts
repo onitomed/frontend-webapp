@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
+import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex, excerpt } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 
@@ -97,7 +97,35 @@ export class PatientInfoComponent implements OnInit {
   }
 
   focusDraft() {
-    setTimeout(() => (document.querySelector('form.draft input') as HTMLInputElement | null)?.focus())
+    setTimeout(() => {
+      const box = document.querySelector('form.draft textarea') as HTMLTextAreaElement | null
+      if (!box) return
+      this.grow(box)
+      box.focus()
+      box.setSelectionRange(box.value.length, box.value.length)
+    })
+  }
+
+  grow(box: HTMLTextAreaElement) {
+    const from = box.offsetHeight
+    box.style.transition = 'none'
+    box.style.height = '0'
+    const to = Math.max(56, box.scrollHeight + box.offsetHeight - box.clientHeight)
+    box.style.overflowY = to > parseFloat(getComputedStyle(box).maxHeight) ? 'auto' : 'hidden'
+    box.style.height = from + 'px'
+    box.offsetHeight
+    box.style.transition = ''
+    box.style.height = to + 'px'
+  }
+
+  onEnter(event: KeyboardEvent, valid: boolean | null) {
+    if (event.shiftKey) return
+    event.preventDefault()
+    if (valid && !this.savingDraft) this.saveDraft()
+  }
+
+  short(text: string): string {
+    return excerpt(text)
   }
 
   itemsIn(category: InfoCategory): PatientInfoItem[] {

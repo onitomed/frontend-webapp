@@ -60,7 +60,7 @@
 
 <ng-template #form let-category>
     <form class="draft" *ngIf="draft" (ngSubmit)="saveDraft()" #d="ngForm">
-        <span class="field"><input type="text" name="name" [(ngModel)]="draft.name" required maxlength="140" [placeholder]="category.example" [attr.aria-label]="category.label"></span>
+        <span class="field"><textarea name="name" rows="1" [(ngModel)]="draft.name" required [maxlength]="category.max" [placeholder]="category.example" [attr.aria-label]="category.label" (input)="grow($any($event.target))" (keydown.enter)="onEnter($any($event), d.valid)"></textarea></span>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
             <button class="pill pill-outline" type="button" (click)="draft = undefined">CANCEL</button>
@@ -71,7 +71,7 @@
 
 <div class="overlay" *ngIf="deleting" (click)="deleting = undefined">
     <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
-        <p id="delete-title">Are you sure you want to delete {{ deleting.name }}?</p>
+        <p id="delete-title">Are you sure you want to delete {{ short(deleting.name) }}?</p>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
             <button class="pill pill-blue" (click)="deleting = undefined">NO</button>

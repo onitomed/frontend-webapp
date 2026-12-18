@@ -15,7 +15,7 @@
                     <dt>{{ category.label }}</dt>
                     <dd>
                         <ng-container *ngFor="let item of items.slice(0, 3); let last = last">
-                            <a class="entry" routerLink="/patient-info" [queryParams]="{ item: item._id }" [title]="item.name">{{ item.name }}</a><ng-container *ngIf="!last">, </ng-container>
+                            <a class="entry" routerLink="/patient-info" [queryParams]="{ item: item._id }">{{ short(item.name) }}</a><ng-container *ngIf="!last">, </ng-container>
                         </ng-container>
                         <a *ngIf="items.length > 3" routerLink="/patient-info" [queryParams]="{ item: items[3]._id }"> +{{ items.length - 3 }} more</a>
                     </dd>
