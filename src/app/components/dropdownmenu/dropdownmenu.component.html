@@ -22,7 +22,7 @@
         </button>
       </div>
   
-      <div class="mitem" *ngFor="let item of menuItems" [routerLink]="[item.link]">
+      <div class="mitem" *ngFor="let item of menuItems" [routerLink]="[item.link]" [queryParams]="item.query">
         
         <div class="ibox" [style.background]="item.color">
           <ng-container [ngSwitch]="item.icon">

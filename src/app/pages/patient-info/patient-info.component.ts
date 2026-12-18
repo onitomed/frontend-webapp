@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
@@ -25,7 +26,7 @@ export class PatientInfoComponent implements OnInit {
   dateOfBirth = ''
   sex: Sex | null = null
   savingBasics = false
-  basicsSaved = false
+  saved?: 'basics' | InfoCategory
   private savedTimer?: ReturnType<typeof setTimeout>
   basicsError = ''
   draft?: Draft
@@ -33,12 +34,17 @@ export class PatientInfoComponent implements OnInit {
   deleting?: PatientInfoItem
   error = ''
 
-  constructor(private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private titleService: Title) {
+  constructor(private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private route: ActivatedRoute, private titleService: Title) {
     this.titleService.setTitle("Medical Information - ONITO");
   }
 
   ngOnInit(): void {
-    this.patientInfoService.getInfo().subscribe((info) => this.setInfo(info))
+    this.patientInfoService.getInfo().subscribe((info) => {
+      this.setInfo(info)
+      const add = this.route.snapshot.queryParamMap.get('add')
+      const category = this.categories.find((option) => option.value == add)
+      if (category) this.startAdd(category.value)
+    })
     this.profileCache.getUser().subscribe((user) => {
       this.profileCache.getPatients().subscribe((patients) => {
         this.name = (patients.find((patient) => patient.id == user.patientId) ?? patients[0])?.name ?? ''
@@ -58,21 +64,31 @@ export class PatientInfoComponent implements OnInit {
 
   saveBasics() {
     this.savingBasics = true
-    this.basicsSaved = false
     this.basicsError = ''
     this.patientInfoService.updateBasics(this.dateOfBirth || null, this.sex).subscribe({
       next: (info) => {
         this.setInfo({ ...info, items: this.info?.items ?? info.items })
-        this.basicsSaved = true
         this.savingBasics = false
-        clearTimeout(this.savedTimer)
-        this.savedTimer = setTimeout(() => this.basicsSaved = false, 5000)
+        this.showSaved('basics')
       },
       error: (e) => {
         this.basicsError = e.error?.message ?? 'Could not save'
         this.savingBasics = false
       }
     })
+  }
+
+  showSaved(key: 'basics' | InfoCategory) {
+    clearTimeout(this.savedTimer)
+    this.saved = undefined
+    setTimeout(() => {
+      this.saved = key
+      this.savedTimer = setTimeout(() => this.saved = undefined, 5000)
+    })
+  }
+
+  focusDraft() {
+    setTimeout(() => (document.querySelector('form.draft input') as HTMLInputElement | null)?.focus())
   }
 
   itemsIn(category: InfoCategory): PatientInfoItem[] {
@@ -82,11 +98,13 @@ export class PatientInfoComponent implements OnInit {
   startAdd(category: InfoCategory) {
     this.draft = { category, name: '' }
     this.error = ''
+    this.focusDraft()
   }
 
   startEdit(item: PatientInfoItem) {
     this.draft = { id: item._id, category: item.category, name: item.name }
     this.error = ''
+    this.focusDraft()
   }
 
   saveDraft() {
@@ -102,6 +120,7 @@ export class PatientInfoComponent implements OnInit {
         this.info!.items = id ? items.map((item) => item._id == id ? saved : item) : [...items, saved]
         this.draft = undefined
         this.savingDraft = false
+        this.showSaved(category)
       },
       error: (e) => {
         this.error = e.error?.message ?? 'Could not save'

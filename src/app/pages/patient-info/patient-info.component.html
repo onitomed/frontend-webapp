@@ -10,20 +10,20 @@
     <section>
         <form class="basics" (ngSubmit)="saveBasics()">
             <label>Date of birth
-                <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" (ngModelChange)="basicsSaved = false" min="1900-01-01" [max]="today"></span>
+                <span class="field"><input type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth" min="1900-01-01" [max]="today"></span>
             </label>
             <label>Sex
                 <span class="field">
-                    <select name="sex" [(ngModel)]="sex" (ngModelChange)="basicsSaved = false">
+                    <select name="sex" [(ngModel)]="sex">
                         <option [ngValue]="null">Select</option>
                         <option *ngFor="let option of sexes" [ngValue]="option.value">{{ option.label }}</option>
                     </select>
                 </span>
             </label>
-            <div class="actions">
-                <button class="pill pill-green" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
-                <span class="saved"><app-check *ngIf="basicsSaved"></app-check></span>
-            </div>
+            <span class="btn">
+                <button class="pill pill-blue" type="submit" [disabled]="savingBasics || !basicsChanged">SAVE</button>
+                <app-check *ngIf="saved == 'basics'"></app-check>
+            </span>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
         </form>
     </section>
@@ -31,7 +31,10 @@
     <section *ngFor="let category of categories">
         <div class="head">
             <h2>{{ category.label }}</h2>
-            <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
+            <span class="btn">
+                <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
+                <app-check *ngIf="saved == category.value"></app-check>
+            </span>
         </div>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
         <ul *ngIf="itemsIn(category.value).length">
@@ -60,8 +63,8 @@
         <span class="field"><input type="text" name="name" [(ngModel)]="draft.name" required maxlength="140" [placeholder]="category.example" [attr.aria-label]="category.label"></span>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
-            <button class="pill pill-green" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
             <button class="pill pill-outline" type="button" (click)="draft = undefined">CANCEL</button>
+            <button class="pill pill-blue" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
         </div>
     </form>
 </ng-template>

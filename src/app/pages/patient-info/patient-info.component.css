@@ -1,6 +1,7 @@
 .patient-info {
     max-width: 780px;
     padding-bottom: 64px;
+    overflow: visible;
 }
 
 .top, .head, .end, .actions {
@@ -72,9 +73,20 @@ section:first-of-type {
     flex-basis: 200px;
 }
 
-.saved {
-    width: 36px;
-    height: 36px;
+.btn {
+    position: relative;
+    display: inline-flex;
+}
+
+.btn .pill, .actions .pill-blue {
+    width: 120px;
+}
+
+app-check {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 16px);
+    transform: translateY(-50%);
 }
 
 .field > * {
@@ -113,10 +125,30 @@ li {
     color: var(--error-color);
 }
 
+@media (max-width: 900px) {
+    app-check {
+        left: auto;
+        right: calc(100% + 12px);
+    }
+}
+
 @media (max-width: 768px) {
     .patient-info {
         padding: 0 20px 48px;
     }
+
+    .head {
+        gap: 48px;
+    }
+
+    .btn .pill, .actions .pill-blue {
+        width: 100px;
+    }
+
+    form > .btn, .actions {
+        margin-left: auto;
+    }
+
 
     .top {
         margin-top: 16px;

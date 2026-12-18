@@ -32,7 +32,8 @@ export class DropdownmenuComponent {
     },
     {
       label: 'Add notes',
-      link: '/notes',
+      link: '/patient-info',
+      query: { add: 'medical' },
       color: '#f6f6f6',
       stroke: "#0061E0",
       icon: 'notes'
