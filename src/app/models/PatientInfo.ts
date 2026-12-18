@@ -23,7 +23,7 @@ export const SEXES: { value: Sex, label: string }[] = [
 export const INFO_CATEGORIES: { value: InfoCategory, label: string }[] = [
     { value: 'allergy', label: 'Allergies' },
     { value: 'reaction', label: 'Adverse drug reactions' },
-    { value: 'medical', label: 'Medical information' }
+    { value: 'medical', label: 'Notes' }
 ]
 
 export function ageFrom(dateOfBirth: string): number {
