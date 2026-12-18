@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 160" role="img" aria-label="Your reports becoming an ONITO health record">
+    <g class="rows">
+        <ng-container *ngFor="let bit of bits">
+            <circle *ngIf="!bit.w" class="bit" [ngClass]="bit.color" [attr.cx]="bit.x" [attr.cy]="bit.y + 3" r="4" [style]="bit.style" />
+            <rect *ngIf="bit.w" class="bit" [ngClass]="bit.color" [attr.x]="bit.x" [attr.y]="bit.y" [attr.width]="bit.w" height="6" [style]="bit.style" />
+        </ng-container>
+    </g>
+    <g transform="translate(160 80)">
+        <circle class="ring green" r="40.5" stroke-width="13" pathLength="100" transform="rotate(-90)" />
+        <circle class="ring blue" r="29.5" stroke-width="9" pathLength="100" transform="rotate(-90)" />
+    </g>
+</svg>

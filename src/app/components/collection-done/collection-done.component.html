@@ -6,7 +6,10 @@
         </svg>
         {{ updated ? 'Collection Details Updated' : 'Collection Initiated' }}
     </h1>
-    <p class="milestone" *ngIf="!updated">Your medical history is becoming an <span>ONITO health record</span><br class="break"> ready for the medicine of tomorrow.</p>
+    <div class="milestone" *ngIf="!updated">
+        <app-record-mark></app-record-mark>
+        <p>Ready for the <span>medicine of tomorrow</span></p>
+    </div>
 
     <div class="message" *ngIf="!updated">
         <p>ONITO will email you the payment details for this report collection booking.</p>
