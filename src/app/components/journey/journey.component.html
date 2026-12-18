@@ -1,6 +1,6 @@
 <div role="img" [attr.aria-label]="'Status: ' + steps[current]">
-    <span class="line"><b [style.width.%]="current / (steps.length - 1) * 100"></b></span>
-    <span class="step" *ngFor="let step of steps; let i = index" [class.done]="i < current" [class.now]="i == current">
-        <i></i>{{ step }}
-    </span>
+    <ng-container *ngFor="let step of steps; let i = index; let last = last">
+        <span class="step" [class.done]="i < current" [class.now]="i == current"><i></i>{{ step }}</span>
+        <span *ngIf="!last" class="link" [class.done]="i < current"></span>
+    </ng-container>
 </div>
