@@ -29,21 +29,12 @@ dl {
     margin: 36px 0 0;
 }
 
-dl > div:last-child {
+dl > div:last-child:not(:first-child) {
     text-align: right;
 }
 
-dl.pair {
-    justify-content: start;
-    column-gap: 56px;
-}
-
-dl.pair > div:last-child {
-    text-align: left;
-}
-
-dl > div:last-child {
-    text-align: right;
+.who + dl {
+    margin-top: 35px;
 }
 
 dl.pair {
@@ -60,7 +51,12 @@ dl.pair > div:last-child {
         font-size: 24px;
     }
 
+    dl {
+        margin-top: 35px;
+    }
+
     .who {
+        margin-top: 35px;
         display: flex;
         justify-content: space-between;
         gap: 16px;
