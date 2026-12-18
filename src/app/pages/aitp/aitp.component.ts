@@ -23,7 +23,7 @@ export class AitpComponent {
   patients = [
     { name: 'Healthy patient 1', healthy: true, counts: [377, 486, 110, 53, 20, 15], ctap: [] as string[], drug: 'None', how: '' },
     { name: 'RA patient 1', healthy: false, counts: [100, 36, 340, 780, 796, 58], ctap: ['T cell', 'B cell'], drug: 'Rituximab', how: 'Targets B cells through CD20' },
-    { name: 'RA patient 2', healthy: false, counts: [107, 586, 123, 114, 118, 22], ctap: ['Fibroblast'], drug: 'Sarilumab', how: 'Blocks the IL-6 receptor to block fibroblast expansion' }
+    { name: 'RA patient 2', healthy: false, counts: [107, 586, 123, 114, 118, 22], ctap: ['Fibroblast'], drug: 'Sarilumab', how: 'Blocks IL-6 receptor to block fibroblast expansion' }
   ]
   patient = this.patients[0]
   total = 0
