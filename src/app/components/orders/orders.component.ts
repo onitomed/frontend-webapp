@@ -33,6 +33,11 @@ export class OrdersComponent {
     return STATUS_LABELS[this.stepIndex(order)]
   }
 
+  method(order: Collection): string {
+    if (order.method == 'pickup') return 'Pickup in Delhi'
+    return order.address.country?.toLowerCase() == 'india' ? 'Post' : 'Mail'
+  }
+
   address(order: Collection): string {
     const { line1, line2, city, postcode, country } = order.address
     return [line1, line2, city, postcode, country].filter((part) => part).join(', ')

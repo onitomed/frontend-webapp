@@ -3,7 +3,7 @@
     <li *ngFor="let order of sorted">
         <span class="who">{{ order.patientName }}</span>
         <dl>
-            <div><dt>Method</dt><dd>{{ order.method == 'pickup' ? 'Pickup in Delhi' : 'Post' }}</dd></div>
+            <div><dt>Method</dt><dd>{{ method(order) }}</dd></div>
             <div><dt>Return</dt><dd>{{ order.returnService ? 'Yes' : 'No' }}</dd></div>
             <div><dt>Booked on</dt><dd>{{ order.createdAt | date: 'd MMM y' }}</dd></div>
             <div><dt>Price</dt><dd>₹{{ order.price | number }}</dd></div>

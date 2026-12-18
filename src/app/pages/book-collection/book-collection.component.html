@@ -44,7 +44,7 @@
             </label>
             <label class="option">
                 <input type="radio" name="method" value="post" [(ngModel)]="form.method">
-                <span><b>Post</b>You mail your reports to ONITO by post or courier</span>
+                <span><b>{{ inIndia ? 'Post' : 'Mail' }}</b>{{ inIndia ? 'You mail your reports to ONITO by post or courier' : 'You send your reports to ONITO by mail or courier' }}</span>
             </label>
         </fieldset>
 
