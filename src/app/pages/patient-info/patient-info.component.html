@@ -33,9 +33,7 @@
             <h2>{{ category.label }}</h2>
             <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
         </div>
-        <p class="hint">{{ hints[category.value] }}</p>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form"></ng-container>
-        <p class="empty" *ngIf="!itemsIn(category.value).length && !(draft && !draft.id && draft.category == category.value)">None added</p>
         <ul *ngIf="itemsIn(category.value).length">
             <li *ngFor="let item of itemsIn(category.value)">
                 <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form"></ng-container>

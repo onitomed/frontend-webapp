@@ -44,11 +44,6 @@ h2 {
     color: var(--primary-color);
 }
 
-.hint {
-    margin: 8px 0 0;
-    font-size: 15px;
-}
-
 form {
     display: flex;
     flex-wrap: wrap;
@@ -116,10 +111,6 @@ li {
 .item span {
     grid-column: 1 / -1;
     font-size: 15px;
-}
-
-.empty {
-    margin: 36px 0 0;
 }
 
 .error {

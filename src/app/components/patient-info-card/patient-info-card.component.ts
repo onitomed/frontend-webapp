@@ -29,7 +29,7 @@ export class PatientInfoCardComponent implements OnInit {
 
   summary(category: InfoCategory): string {
     const titles = this.info?.items.filter((item) => item.category == category).map((item) => item.title) ?? []
-    if (!titles.length) return 'None added'
+    if (!titles.length) return ''
     return titles.slice(0, 3).join(', ') + (titles.length > 3 ? ` +${titles.length - 3} more` : '')
   }
 }

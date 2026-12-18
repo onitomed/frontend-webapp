@@ -21,11 +21,6 @@ export class PatientInfoComponent implements OnInit {
   info?: PatientInfo
   name = ''
   categories = INFO_CATEGORIES
-  hints: Record<InfoCategory, string> = {
-    allergy: 'Medicines, foods or anything else that causes an allergic reaction',
-    reaction: 'Medicines that caused side effects or a bad reaction',
-    medical: 'Long-term conditions, surgeries, implants, blood group and anything useful in an emergency or at home'
-  }
   sexes = SEXES
   today = new Date().toLocaleDateString('en-CA')
   dateOfBirth = ''
