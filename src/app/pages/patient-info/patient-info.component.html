@@ -71,7 +71,7 @@
 
 <div class="overlay" *ngIf="deleting" (click)="deleting = undefined">
     <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
-        <p id="delete-title">Are you sure you want to delete {{ short(deleting.name) }}?</p>
+        <p id="delete-title">Are you sure you want to delete this {{ kinds[deleting.category] }}?</p>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
             <button class="pill pill-blue" (click)="deleting = undefined">NO</button>

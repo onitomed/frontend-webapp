@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex, excerpt } from 'src/app/models/PatientInfo';
+import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 
@@ -21,6 +21,7 @@ export class PatientInfoComponent implements OnInit {
   info?: PatientInfo
   name = ''
   categories = INFO_CATEGORIES
+  kinds: Record<InfoCategory, string> = { allergy: 'allergy', reaction: 'drug reaction', medical: 'note' }
   sexes = SEXES
   today = new Date().toLocaleDateString('en-CA')
   dateOfBirth = ''
@@ -119,10 +120,6 @@ export class PatientInfoComponent implements OnInit {
     if (event.shiftKey) return
     event.preventDefault()
     if (valid && !this.savingDraft) this.saveDraft()
-  }
-
-  short(text: string): string {
-    return excerpt(text)
   }
 
   itemsIn(category: InfoCategory): PatientInfoItem[] {
