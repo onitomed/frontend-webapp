@@ -105,7 +105,6 @@ ul {
 
 li {
     margin-top: 36px;
-    transition: background-color 600ms var(--ease-out);
 }
 
 .item {
@@ -130,10 +129,6 @@ li {
     max-height: 50vh;
     resize: none;
     transition: height 200ms var(--ease-out);
-}
-
-li.target {
-    background-color: rgba(0, 97, 224, 0.08);
 }
 
 .error {

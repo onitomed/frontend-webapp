@@ -38,7 +38,7 @@
         </div>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
         <ul *ngIf="itemsIn(category.value).length">
-            <li *ngFor="let item of itemsIn(category.value)" [id]="'item-' + item._id" [class.target]="item._id == target">
+            <li *ngFor="let item of itemsIn(category.value)" [id]="'item-' + item._id">
                 <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
                 <ng-template #view>
                     <div class="item">

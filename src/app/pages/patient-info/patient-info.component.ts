@@ -27,7 +27,6 @@ export class PatientInfoComponent implements OnInit {
   sex: Sex | null = null
   savingBasics = false
   saved?: 'basics' | InfoCategory
-  target?: string
   private savedTimer?: ReturnType<typeof setTimeout>
   basicsError = ''
   draft?: Draft
@@ -91,9 +90,7 @@ export class PatientInfoComponent implements OnInit {
   }
 
   showItem(id: string) {
-    this.target = id
     setTimeout(() => document.getElementById('item-' + id)?.scrollIntoView({ block: 'center' }))
-    setTimeout(() => this.target = undefined, 2500)
   }
 
   focusDraft() {

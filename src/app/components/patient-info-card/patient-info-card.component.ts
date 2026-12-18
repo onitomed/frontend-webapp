@@ -27,11 +27,6 @@ export class PatientInfoCardComponent implements OnInit {
     return SEXES.find((sex) => sex.value == this.info?.sex)?.label ?? 'Not added'
   }
 
-  get brief(): string {
-    const sex = SEXES.find((option) => option.value == this.info?.sex)?.label
-    return [this.age != null ? `${this.age} years` : '', sex ?? ''].filter(Boolean).join(', ')
-  }
-
   short(text: string): string {
     return excerpt(text)
   }

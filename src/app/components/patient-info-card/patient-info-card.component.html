@@ -5,7 +5,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L17 7" /><path d="M9 7h8v8" /></svg>
         </a>
     </div>
-    <p class="who" *ngIf="name"><span>{{ name }}</span><span class="mobile-only">{{ brief }}</span></p>
+    <p class="who" *ngIf="name"><span>{{ name }}</span><span class="mobile-only" *ngIf="age != null">{{ age }} years</span><span class="mobile-only" *ngIf="info.sex">{{ sex }}</span></p>
     <dl [class.desktop-only]="!info.items.length">
         <div class="desktop-only"><dt>Date of birth</dt><dd>{{ info.dateOfBirth ? (info.dateOfBirth | date: 'd MMM y' : 'UTC') + ' (' + age + ' years)' : 'Not added' }}</dd></div>
         <div class="desktop-only"><dt>Sex</dt><dd>{{ sex }}</dd></div>
