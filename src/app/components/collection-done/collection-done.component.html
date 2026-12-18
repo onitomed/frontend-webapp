@@ -12,10 +12,9 @@
     </div>
 
     <div class="message" *ngIf="!updated">
-        <p>ONITO will email you the payment details for this report collection booking.</p>
-        <p>Please pay using the payment details provided in this email to complete your collection booking.</p>
+        <p>ONITO will email you payment details to complete this booking. Please pay to proceed.</p>
         <p *ngIf="booking.method == 'pickup'">Upon payment, ONITO will schedule a suitable pickup time by email.</p>
-        <p *ngIf="booking.method == 'post'">Upon payment, ONITO will email you the address to mail your reports by post or courier. This email may contain other relevant details.</p>
+        <p *ngIf="booking.method == 'post'">Upon payment, ONITO will email you the mailing address and other relevant details. Please mail your reports to be scanned and uploaded on ONITO.</p>
     </div>
 
     <app-orders [orders]="[booking]" (cancelled)="cancelled.emit($event)"></app-orders>
