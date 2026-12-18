@@ -16,7 +16,6 @@ import { LoginComponent } from './components/login/login.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { ViewComponent } from './pages/view/view.component';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { SelectpatientComponent } from './components/selectpatient/selectpatient.component';
@@ -80,6 +79,6 @@ const appRoutes: Routes = [
         RecordMarkComponent
     ],
     bootstrap: [AppComponent], 
-    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule, NoopAnimationsModule],
+    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule],
     providers: [authInterceptorProviders, { provide: LocationStrategy, useClass: HashLocationStrategy }, provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
