@@ -29,10 +29,6 @@ dl {
     margin: 35px 0 0;
 }
 
-dl > div:nth-child(3n + 2) {
-    text-align: center;
-}
-
 dl > div:nth-child(3n) {
     text-align: right;
 }
