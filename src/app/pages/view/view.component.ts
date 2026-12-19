@@ -21,7 +21,6 @@ export class ViewComponent implements OnInit {
   noReports = false
   isLoading = false
   errorMessage = "No medical reports found"
-  errorHint = "Ask the person who shared this link to check it"
   expired = false
   loadingText: string = 'loading  reports'
 
@@ -70,7 +69,6 @@ export class ViewComponent implements OnInit {
   showExpired() {
     this.expired = true
     this.errorMessage = "This link has expired"
-    this.errorHint = "Ask the person who shared it for a new link"
   }
 
   ngOnInit(): void {

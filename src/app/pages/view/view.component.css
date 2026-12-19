@@ -43,14 +43,6 @@ pdf-viewer {
     color: var(--dark-color);
 }
 
-.empty p {
-    margin: 0;
-    max-width: 400px;
-    text-wrap: balance;
-    font: 400 18px "Manrope", sans-serif;
-    color: var(--dark-color);
-}
-
 .loader {
     display: flex;
     flex-direction: column;
