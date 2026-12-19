@@ -3,7 +3,7 @@
 <div>
     <div class="flex">
         <div><app-button text="SIGN UP" icon="user" routerLink="/register"></app-button></div>
-        <div><app-button text="SHARE" variant="outline" icon="share" [cdkCopyToClipboard]="link" (cdkCopyToClipboardCopied)="_copied($event)"></app-button></div>
+        <div *ngIf="link"><app-button text="SHARE" variant="outline" icon="share" [cdkCopyToClipboard]="link" (cdkCopyToClipboardCopied)="_copied($event)"></app-button></div>
         
     
   </div>
