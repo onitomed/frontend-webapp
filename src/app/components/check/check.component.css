@@ -1,8 +1,0 @@
-:host {
-    display: inline-flex;
-}
-
-.icon {
-    color: var(--primary-color);
-    cursor: default;
-}

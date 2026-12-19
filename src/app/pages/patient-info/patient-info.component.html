@@ -35,8 +35,8 @@
             </label>
             <span class="btn">
                 <button class="icon save" [class.saved]="saved == 'basics'" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid" [attr.aria-label]="saved == 'basics' ? 'Saved' : 'Save'" title="Save">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>
-                    <svg class="ring" *ngIf="saved == 'basics'" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" /></svg>
+                    <ng-container *ngIf="saved == 'basics'; else check" [ngTemplateOutlet]="tick"></ng-container>
+                    <ng-template #check><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg></ng-template>
                 </button>
             </span>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
@@ -46,12 +46,9 @@
     <section *ngFor="let category of categories">
         <div class="head">
             <h2>{{ category.label }}</h2>
-            <span class="btn">
-                <button class="icon add" (click)="startAdd(category.value)" [attr.aria-label]="'Add to ' + category.label" title="Add">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                </button>
-                <app-check *ngIf="saved == category.value"></app-check>
-            </span>
+            <button class="icon add" [class.saved]="saved == category.value" (click)="startAdd(category.value)" [attr.aria-label]="'Add to ' + category.label" title="Add">
+                <svg *ngIf="saved != category.value; else tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
         </div>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
         <ul *ngIf="itemsIn(category.value).length">
@@ -74,6 +71,11 @@
         </ul>
     </section>
 </div>
+
+<ng-template #tick>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>
+    <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" /></svg>
+</ng-template>
 
 <ng-template #form let-category>
     <form class="draft" *ngIf="draft" (ngSubmit)="saveDraft()" #d="ngForm">

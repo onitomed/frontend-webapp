@@ -87,7 +87,6 @@ section:first-of-type {
 }
 
 .btn {
-    position: relative;
     display: inline-flex;
 }
 
@@ -98,13 +97,6 @@ section:first-of-type {
 
 .draft .actions {
     margin-left: auto;
-}
-
-app-check {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 16px);
-    transform: translateY(-50%);
 }
 
 .field > * {
@@ -154,13 +146,6 @@ li {
     margin: 0;
     font-size: 15px;
     color: var(--error-color);
-}
-
-@media (max-width: 900px) {
-    app-check {
-        left: auto;
-        right: calc(100% + 12px);
-    }
 }
 
 @media (max-width: 768px) {
