@@ -1,0 +1,265 @@
+import { Circle, CubicBezier, Line, Node, Path, Rect, Txt, makeScene2D } from '@motion-canvas/2d'
+import { ThreadGenerator, all, delay, sequence, useThread, waitFor } from '@motion-canvas/core'
+import { AITP_STEPS } from '../../../src/app/components/aitp-explainer/aitp-steps'
+
+const NAVY = '#002240', BLUE = '#0061e0', GREEN = '#7ed958', RED = '#d9534f', YELLOW = '#f5c33b', PALE = '#b9d3f6', GREY = '#b3c2d4', BG = '#f6f6f6'
+const CELL: Record<string, string> = { endo: NAVY, fib: GREEN, my: BLUE, t: RED, b: YELLOW, nk: PALE }
+const COLORS = Object.values(CELL)
+const SPOTS = [[0, 0], [-12, -10], [12, -10], [-12, 10], [12, 10], [0, -19], [0, 19]]
+const MIX = [['t', 'b', 't', 'b', 't', 'b', 'my'], ['fib', 'fib', 'fib', 'my', 'fib', 'fib', 'endo'], ['my', 'my', 'my', 't', 'my', 'endo', 'my']]
+const COUNTS = [100, 36, 340, 780, 796, 58]
+const WIDTHS = [60, 44, 72, 52, 66, 40, 58]
+
+type Point = [number, number]
+
+const WIDE = {
+  W: 640, H: 360,
+  patients: [170, 320, 470], personY: 115, nameY: 180, sampleY: 230, sampleLabelY: 288, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
+  mark: [320, 160] as Point, endScale: 1.3, endLabelY: 270,
+  biopsy: [120, 180] as Point, rows: [260, 80, 30], geneLabel: [400, 305] as Point,
+  shrunk: [110, 170] as Point, shrink: 0.55, model: [320, 170] as Point, modelLabelY: 245, sorted: [470, 135, 24, 22], typesLabel: [530, 245] as Point,
+  donut: [320, 170, 80], ctapLabel: [320, 292] as Point,
+  small: [150, 180, 55], chips: [[480, 110], [480, 180], [480, 250]] as Point[], tall: false,
+  drugsLabel: [320, 70] as Point, caps: [140, 60, 40, 125, 170], pick: [320, 220] as Point, pickScale: 2.2, drug: [320, 285] as Point,
+  chain: [[90, 160], [235, 160], [380, 160], [550, 160]] as Point[], chainLabel: [0, 45]
+}
+
+const TALL: typeof WIDE = {
+  W: 360, H: 450,
+  patients: [70, 180, 290], personY: 140, nameY: 205, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
+  mark: [180, 190], endScale: 1.6, endLabelY: 310,
+  biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
+  shrunk: [180, 70], shrink: 0.5, model: [180, 200], modelLabelY: 275, sorted: [120, 320, 24, 18], typesLabel: [180, 405],
+  donut: [180, 190, 100], ctapLabel: [180, 345],
+  small: [180, 120, 60], chips: [[70, 360], [180, 360], [290, 360]], tall: true,
+  drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
+  chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0]
+}
+
+export default makeScene2D(function* (view) {
+  const L = view.height() > view.width() ? TALL : WIDE
+  const root = <Node scale={view.width() / L.W} position={[-view.width() / 2, -view.height() / 2]} /> as Node
+  view.add(root)
+
+  const label = (text: string, [x, y]: Point, big = false, start = false) => (
+    <Txt text={text} x={x} y={y} offsetX={start ? -1 : 0} fontFamily="Poppins" fontWeight={500} fontSize={big ? 24 : 15} fill={big ? BLUE : NAVY} opacity={0} />
+  ) as Txt
+  const show = (node: Node, at: number) => delay(at, node.opacity(1, 0.5))
+
+  const mark = ([x, y]: Point, scale = 1) => {
+    const outer = <Circle size={81} lineWidth={13} stroke={GREEN} rotation={-90} end={0} /> as Circle
+    const inner = <Circle size={59} lineWidth={9} stroke={BLUE} rotation={-90} end={0} /> as Circle
+    const node = <Node x={x} y={y} scale={scale}>{outer}{inner}</Node> as Node
+    return { node, draw: (at: number) => all(delay(at, outer.end(1, 0.9)), delay(at + 0.4, inner.end(1, 0.9))) }
+  }
+
+  const person = (x: number, drawn = false) => {
+    const head = <Circle y={-14} size={22} lineWidth={3} stroke={NAVY} rotation={-90} end={drawn ? 1 : 0} /> as Circle
+    const body = <Path data="M-20 26a20 20 0 0 1 40 0" lineWidth={3} stroke={NAVY} lineCap="round" end={drawn ? 1 : 0} /> as Path
+    const node = <Node x={x} y={L.personY}>{head}{body}</Node> as Node
+    return {
+      node,
+      draw: (at: number) => all(delay(at, head.end(1, 0.7)), delay(at + 0.3, body.end(1, 0.7))),
+      fail: () => all(head.stroke(RED, 0.4), body.stroke(RED, 0.4))
+    }
+  }
+
+  const sample = ([x, y]: Point, colors: string[], shown = true) => {
+    const dots = colors.map((color, i) => <Circle x={SPOTS[i][0]} y={SPOTS[i][1]} size={10} fill={color} scale={shown ? 1 : 0} /> as Circle)
+    const node = <Node x={x} y={y}><Circle size={64} lineWidth={2} stroke={GREY} />{dots}</Node> as Node
+    return { node, dots }
+  }
+
+  const badge = ([x, y]: Point, bad = false, fill?: string) => (
+    <Node x={x} y={y} scale={0}>
+      <Circle size={26} lineWidth={2.5} stroke={bad ? RED : GREEN} fill={fill} />
+      {bad
+        ? [<Line points={[[-5, -5], [5, 5]]} lineWidth={2.5} stroke={RED} lineCap="round" />, <Line points={[[5, -5], [-5, 5]]} lineWidth={2.5} stroke={RED} lineCap="round" />]
+        : <Line points={[[-6, 0], [-2, 4], [6, -4]]} lineWidth={2.5} stroke={BLUE} lineCap="round" lineJoin="round" />}
+    </Node>
+  ) as Node
+
+  const ring = ([cx, cy, radius]: number[], width: number, thick: number, drawn: boolean) => {
+    const total = COUNTS.reduce((sum, count) => sum + count, 0)
+    let angle = -90
+    return COUNTS.map((count, i) => {
+      const hi = i == 3 || i == 4
+      const target = angle + count / total * 360 - 0.6
+      const arc = <Circle x={cx} y={cy} size={radius * 2} lineWidth={hi ? thick : width} stroke={COLORS[i]} lineCap="butt" startAngle={angle} endAngle={drawn ? target : angle} /> as Circle
+      angle += count / total * 360
+      return { arc, target, hi }
+    })
+  }
+
+  const matrix = () => {
+    const [rx, ry, step] = L.rows
+    return WIDTHS.flatMap((width, row) => {
+      const y = ry + row * step + 3
+      const second = 46 - width / 3
+      return [
+        <Circle x={rx} y={y} size={10} fill={COLORS[row % 6]} />,
+        <Rect x={rx + 16 + width / 2} y={y} width={width} height={6} radius={3} fill={NAVY} />,
+        <Rect x={rx + 24 + width + second / 2} y={y} width={second} height={6} radius={3} fill={BLUE} />,
+        <Rect x={rx + 84 + width * 2 / 3} y={y} width={12} height={6} radius={3} fill={PALE} />
+      ] as Node[]
+    })
+  }
+
+  const steps: ((g: Node) => ThreadGenerator)[] = [
+    function* (g) {
+      const people = L.patients.map(x => person(x))
+      const names = L.patients.map((x, i) => label('Patient ' + (i + 1), [x, L.nameY]))
+      g.add([...people.map(p => p.node), ...names])
+      yield* all(...people.map((p, i) => p.draw(0.2 + i * 0.4)), ...names.map((n, i) => show(n, 0.6 + i * 0.4)))
+    },
+    function* (g) {
+      const people = L.patients.map(x => person(x, true))
+      const y = L.personY - 50
+      const pill = (
+        <Node x={L.patients[0] - 60} y={y} opacity={0}>
+          <Rect x={-9} width={18} height={16} radius={[8, 0, 0, 8]} fill={BLUE} />
+          <Rect x={9} width={18} height={16} radius={[0, 8, 8, 0]} fill={GREEN} />
+        </Node>
+      ) as Node
+      const badges = L.patients.map((x, i) => badge([x, L.nameY], i > 0))
+      g.add([...people.map(p => p.node), ...badges, pill])
+      yield* all(pill.opacity(1, 0.3), pill.position([L.patients[0], y], 1))
+      for (let i = 0; i < 3; i++) {
+        if (i) yield* pill.position([L.patients[i], y], 0.8)
+        yield* all(badges[i].scale(1, 0.4), i ? people[i].fail() : waitFor(0.4))
+        yield* waitFor(0.4)
+      }
+      yield* pill.opacity(0, 0.3)
+    },
+    function* (g) {
+      const people = L.patients.map(x => person(x, true))
+      const samples = MIX.map((mix, p) => sample([L.patients[p], L.sampleY], mix.map(cell => CELL[cell]), false))
+      const names = L.cells.map((t, i) => label(t, [L.patients[i], L.sampleLabelY]))
+      g.add([...people.map(p => p.node), ...samples.map(s => s.node), ...names])
+      yield* all(
+        ...samples.map((s, p) => delay(0.3 + p * 0.4, sequence(0.08, ...s.dots.map(dot => dot.scale(1, 0.4))))),
+        ...names.map(n => show(n, 1.6))
+      )
+    },
+    function* (g) {
+      const people = L.patients.map(x => person(x, true))
+      const samples = MIX.map((mix, p) => sample([L.patients[p], L.sampleY], mix.map(cell => CELL[cell])))
+      g.add([...people.map(p => p.node), ...samples.map(s => s.node)])
+      yield* waitFor(0.6)
+      yield* all(...samples.flatMap(s => s.dots.map(dot => dot.fill(GREY, 1.2))))
+    },
+    function* (g) {
+      const biopsy = sample(L.biopsy, SPOTS.map((_, i) => COLORS[i % 6]))
+      const bits = matrix()
+      const targets = bits.map(bit => bit.position())
+      bits.forEach(bit => bit.position(L.biopsy).scale(0.3).opacity(0))
+      const tag = label('Biopsy', [L.biopsy[0], L.biopsy[1] + 58])
+      const gene = label('Gene activity in each cell', L.geneLabel)
+      g.add([biopsy.node, ...bits, tag, gene])
+      yield* all(
+        show(tag, 0.2),
+        delay(0.4, sequence(0.05, ...bits.map((bit, i) => all(bit.position(targets[i], 0.9), bit.scale(1, 0.9), bit.opacity(1, 0.3))))),
+        show(gene, 2)
+      )
+    },
+    function* (g) {
+      const [rx, ry, step] = L.rows
+      const group = <Node position={L.shrunk} scale={L.shrink}><Node position={[-(rx + 95), -(ry + step * 3)]}>{matrix()}</Node></Node> as Node
+      const model = mark([0, 0])
+      const pulse = <Node position={L.model}>{model.node}</Node> as Node
+      const [sx, sy, dx, dy] = L.sorted
+      const dots = COLORS.flatMap((color, i) => [0, 1, 2, 3].map(j => <Circle x={sx + i * dx} y={sy + j * dy} size={12} fill={color} scale={0} /> as Circle))
+      const name = label('AITP', [L.model[0], L.modelLabelY], true)
+      const types = label('Cell types', L.typesLabel)
+      g.add([group, pulse, ...dots, name, types])
+      yield* all(
+        delay(0.6, all(group.position(L.model, 1), group.scale(0.05, 1), group.opacity(0, 1))),
+        model.draw(1),
+        show(name, 1.6),
+        delay(2, pulse.scale(1.06, 0.4).to(1, 0.4).to(1.06, 0.4).to(1, 0.4)),
+        delay(2.6, sequence(0.05, ...dots.map(dot => dot.scale(1, 0.4)))),
+        show(types, 3.4)
+      )
+    },
+    function* (g) {
+      const arcs = ring(L.donut, 14, 14, false)
+      const ctap = label('CTAP: T cell + B cell', L.ctapLabel)
+      g.add([...arcs.map(a => a.arc), ctap])
+      yield* all(
+        delay(0.2, sequence(0.35, ...arcs.map(a => a.arc.endAngle(a.target, 0.5)))),
+        delay(2.6, all(...arcs.filter(a => a.hi).map(a => a.arc.lineWidth(22, 0.6)))),
+        show(ctap, 3)
+      )
+    },
+    function* (g) {
+      const [cx, cy, r] = L.small
+      const arcs = ring(L.small, 12, 18, true)
+      const chips = ['TNF-α', 'IL-6', 'B cells'].map((t, i) => (
+        <Rect layout x={L.chips[i][0]} y={L.chips[i][1]} padding={[3, 16]} radius={16} lineWidth={2} stroke={GREEN} fill={BG} opacity={0}>
+          <Txt text={t} fontFamily="Poppins" fontWeight={500} fontSize={15} fill={NAVY} />
+        </Rect>
+      ) as Rect)
+      const [tx, ty] = L.chips[2]
+      const wire = (L.tall
+        ? <CubicBezier p0={[cx, cy + r + 9]} p1={[cx, cy + r + 90]} p2={[tx, ty - 100]} p3={[tx, ty - 16]} lineWidth={3} stroke={BLUE} end={0} />
+        : <CubicBezier p0={[cx + r + 9, cy]} p1={[cx + 180, cy]} p2={[cx + 180, ty]} p3={[tx - 50, ty]} lineWidth={3} stroke={BLUE} end={0} />) as CubicBezier
+      g.add([...arcs.map(a => a.arc), wire, ...chips])
+      yield* all(
+        ...chips.map((chip, i) => show(chip, 0.4 + i * 0.2)),
+        delay(1.4, wire.end(1, 1.2)),
+        delay(2.6, chips[2].fill(GREEN, 0.4))
+      )
+    },
+    function* (g) {
+      const [cx, dx, w, row1, row2] = L.caps
+      const caps = Array.from({ length: 14 }, (_, i) => <Rect x={cx + (i % 7) * dx} y={i < 7 ? row1 : row2} width={w} height={16} radius={8} lineWidth={2.5} stroke={GREY} scale={0} /> as Rect)
+      const title = label('14 FDA-approved RA drugs', L.drugsLabel)
+      const drug = label('Rituximab', L.drug, true)
+      const chosen = caps[3]
+      g.add([...caps, title, drug])
+      yield* all(
+        show(title, 0.3),
+        delay(0.4, sequence(0.05, ...caps.map(cap => cap.scale(1, 0.4)))),
+        delay(2.2, all(
+          chosen.fill(BLUE, 0.4),
+          chosen.stroke(BLUE, 0.4),
+          delay(0.4, all(chosen.position(L.pick, 0.6), chosen.scale(L.pickScale, 0.6))),
+          ...caps.filter(cap => cap !== chosen).map(cap => cap.opacity(0.15, 0.6))
+        )),
+        show(drug, 3.2)
+      )
+    },
+    function* (g) {
+      const nodes = L.chain
+      const line = <Line points={[nodes[0], nodes[3]]} lineWidth={3} stroke={GREY} end={0} /> as Line
+      const badges = nodes.map(node => badge(node, false, BG))
+      const names = ['Cells', 'CTAP', 'B cells', 'Rituximab'].map((t, i) => label(t, [nodes[i][0] + L.chainLabel[0], nodes[i][1] + L.chainLabel[1]], false, L.tall))
+      g.add([line, ...badges, ...names])
+      yield* all(
+        delay(0.3, line.end(1, 3)),
+        ...badges.map((b, i) => delay(0.4 + i * 0.9, b.scale(1, 0.4))),
+        ...names.map((n, i) => show(n, 0.5 + i * 0.9))
+      )
+    },
+    function* (g) {
+      const end = mark(L.mark, L.endScale)
+      const name = label('AITP', [L.mark[0], L.endLabelY], true)
+      g.add([end.node, name])
+      yield* all(end.draw(0.2), show(name, 1.4))
+    }
+  ]
+
+  for (const [i, step] of AITP_STEPS.entries()) {
+    const g = <Node /> as Node
+    root.add(g)
+    const start = useThread().time()
+    yield* steps[i](g)
+    const last = i == AITP_STEPS.length - 1
+    const left = step.seconds - (useThread().time() - start) - (last ? 0 : 0.4)
+    if (left > 0) yield* waitFor(left)
+    if (!last) {
+      yield* g.opacity(0, 0.4)
+      g.remove()
+    }
+  }
+})

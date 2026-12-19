@@ -1,97 +1,69 @@
-app-aitp-explainer {
+:host {
     display: block;
     margin-top: 44px;
 }
 
-app-aitp-explainer h2 {
+h2 {
     margin: 0;
     font: 500 18px "Poppins", sans-serif;
     color: var(--primary-color);
 }
 
-app-aitp-explainer .stage {
+.stage {
     position: relative;
+    margin-top: 16px;
     cursor: pointer;
 }
 
-app-aitp-explainer svg {
+video {
     display: block;
     width: 100%;
-    height: 100%;
-    fill: none;
-    stroke-linecap: round;
-}
-
-app-aitp-explainer svg * {
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-app-aitp-explainer .paused *, app-aitp-explainer .paused .label {
-    animation-play-state: paused !important;
-}
-
-app-aitp-explainer .label {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
-    font-size: 15px;
-}
-
-app-aitp-explainer .big {
-    font-size: 24px;
-    color: var(--primary-color);
-}
-
-app-aitp-explainer .start {
-    transform: translateY(-50%);
-}
-
-app-aitp-explainer .person {
-    stroke: var(--dark-color);
-    stroke-width: 3;
-}
-
-app-aitp-explainer .chip {
-    padding: 0 16px;
-    border: 2px solid var(--secondary-color);
-    border-radius: 999px;
+    aspect-ratio: 16 / 9;
     background-color: #f6f6f6;
 }
 
-app-aitp-explainer .play {
+.tall video {
+    aspect-ratio: 4 / 5;
+}
+
+.play {
     position: absolute;
+    top: 44.4%;
+    left: 50%;
     width: 32px;
-    height: auto;
     transform: translate(-40%, -50%);
     fill: var(--primary-color);
 }
 
-app-aitp-explainer .subtitle {
+.tall .play {
+    top: 42.2%;
+}
+
+.subtitle {
     width: fit-content;
     min-height: 3.2em;
     max-width: 640px;
     margin: 8px auto 0;
 }
 
-app-aitp-explainer .subtitle a {
+.subtitle a {
     color: var(--primary-color);
 }
 
-app-aitp-explainer .controls {
+.controls {
     display: flex;
     align-items: center;
     gap: 16px;
     margin-top: 16px;
 }
 
-app-aitp-explainer .track {
+.track {
     flex: 1;
     display: flex;
     gap: 6px;
 }
 
-app-aitp-explainer .track button {
+.track button {
     flex: 1;
     height: 20px;
     padding: 0;
@@ -99,49 +71,18 @@ app-aitp-explainer .track button {
     background: linear-gradient(#b3c2d4, #b3c2d4) center / 100% 3px no-repeat;
 }
 
-app-aitp-explainer .track .done {
+.track .done {
     background-image: linear-gradient(var(--primary-color), var(--primary-color));
 }
 
-app-aitp-explainer .track .on {
+.track .on {
     background-image: linear-gradient(var(--secondary-color), var(--secondary-color));
 }
 
-@keyframes x-draw { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }
-@keyframes x-fail { to { stroke: #d9534f; } }
-@keyframes x-pop { from { transform: scale(0); opacity: 0; } }
-@keyframes x-fade { from { opacity: 0; } }
-@keyframes x-grey { to { fill: #b3c2d4; } }
-@keyframes x-fly { from { transform: translate(var(--x), var(--y)) scale(0.3); opacity: 0; } }
-@keyframes x-fold { to { transform: translate(var(--f)) scale(0.1); opacity: 0; } }
-@keyframes x-pulse { 50% { transform: scale(1.06); } }
-@keyframes x-seg { from { stroke-dasharray: 0 999; } }
-@keyframes x-thick { to { stroke-width: 22; } }
-@keyframes x-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes x-pick { 40% { fill: #0061e0; stroke: #0061e0; transform: none; } to { fill: #0061e0; stroke: #0061e0; transform: translate(var(--p)) scale(var(--ps)); } }
-@keyframes x-dim { to { opacity: 0.15; } }
-@keyframes x-hit { to { background-color: var(--secondary-color); } }
-@keyframes x-travel {
-    0% { transform: translate(var(--s), var(--y)); opacity: 0; }
-    10%, 90% { opacity: 1; }
-    22%, 32% { transform: translate(var(--a), var(--y)); }
-    48%, 58% { transform: translate(var(--b), var(--y)); }
-    74%, 100% { transform: translate(var(--c), var(--y)); }
-    100% { opacity: 0; }
-}
-
-
 @media (max-width: 768px) {
-    app-aitp-explainer .subtitle {
+    .subtitle {
         width: auto;
         min-height: 4.8em;
         text-align: center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    app-aitp-explainer .stage * {
-        animation-duration: 1ms !important;
-        animation-delay: 0s !important;
     }
 }
