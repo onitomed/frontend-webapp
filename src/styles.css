@@ -674,11 +674,6 @@ h1 {
         padding-top: 4px;
     }
 
-    .auth h1 {
-        align-self: stretch;
-        text-align: left;
-    }
-
     h1 {
         font-size: 32px;
     }

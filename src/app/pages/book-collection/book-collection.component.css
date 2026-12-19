@@ -4,9 +4,7 @@
 }
 
 .auth.collection h1 {
-    align-self: center;
     margin-top: 0;
-    text-align: center;
     color: var(--primary-color);
 }
 
