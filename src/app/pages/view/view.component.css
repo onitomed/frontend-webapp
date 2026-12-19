@@ -12,15 +12,9 @@ pdf-viewer {
 }
 
 .flex {
-    flex-direction: row;
-    justify-content: baseline;
-    padding-bottom: 25px;
-    gap: 60px;
-}
-
-app-button {
-    margin: 10px;
-    padding: 10px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 0 45px;
 }
 
 .loader {
@@ -41,13 +35,9 @@ app-button {
     font-weight: bolder;
     letter-spacing: 3px;
 }
-@media screen and (max-width: 508px) { 
+
+@media screen and (max-width: 380px) {
     .flex {
-        flex-direction: row;
-        justify-content: baseline;
-        padding-bottom: 25px;
-        gap: 20px;
-        
+        gap: 12px;
     }
-    
 }
