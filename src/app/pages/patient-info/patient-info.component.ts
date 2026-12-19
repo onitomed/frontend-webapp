@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
@@ -17,7 +17,7 @@ interface Draft {
     styleUrls: ['./patient-info.component.css'],
     standalone: false
 })
-export class PatientInfoComponent implements OnInit {
+export class PatientInfoComponent implements OnInit, OnDestroy {
   info?: PatientInfo
   name = ''
   categories = INFO_CATEGORIES
@@ -37,12 +37,14 @@ export class PatientInfoComponent implements OnInit {
   savingDraft = false
   deleting?: PatientInfoItem
   error = ''
+  private keepVisible = () => this.keepDraftVisible()
 
   constructor(private changeDetector: ChangeDetectorRef, private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private route: ActivatedRoute, private titleService: Title) {
     this.titleService.setTitle("Medical Information - ONITO");
   }
 
   ngOnInit(): void {
+    window.visualViewport?.addEventListener('resize', this.keepVisible)
     this.patientInfoService.getInfo().subscribe((info) => {
       this.setInfo(info)
       const add = this.route.snapshot.queryParamMap.get('add')
@@ -128,6 +130,22 @@ export class PatientInfoComponent implements OnInit {
     this.animateDraft(box.form!, true)
     box.focus()
     box.setSelectionRange(box.value.length, box.value.length)
+    setTimeout(this.keepVisible, 300)
+  }
+
+  ngOnDestroy(): void {
+    window.visualViewport?.removeEventListener('resize', this.keepVisible)
+  }
+
+  keepDraftVisible() {
+    const form = document.querySelector('form.draft') as HTMLFormElement | null
+    if (!form || !form.contains(document.activeElement)) return
+    const view = window.visualViewport
+    const top = (view?.offsetTop ?? 0) + 16
+    const bottom = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) - 16
+    const rect = form.getBoundingClientRect()
+    const shift = rect.bottom > bottom ? Math.min(rect.bottom - bottom, rect.top - top) : Math.min(rect.top - top, 0)
+    if (shift) window.scrollBy({ top: shift, behavior: 'smooth' })
   }
 
   closeDraft() {
@@ -162,6 +180,7 @@ export class PatientInfoComponent implements OnInit {
     box.offsetHeight
     box.style.transition = ''
     box.style.height = to + 'px'
+    if (to != from) setTimeout(this.keepVisible, 220)
   }
 
   onEnter(event: KeyboardEvent, valid: boolean | null) {
