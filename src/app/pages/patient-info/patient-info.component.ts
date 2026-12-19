@@ -171,6 +171,8 @@ export class PatientInfoComponent implements OnInit {
       ? this.patientInfoService.updateItem(id, category, name)
       : this.patientInfoService.addItem(category, name)
     this.savingDraft = true
+    const focused = document.activeElement as HTMLElement | null
+    focused?.blur()
     request.subscribe({
       next: (saved) => {
         const items = this.info!.items

@@ -502,6 +502,20 @@ button {
     color: var(--error-color);
 }
 
+.icon.save {
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+}
+
+.icon.save:not(:disabled):hover {
+    background-color: rgba(126, 217, 88, 0.12);
+}
+
+.icon:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 .icon.cancel:hover {
     background-color: rgba(217, 83, 79, 0.08);
 }
