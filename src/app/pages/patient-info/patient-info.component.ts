@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
@@ -38,7 +38,7 @@ export class PatientInfoComponent implements OnInit {
   deleting?: PatientInfoItem
   error = ''
 
-  constructor(private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private route: ActivatedRoute, private titleService: Title) {
+  constructor(private changeDetector: ChangeDetectorRef, private patientInfoService: PatientInfoService, private profileCache: ProfileCacheService, private route: ActivatedRoute, private titleService: Title) {
     this.titleService.setTitle("Medical Information - ONITO");
   }
 
@@ -121,13 +121,35 @@ export class PatientInfoComponent implements OnInit {
   }
 
   focusDraft() {
-    setTimeout(() => {
-      const box = document.querySelector('form.draft textarea') as HTMLTextAreaElement | null
-      if (!box) return
-      this.grow(box)
-      box.focus()
-      box.setSelectionRange(box.value.length, box.value.length)
+    this.changeDetector.detectChanges()
+    const box = document.querySelector('form.draft textarea') as HTMLTextAreaElement | null
+    if (!box) return
+    this.grow(box)
+    this.animateDraft(box.form!, true)
+    box.focus()
+    box.setSelectionRange(box.value.length, box.value.length)
+  }
+
+  closeDraft() {
+    const form = document.querySelector('form.draft') as HTMLFormElement | null
+    const animation = form && this.animateDraft(form, false)
+    if (animation) animation.addEventListener('finish', () => this.draft = undefined)
+    else this.draft = undefined
+  }
+
+  animateDraft(form: HTMLFormElement, opening: boolean): Animation | undefined {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const frames: Keyframe[] = this.draft?.id
+      ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ height: 0, marginTop: 0, opacity: 0 }, { height: form.offsetHeight + 'px', marginTop: getComputedStyle(form).marginTop, opacity: 1 }]
+    form.style.overflow = 'hidden'
+    const animation = form.animate(opening ? frames : frames.reverse(), { duration: opening ? 260 : 200, easing: opening ? 'ease-out' : 'ease-in', fill: 'forwards' })
+    animation.addEventListener('finish', () => {
+      if (!opening) return
+      form.style.overflow = ''
+      animation.cancel()
     })
+    return animation
   }
 
   grow(box: HTMLTextAreaElement) {
