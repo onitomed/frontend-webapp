@@ -541,8 +541,8 @@ button {
 }
 
 .icon.saved path {
-    --length: 22;
-    stroke-dasharray: 22;
+    --length: 23;
+    stroke-dasharray: 22 24;
     animation: draw 360ms 520ms var(--ease-out) both;
 }
 

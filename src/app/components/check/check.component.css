@@ -2,35 +2,7 @@
     display: inline-flex;
 }
 
-svg {
-    width: 36px;
-    height: 36px;
-    fill: none;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-circle {
-    stroke: var(--secondary-color);
-    stroke-dasharray: 123;
-    animation: draw 700ms var(--ease-out) both;
-}
-
-path {
-    stroke: var(--primary-color);
-    stroke-dasharray: 30;
-    --length: 30;
-    animation: draw 360ms 520ms var(--ease-out) both;
-}
-
-@keyframes draw {
-    from { stroke-dashoffset: var(--length, 123); }
-    to { stroke-dashoffset: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    circle, path {
-        animation: none;
-    }
+.icon {
+    color: var(--primary-color);
+    cursor: default;
 }
