@@ -34,10 +34,10 @@
                 </span>
             </label>
             <span class="btn">
-                <button class="icon save" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid" aria-label="Save" title="Save">
+                <button class="icon save" [class.saved]="saved == 'basics'" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid" [attr.aria-label]="saved == 'basics' ? 'Saved' : 'Save'" title="Save">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>
+                    <svg class="ring" *ngIf="saved == 'basics'" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" /></svg>
                 </button>
-                <app-check *ngIf="saved == 'basics'"></app-check>
             </span>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
         </form>
