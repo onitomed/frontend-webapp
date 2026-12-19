@@ -81,6 +81,6 @@ const appRoutes: Routes = [
         PatientInfoComponent
     ],
     bootstrap: [AppComponent], 
-    imports: [BrowserModule, RouterModule.forRoot(appRoutes), FormsModule, PdfViewerModule, ClipboardModule],
+    imports: [BrowserModule, RouterModule.forRoot(appRoutes, { scrollPositionRestoration: 'enabled' }), FormsModule, PdfViewerModule, ClipboardModule],
     providers: [authInterceptorProviders, { provide: LocationStrategy, useClass: HashLocationStrategy }, provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
