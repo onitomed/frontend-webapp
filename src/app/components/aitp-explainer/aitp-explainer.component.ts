@@ -11,6 +11,11 @@ export class AitpExplainerComponent implements OnDestroy {
   @ViewChild('body') body!: ElementRef<HTMLElement>
   @ViewChild('video') video!: ElementRef<HTMLVideoElement>
   steps = AITP_STEPS
+  refs = [
+    { label: 'Soumya Raychaudhuri, Broad Institute of MIT and Harvard', url: 'https://www.broadinstitute.org/bios/soumya-raychaudhuri' },
+    { label: 'RA Atlas CITEseq repository', url: 'https://github.com/Immunogenomics/RA_Atlas_CITEseq/' },
+    { label: 'Immunogenomics Cell-Gene Cluster', url: 'https://immunogenomics.io/ampra2/' }
+  ]
   starts = AITP_STEPS.map((_, i) => AITP_STEPS.slice(0, i).reduce((sum, step) => sum + step.seconds, 0))
   open = false
   step = -1
@@ -31,12 +36,8 @@ export class AitpExplainerComponent implements OnDestroy {
     return 'assets/aitp/aitp-' + (this.tall ? 'phone' : 'wide')
   }
 
-  get caption(): string[] {
-    const step = this.steps[this.step]
-    if (!step) return []
-    if (!step.link) return [step.text]
-    const [before, after] = step.text.split(step.link.text)
-    return [before, step.link.text, after]
+  get caption(): string {
+    return this.steps[this.step]?.text ?? ''
   }
 
   toggle() {
@@ -46,6 +47,8 @@ export class AitpExplainerComponent implements OnDestroy {
       this.open = true
       this.changeDetector.detectChanges()
       const body = this.body.nativeElement
+      const box = video.getBoundingClientRect()
+      window.scrollTo({ top: scrollY + box.top + box.height / 2 - innerHeight / 2, behavior: still ? 'auto' : 'smooth' })
       if (!still) body.animate([{ height: 0, opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 300, easing: 'ease-out' })
       video.play()
       return

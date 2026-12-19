@@ -1,7 +1,6 @@
 export interface ExplainerStep {
   text: string
   seconds: number
-  link?: { text: string, href: string }
 }
 
 export const AITP_STEPS: ExplainerStep[] = [
@@ -10,10 +9,11 @@ export const AITP_STEPS: ExplainerStep[] = [
   { text: 'Each patient has different dysregulated immune cells, known as disease heterogeneity.', seconds: 6.5 },
   { text: 'Traditional diagnosis cannot easily tell which immune cells are dysregulated.', seconds: 5.5 },
   { text: 'A synovium biopsy is sequenced cell by cell with single-cell RNA sequencing (scRNA-seq).', seconds: 7 },
-  { text: 'AITP is healthtech AI model by ONITO counts cell types, calculates relative abundance of immune cells, recommends target disease-modifying antirheumatic drugs (DMARDs) of every cell.', seconds: 9 },
+  { text: 'AITP, a healthtech AI model by ONITO, counts cell types, calculates relative abundance of immune cells, and recommends target disease-modifying antirheumatic drugs (DMARDs) of every cell.', seconds: 9 },
   { text: 'Counting each cell type reveals the cell-type abundance phenotype (CTAP).', seconds: 7 },
   { text: 'RA drugs target specific causes of inflammation: TNF-α, IL-6 or B cells.', seconds: 7 },
   { text: 'AITP matches the CTAP to one of 14 US FDA-approved RA drugs.', seconds: 7 },
+  { text: 'Precision medicine: each patient gets a drug matched to their own immune cells, likely to work the first time.', seconds: 6.5 },
   { text: 'Every step follows transparent, explainable rules', seconds: 5.5 },
-  { text: 'Based on research by Soumya Raychaudhuri at Broad Institute of MIT and Harvard, Boston.', seconds: 6, link: { text: 'Soumya Raychaudhuri', href: 'https://www.broadinstitute.org/bios/soumya-raychaudhuri' } }
+  { text: 'Based on research by Soumya Raychaudhuri at Broad Institute of MIT and Harvard, Boston.', seconds: 6 }
 ]

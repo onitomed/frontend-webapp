@@ -10,8 +10,10 @@
         <button *ngFor="let s of steps; let i = index" type="button" [class.done]="i < step" [class.on]="i == step" [style.--p]="i == step ? progress : 0" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)"></button>
     </div>
 
-    <p class="subtitle" aria-live="polite">
-        <ng-container *ngIf="steps[step]?.link as link; else plain">{{ caption[0] }}<a [href]="link.href" target="_blank" rel="noopener">{{ caption[1] }}</a>{{ caption[2] }}</ng-container>
-        <ng-template #plain>{{ caption[0] }}</ng-template>
+    <p class="spoken" aria-live="polite">{{ caption }}</p>
+
+    <p class="refs">
+        <span>References</span>
+        <a *ngFor="let ref of refs" [href]="ref.url" target="_blank" rel="noopener">{{ ref.label }}</a>
     </p>
 </div>

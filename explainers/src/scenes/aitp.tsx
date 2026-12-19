@@ -1,4 +1,4 @@
-import { Circle, CubicBezier, Line, Node, Path, Rect, Txt, makeScene2D } from '@motion-canvas/2d'
+import { Circle, CubicBezier, Layout, Line, Node, Path, Rect, Txt, makeScene2D } from '@motion-canvas/2d'
 import { ThreadGenerator, all, delay, sequence, useThread, waitFor } from '@motion-canvas/core'
 import { AITP_STEPS } from '../../../src/app/components/aitp-explainer/aitp-steps'
 
@@ -14,26 +14,28 @@ type Point = [number, number]
 
 const WIDE = {
   W: 640, H: 360,
-  patients: [170, 320, 470], personY: 115, nameY: 180, sampleY: 230, sampleLabelY: 288, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
+  patients: [170, 320, 470], personY: 115, nameY: 180, drugY: 215, sampleY: 222, sampleLabelY: 278, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
   mark: [320, 160] as Point, endScale: 1.3, endLabelY: 270,
-  biopsy: [120, 180] as Point, rows: [260, 80, 30], geneLabel: [400, 305] as Point,
-  shrunk: [110, 170] as Point, shrink: 0.55, model: [320, 170] as Point, modelLabelY: 245, sorted: [470, 135, 24, 22], typesLabel: [530, 245] as Point,
-  donut: [320, 170, 80], ctapLabel: [320, 292] as Point,
+  biopsy: [120, 175] as Point, rows: [260, 75, 28], geneLabel: [400, 278] as Point,
+  dataRows: [40, 70, 28], model: [370, 150] as Point, pillOut: [535, 150] as Point, pillLabel: [535, 195] as Point,
+  donut: [320, 165, 80], ctapLabel: [320, 278] as Point,
   small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]] as Point[], tall: false,
-  drugsLabel: [320, 70] as Point, caps: [140, 60, 40, 125, 170], pick: [320, 220] as Point, pickScale: 2.2, drug: [320, 285] as Point,
-  chain: [[90, 160], [235, 160], [380, 160], [550, 160]] as Point[], chainLabel: [0, 45]
+  drugsLabel: [320, 70] as Point, caps: [140, 60, 40, 125, 170], pick: [320, 215] as Point, pickScale: 2.2, drug: [320, 272] as Point,
+  chain: [[90, 160], [235, 160], [380, 160], [550, 160]] as Point[], chainLabel: [0, 45],
+  caption: [348, 560], align: 'left' as 'left' | 'center'
 }
 
 const TALL: typeof WIDE = {
-  W: 360, H: 450,
-  patients: [70, 180, 290], personY: 140, nameY: 205, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
+  W: 360, H: 540,
+  patients: [70, 180, 290], personY: 140, nameY: 205, drugY: 240, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
   mark: [180, 190], endScale: 1.6, endLabelY: 310,
   biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
-  shrunk: [180, 70], shrink: 0.5, model: [180, 200], modelLabelY: 275, sorted: [120, 320, 24, 18], typesLabel: [180, 405],
+  dataRows: [90, 25, 20], model: [110, 220], pillOut: [280, 220], pillLabel: [280, 262],
   donut: [180, 190, 100], ctapLabel: [180, 345],
   small: [180, 105, 55], chipX: 110, chipYs: [240, 310, 380], drugX: 240, block: [228, 154], wire: [[116, 105], [40, 105], [40, 380], [68, 380]], tall: true,
   drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
-  chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0]
+  chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0],
+  caption: [530, 320], align: 'center'
 }
 
 export default makeScene2D(function* (view) {
@@ -91,8 +93,14 @@ export default makeScene2D(function* (view) {
     })
   }
 
-  const matrix = () => {
-    const [rx, ry, step] = L.rows
+  const pill = (left: string, right: string, x: number, y: number) => (
+    <Node x={x} y={y}>
+      <Rect x={-9} width={18} height={16} radius={[8, 0, 0, 8]} fill={left} />
+      <Rect x={9} width={18} height={16} radius={[0, 8, 8, 0]} fill={right} />
+    </Node>
+  ) as Node
+
+  const matrix = ([rx, ry, step] = L.rows) => {
     return WIDTHS.flatMap((width, row) => {
       const y = ry + row * step + 3
       const second = 46 - width / 3
@@ -115,21 +123,13 @@ export default makeScene2D(function* (view) {
     function* (g) {
       const people = L.patients.map(x => person(x, true))
       const y = L.personY - 50
-      const pill = (
-        <Node x={L.patients[0] - 60} y={y} opacity={0}>
-          <Rect x={-9} width={18} height={16} radius={[8, 0, 0, 8]} fill={BLUE} />
-          <Rect x={9} width={18} height={16} radius={[0, 8, 8, 0]} fill={GREEN} />
-        </Node>
-      ) as Node
+      const pills = L.patients.map(x => pill(BLUE, GREEN, x, y - 40).opacity(0))
       const badges = L.patients.map((x, i) => badge([x, L.nameY], i > 0))
-      g.add([...people.map(p => p.node), ...badges, pill])
-      yield* all(pill.opacity(1, 0.3), pill.position([L.patients[0], y], 1))
-      for (let i = 0; i < 3; i++) {
-        if (i) yield* pill.position([L.patients[i], y], 0.8)
-        yield* all(badges[i].scale(1, 0.4), i ? people[i].fail() : waitFor(0.4))
-        yield* waitFor(0.4)
-      }
-      yield* pill.opacity(0, 0.3)
+      g.add([...people.map(p => p.node), ...badges, ...pills])
+      yield* all(...pills.map(p => all(p.opacity(1, 0.4), p.y(y, 1))))
+      yield* waitFor(0.3)
+      yield* all(...pills.map(p => all(p.y(y + 20, 0.4), p.opacity(0, 0.4))))
+      yield* all(...badges.map(b => b.scale(1, 0.4)), people[1].fail(), people[2].fail())
     },
     function* (g) {
       const people = L.patients.map(x => person(x, true))
@@ -163,22 +163,30 @@ export default makeScene2D(function* (view) {
       )
     },
     function* (g) {
-      const [rx, ry, step] = L.rows
-      const group = <Node position={L.shrunk} scale={L.shrink}><Node position={[-(rx + 95), -(ry + step * 3)]}>{matrix()}</Node></Node> as Node
+      const [rx, ry, step] = L.dataRows
+      const rows = matrix(L.dataRows)
       const model = mark([0, 0])
-      const pulse = <Node position={L.model}>{model.node}</Node> as Node
-      const [sx, sy, dx, dy] = L.sorted
-      const dots = COLORS.flatMap((color, i) => [0, 1, 2, 3].map(j => <Circle x={sx + i * dx} y={sy + j * dy} size={12} fill={color} scale={0} /> as Circle))
-      const name = label('AITP', [L.model[0], L.modelLabelY], true)
-      const types = label('Cell types', L.typesLabel)
-      g.add([group, pulse, ...dots, name, types])
+      const hub = <Node position={L.model}>{model.node}</Node> as Node
+      const flow = WIDTHS.flatMap((width, row) => [0, 1].map(k => (
+        <Circle x={rx + (k ? 16 + width : 0)} y={ry + row * step + 3} size={8} fill={k ? BLUE : COLORS[row % 6]} opacity={0} />
+      ) as Circle))
+      const signature = <Node position={L.model} opacity={0}>{ring([0, 0, 40.5], 13, 13, true).map(a => a.arc)}</Node> as Node
+      const out = pill(BLUE, GREEN, L.model[0], L.model[1]).opacity(0)
+      const tag = label('Recommended drug', L.pillLabel)
+      const name = label('AITP', [L.model[0], L.model[1] + 72], true)
+      const unique = label(L.tall ? 'Ring signature' : 'Ring signature of the patient', [L.model[0], L.model[1] + 85])
+      g.add([...rows, ...flow, hub, signature, out, name, unique, tag])
+      const [outer, inner] = model.node.children() as Circle[]
       yield* all(
-        delay(0.6, all(group.position(L.model, 1), group.scale(0.05, 1), group.opacity(0, 1))),
-        model.draw(1),
-        show(name, 1.6),
-        delay(2, pulse.scale(1.06, 0.4).to(1, 0.4).to(1.06, 0.4).to(1, 0.4)),
-        delay(2.6, sequence(0.05, ...dots.map(dot => dot.scale(1, 0.4)))),
-        show(types, 3.4)
+        outer.end(1, 0.8),
+        show(name, 0.6),
+        delay(0.8, sequence(0.12, ...flow.map(dot => all(dot.opacity(1, 0.2), dot.position(L.model, 1), delay(0.8, dot.opacity(0, 0.2)))))),
+        delay(1.2, inner.end(1, 2.4)),
+        delay(3.8, hub.scale(1.08, 0.3).to(1, 0.3)),
+        delay(4.3, all(outer.opacity(0, 0.7), inner.scale(0, 0.7), signature.opacity(1, 0.7), signature.scale(1.25, 0.7), name.opacity(0, 0.4))),
+        show(unique, 4.9),
+        delay(5.4, all(out.opacity(1, 0.3), out.position(L.pillOut, 0.8), out.scale(2, 0.8))),
+        show(tag, 6.1)
       )
     },
     function* (g) {
@@ -235,6 +243,19 @@ export default makeScene2D(function* (view) {
       )
     },
     function* (g) {
+      const people = L.patients.map(x => person(x, true))
+      const y = L.personY - 50
+      const kinds = [[BLUE, YELLOW, 'Rituximab'], [BLUE, GREEN, 'Sarilumab'], [NAVY, BLUE, 'Adalimumab']]
+      const pills = L.patients.map((x, i) => pill(kinds[i][0], kinds[i][1], x, y - 40).opacity(0))
+      const badges = L.patients.map(x => badge([x, L.nameY]))
+      const drugs = L.patients.map((x, i) => label(kinds[i][2], [x, L.drugY]))
+      g.add([...people.map(p => p.node), ...badges, ...drugs, ...pills])
+      yield* all(...pills.map(p => all(p.opacity(1, 0.4), p.y(y, 1))), ...drugs.map(d => show(d, 0.4)))
+      yield* waitFor(0.3)
+      yield* all(...pills.map(p => all(p.y(y + 20, 0.4), p.opacity(0, 0.4))))
+      yield* all(...badges.map(b => b.scale(1, 0.4)))
+    },
+    function* (g) {
       const nodes = L.chain
       const line = <Line points={[nodes[0], nodes[3]]} lineWidth={3} stroke={GREY} end={0} /> as Line
       const badges = nodes.map(node => badge(node, false, BG))
@@ -256,7 +277,14 @@ export default makeScene2D(function* (view) {
 
   for (const [i, step] of AITP_STEPS.entries()) {
     const g = <Node /> as Node
+    const caption = (
+      <Layout layout direction="column" alignItems="center" width={L.caption[1]} x={L.W / 2} y={L.caption[0]} offsetY={1} opacity={0}>
+        <Txt text={step.text} textWrap maxWidth={L.caption[1]} textAlign={L.align} fontFamily="Poppins" fontSize={15} lineHeight={22} fill={NAVY} />
+      </Layout>
+    ) as Layout
+    g.add(caption)
     root.add(g)
+    yield caption.opacity(1, 0.3)
     const start = useThread().time()
     yield* steps[i](g)
     const last = i == AITP_STEPS.length - 1
