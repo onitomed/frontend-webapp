@@ -52,7 +52,7 @@
                     <span class="name">{{ patient.name }}</span>
                 </button>
                 <button *ngIf="patient.dependent && !patient.root && patient.owner" class="icon cancel" (click)="deleting = patient; deleteError = ''" [attr.aria-label]="'Delete ' + patient.name" title="Delete">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16" /><path d="M10 3h4" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v5M14 11v5" /></svg>
                 </button>
                 <button class="pill pill-blue open" (click)="openPatient(patient)">OPEN</button>
             </li>

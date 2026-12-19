@@ -45,7 +45,9 @@
         <div class="head">
             <h2>{{ category.label }}</h2>
             <span class="btn">
-                <button class="pill pill-blue" (click)="startAdd(category.value)">ADD</button>
+                <button class="icon add" (click)="startAdd(category.value)" [attr.aria-label]="'Add to ' + category.label" title="Add">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
                 <app-check *ngIf="saved == category.value"></app-check>
             </span>
         </div>
@@ -76,8 +78,10 @@
         <span class="field"><textarea name="name" rows="1" [(ngModel)]="draft.name" required [maxlength]="category.max" [placeholder]="category.example" [attr.aria-label]="category.label" (input)="grow($any($event.target))" (keydown.enter)="onEnter($any($event), d.valid)"></textarea></span>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
-            <button class="pill pill-outline" type="button" (click)="draft = undefined">CANCEL</button>
             <button class="pill pill-blue" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
+            <button class="icon cancel" type="button" (click)="draft = undefined" aria-label="Cancel" title="Cancel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
         </div>
     </form>
 </ng-template>

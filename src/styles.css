@@ -490,11 +490,11 @@ button {
     transform: scale(0.94);
 }
 
-.icon.edit, .icon.open {
+.icon.edit, .icon.open, .icon.add {
     color: var(--primary-color);
 }
 
-.icon.edit:hover, .icon.open:hover {
+.icon.edit:hover, .icon.open:hover, .icon.add:hover {
     background-color: rgba(0, 97, 224, 0.08);
 }
 

@@ -95,6 +95,11 @@ section:first-of-type {
     width: 120px;
 }
 
+.draft .actions {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
 app-check {
     position: absolute;
     top: 50%;
@@ -159,6 +164,18 @@ li {
 }
 
 @media (max-width: 768px) {
+    .basics app-check {
+        left: calc(100% + 16px);
+        right: auto;
+    }
+
+    .draft .actions {
+        margin-left: 0;
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 768px) {
     .patient-info {
         padding: 0 20px 48px;
     }
@@ -169,10 +186,6 @@ li {
 
     .btn .pill, .draft .pill-blue {
         width: 100px;
-    }
-
-    form > .btn, .actions {
-        margin-left: auto;
     }
 
 

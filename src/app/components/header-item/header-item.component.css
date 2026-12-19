@@ -39,7 +39,7 @@ a:hover::after, .selected::after {
 @media screen and (max-width: 768px) {
     /* Lowercase text sits low in its box; lift it to centre on the logo and profile icon. */
     a {
-        font-size: 18px;
+        font-size: 24px;
         padding: 6px 0 10px;
     }
 
