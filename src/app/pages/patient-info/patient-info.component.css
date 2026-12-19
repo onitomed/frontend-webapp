@@ -91,8 +91,9 @@ section:first-of-type {
     display: inline-flex;
 }
 
-.btn .pill {
-    width: 120px;
+.basics .btn, .draft .actions {
+    height: 56px;
+    align-items: center;
 }
 
 .draft .actions {
@@ -182,10 +183,13 @@ li {
         gap: 48px;
     }
 
-    .btn .pill {
-        width: 100px;
+    .basics label {
+        flex-basis: 100%;
     }
 
+    .basics .btn, .draft .actions {
+        height: auto;
+    }
 
     .top {
         margin-top: 16px;

@@ -34,7 +34,9 @@
                 </span>
             </label>
             <span class="btn">
-                <button class="pill pill-blue" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid">SAVE</button>
+                <button class="icon save" type="submit" [disabled]="savingBasics || !basicsChanged || !dobValid" aria-label="Save" title="Save">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>
+                </button>
                 <app-check *ngIf="saved == 'basics'"></app-check>
             </span>
             <p class="error" *ngIf="basicsError">{{ basicsError }}</p>
