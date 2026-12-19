@@ -2,12 +2,15 @@
 <div>
 
   
-  <div class="flex">
-      <div><app-selectpatient></app-selectpatient></div>
-      
-      <div><app-dropdown-menu></app-dropdown-menu></div>
-      
-      <div><app-button text="SHARE" variant="outline" icon="share" [cdkCopyToClipboard]="link" (cdkCopyToClipboardCopied)="_copied($event)"></app-button></div>
+  <div class="flex bar">
+      <div class="who"><app-selectpatient></app-selectpatient></div>
+      <div class="add"><app-dropdown-menu></app-dropdown-menu></div>
+      <div class="share">
+          <app-button class="desktop-only" text="SHARE" variant="outline" icon="share" [cdkCopyToClipboard]="link" (cdkCopyToClipboardCopied)="_copied($event)"></app-button>
+          <button class="icon share-icon mobile-only" [cdkCopyToClipboard]="link" (cdkCopyToClipboardCopied)="_copied($event)" aria-label="Share" title="Share">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 4M12 2l-4 4M12 2v13" /><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" /></svg>
+          </button>
+      </div>
   </div>
 
 <div class="flex" *ngIf="copyMessageDisplay">

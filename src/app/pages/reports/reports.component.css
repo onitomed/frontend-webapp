@@ -67,9 +67,29 @@ pdf-viewer {
 }
 
 @media screen and (max-width: 768px) {
-    .flex > div:first-child {
-        flex-basis: 100%;
+    .bar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0 32px;
+    }
+
+    .who {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .share {
+        order: 1;
+    }
+
+    .add {
+        order: 2;
+    }
+
+    .share-icon {
         display: flex;
-        justify-content: center;
+        color: var(--dark-color);
+        border-color: var(--secondary-color);
     }
 }

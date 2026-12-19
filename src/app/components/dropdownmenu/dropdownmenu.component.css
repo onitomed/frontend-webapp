@@ -101,3 +101,26 @@
     }
   }
 
+.add-btn .plus {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .add-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+    }
+
+    .add-btn svg, .add-btn .label {
+        display: none;
+    }
+
+    .add-btn .plus {
+        display: block;
+        width: 18px;
+        height: 18px;
+    }
+}

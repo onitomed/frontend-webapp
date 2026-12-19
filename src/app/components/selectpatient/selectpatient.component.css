@@ -3,32 +3,20 @@
 }
 
 * {
-    
-    padding: 10px 10px 10px 0px;
-    margin: 10px 10px 10px 0px;
-    
+    padding: 10px 10px 10px 0;
+    margin: 10px 10px 10px 0;
 }
 
 select{
     color: var(--primary-color);
     font-size: 18px;
     text-align: center;
-    
     border-radius: 10px;
     border: 1px solid var(--primary-color);
-    
 }
 label {
     color: var(--primary-color);
     font-size: 18px;
-    text-align: center; 
-}
-.field {
-    color: var(--secondary-color);
-}
-
-.value {
-    color: var(--primary-color);
 }
 .pill {
     height: 48px;
@@ -100,7 +88,23 @@ select:hover {
         
         font-size: 24px;
     }
+    :host-context(app-reports) {
+        display: block;
+        min-width: 0;
+    }
+
+    :host-context(app-reports) label {
+        display: none;
+    }
+
     :host-context(app-reports) select {
-        font-size: 24px;
+        max-width: 100%;
+        padding: 0 28px 0 0;
+        border-bottom: 0;
+        font: 500 24px Poppins;
+        color: var(--dark-color);
+        text-overflow: ellipsis;
+        appearance: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230061E0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center / 18px;
     }
 }
