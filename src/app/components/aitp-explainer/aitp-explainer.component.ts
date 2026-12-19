@@ -22,7 +22,7 @@ const WIDE = {
 
 const TALL: typeof WIDE = {
   w: 360, h: 450,
-  patients: [70, 180, 290], personY: 110, nameY: 175, sampleY: 235, sampleLabelY: 292, cells: ['T + B', 'Fibroblast', 'Myeloid'],
+  patients: [70, 180, 290], personY: 140, nameY: 205, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
   mark: [180, 190], endScale: 1.6, endLabelY: 310,
   biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
   shrink: 'translate(90 -55) scale(0.5)', foldTo: '0px, 270px', model: [180, 200], modelLabelY: 275, sorted: [120, 320, 24, 18], typesLabel: [180, 405],
