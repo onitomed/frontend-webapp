@@ -118,30 +118,6 @@ h1 {
     white-space: nowrap;
 }
 
-details {
-    margin-top: 44px;
-}
-
-summary {
-    font: 500 18px "Poppins", sans-serif;
-    color: var(--primary-color);
-    cursor: pointer;
-}
-
-.about {
-    overflow: hidden;
-}
-
-details p {
-    max-width: 72ch;
-    margin-top: 12px;
-    font-size: 15px;
-}
-
-details a {
-    color: var(--primary-color);
-}
-
 @media (max-width: 768px) {
     .aitp {
         padding: 0 20px 48px;

@@ -32,6 +32,7 @@ import { OrdersComponent } from './components/orders/orders.component';
 import { CollectionDoneComponent } from './components/collection-done/collection-done.component';
 import { JourneyComponent } from './components/journey/journey.component';
 import { RecordMarkComponent } from './components/record-mark/record-mark.component';
+import { AitpExplainerComponent } from './components/aitp-explainer/aitp-explainer.component';
 import { PatientInfoCardComponent } from './components/patient-info-card/patient-info-card.component';
 
 
@@ -77,6 +78,7 @@ const appRoutes: Routes = [
         CollectionDoneComponent,
         JourneyComponent,
         RecordMarkComponent,
+        AitpExplainerComponent,
         PatientInfoCardComponent,
         PatientInfoComponent
     ],
