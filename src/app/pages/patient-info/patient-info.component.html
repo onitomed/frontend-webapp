@@ -78,10 +78,10 @@
         <span class="field"><textarea name="name" rows="1" [(ngModel)]="draft.name" required [maxlength]="category.max" [placeholder]="category.example" [attr.aria-label]="category.label" (input)="grow($any($event.target))" (keydown.enter)="onEnter($any($event), d.valid)"></textarea></span>
         <p class="error" *ngIf="error">{{ error }}</p>
         <div class="actions">
-            <button class="pill pill-blue" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
             <button class="icon cancel" type="button" (click)="draft = undefined" aria-label="Cancel" title="Cancel">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
+            <button class="pill pill-blue" type="submit" [disabled]="!d.valid || savingDraft">SAVE</button>
         </div>
     </form>
 </ng-template>

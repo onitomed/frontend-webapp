@@ -97,7 +97,6 @@ section:first-of-type {
 
 .draft .actions {
     margin-left: auto;
-    flex-direction: row-reverse;
 }
 
 app-check {
@@ -171,7 +170,6 @@ li {
 
     .draft .actions {
         margin-left: 0;
-        flex-direction: row;
     }
 }
 
