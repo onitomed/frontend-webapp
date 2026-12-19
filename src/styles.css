@@ -380,16 +380,18 @@ a {
     transition-duration: 80ms;
 }
 
-.pill-green:not(:disabled):hover {
-    background-color: #6fcb48;
-}
+@media (hover: hover) {
+    .pill-green:not(:disabled):hover {
+        background-color: #6fcb48;
+    }
 
-.pill-blue:not(:disabled):hover {
-    background-color: #0052bf;
-}
+    .pill-blue:not(:disabled):hover {
+        background-color: #0052bf;
+    }
 
-.pill-outline:not(:disabled):hover {
-    background-color: rgba(126, 217, 88, 0.16);
+    .pill-outline:not(:disabled):hover {
+        background-color: rgba(126, 217, 88, 0.16);
+    }
 }
 
 :focus-visible {
@@ -494,10 +496,6 @@ button {
     color: var(--primary-color);
 }
 
-.icon.edit:hover, .icon.open:hover, .icon.add:hover {
-    background-color: rgba(0, 97, 224, 0.08);
-}
-
 .icon.cancel {
     color: var(--error-color);
 }
@@ -507,17 +505,23 @@ button {
     border-color: var(--secondary-color);
 }
 
-.icon.save:not(:disabled):hover {
-    background-color: rgba(126, 217, 88, 0.12);
-}
-
 .icon.save:disabled {
     border-color: #b3c2d4;
     cursor: default;
 }
 
-.icon.cancel:hover {
-    background-color: rgba(217, 83, 79, 0.08);
+@media (hover: hover) {
+    .icon.edit:hover, .icon.open:hover, .icon.add:hover {
+        background-color: rgba(0, 97, 224, 0.08);
+    }
+
+    .icon.save:not(:disabled):hover {
+        background-color: rgba(126, 217, 88, 0.12);
+    }
+
+    .icon.cancel:hover {
+        background-color: rgba(217, 83, 79, 0.08);
+    }
 }
 
 .icon.saved, .icon.saved:disabled {
@@ -533,7 +537,7 @@ button {
     transform: rotate(-90deg);
 }
 
-.ring circle {
+.icon .ring circle {
     stroke: var(--secondary-color);
     stroke-width: 2;
     stroke-dasharray: 120;
@@ -552,7 +556,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ring circle, .icon.saved path {
+    .icon .ring circle, .icon.saved path {
         animation: none;
     }
 }
