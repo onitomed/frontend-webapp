@@ -21,6 +21,8 @@ export class ViewComponent implements OnInit {
   noReports = false
   isLoading = false
   errorMessage = "No medical reports found"
+  errorHint = "Ask the person who shared this link to check it"
+  expired = false
   loadingText: string = 'loading  reports'
 
   constructor(private route: ActivatedRoute, private reportsService: ReportsService, private router: Router, private titleService: Title) {
@@ -38,7 +40,7 @@ export class ViewComponent implements OnInit {
             if (resBody.hasOwnProperty("stack") && resBody["stack"].includes('TokenExpiredError')) {
               this.noReports = true
               this.isLoading = false
-              this.errorMessage = "Permission expired. Ask to reshare link."
+              this.showExpired()
             }
             else {
               if (resBody.hasOwnProperty("base64Pdf")) {
@@ -52,7 +54,7 @@ export class ViewComponent implements OnInit {
           }
       }, (err) => { 
         if (err.statusText == 'Unauthorized')
-          this.errorMessage = "Permission expired. Ask for new link."
+          this.showExpired()
         this.isLoading = false
         this.noReports = true
       });
@@ -64,6 +66,12 @@ export class ViewComponent implements OnInit {
       
   }
   
+
+  showExpired() {
+    this.expired = true
+    this.errorMessage = "This link has expired"
+    this.errorHint = "Ask the person who shared it for a new link"
+  }
 
   ngOnInit(): void {
     

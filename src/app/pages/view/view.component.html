@@ -22,5 +22,10 @@
               [original-size]="true"
               [fit-to-page]="true"
   ></pdf-viewer></div>
-  <div class="alert alert-error flex" *ngIf="noReports">{{errorMessage}}</div>
+  <div class="empty" *ngIf="noReports">
+    <svg *ngIf="!expired" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" /><path d="M29 5v9h9" /><path d="M18 25h14M18 32h9" /></svg>
+    <svg *ngIf="expired" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" /><path d="M24 13v11l7 5" /></svg>
+    <h2>{{ errorMessage }}</h2>
+    <p>{{ errorHint }}</p>
+  </div>
 </div>
