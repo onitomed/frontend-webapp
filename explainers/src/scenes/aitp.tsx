@@ -19,7 +19,7 @@ const WIDE = {
   biopsy: [120, 180] as Point, rows: [260, 80, 30], geneLabel: [400, 305] as Point,
   shrunk: [110, 170] as Point, shrink: 0.55, model: [320, 170] as Point, modelLabelY: 245, sorted: [470, 135, 24, 22], typesLabel: [530, 245] as Point,
   donut: [320, 170, 80], ctapLabel: [320, 292] as Point,
-  small: [150, 180, 55], chips: [[480, 110], [480, 180], [480, 250]] as Point[], tall: false,
+  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]] as Point[], tall: false,
   drugsLabel: [320, 70] as Point, caps: [140, 60, 40, 125, 170], pick: [320, 220] as Point, pickScale: 2.2, drug: [320, 285] as Point,
   chain: [[90, 160], [235, 160], [380, 160], [550, 160]] as Point[], chainLabel: [0, 45]
 }
@@ -31,7 +31,7 @@ const TALL: typeof WIDE = {
   biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
   shrunk: [180, 70], shrink: 0.5, model: [180, 200], modelLabelY: 275, sorted: [120, 320, 24, 18], typesLabel: [180, 405],
   donut: [180, 190, 100], ctapLabel: [180, 345],
-  small: [180, 120, 60], chips: [[70, 360], [180, 360], [290, 360]], tall: true,
+  small: [180, 105, 55], chipX: 110, chipYs: [240, 310, 380], drugX: 240, block: [228, 154], wire: [[116, 105], [40, 105], [40, 380], [68, 380]], tall: true,
   drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
   chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0]
 }
@@ -192,22 +192,27 @@ export default makeScene2D(function* (view) {
       )
     },
     function* (g) {
-      const [cx, cy, r] = L.small
       const arcs = ring(L.small, 12, 18, true)
       const chips = ['TNF-α', 'IL-6', 'B cells'].map((t, i) => (
-        <Rect layout x={L.chips[i][0]} y={L.chips[i][1]} padding={[3, 16]} radius={16} lineWidth={2} stroke={GREEN} fill={BG} opacity={0}>
+        <Rect layout x={L.chipX} y={L.chipYs[i]} padding={[3, 16]} radius={16} lineWidth={2} stroke={GREEN} fill={BG} opacity={0}>
           <Txt text={t} fontFamily="Poppins" fontWeight={500} fontSize={15} fill={NAVY} />
         </Rect>
       ) as Rect)
-      const [tx, ty] = L.chips[2]
-      const wire = (L.tall
-        ? <CubicBezier p0={[cx, cy + r + 9]} p1={[cx, cy + r + 90]} p2={[tx, ty - 100]} p3={[tx, ty - 16]} lineWidth={3} stroke={BLUE} end={0} />
-        : <CubicBezier p0={[cx + r + 9, cy]} p1={[cx + 180, cy]} p2={[cx + 180, ty]} p3={[tx - 50, ty]} lineWidth={3} stroke={BLUE} end={0} />) as CubicBezier
-      g.add([...arcs.map(a => a.arc), wire, ...chips])
+      const drugs = ['Adalimumab', 'Sarilumab', 'Rituximab'].map((t, i) => label(t, [L.drugX, L.chipYs[i]], false, true))
+      const [from, to] = L.block
+      const blocks = L.chipYs.map(y => ({
+        line: <Line points={[[from, y], [to, y]]} lineWidth={3} stroke={NAVY} lineCap="round" end={0} /> as Line,
+        bar: <Line points={[[to, y - 9], [to, y + 9]]} lineWidth={3} stroke={NAVY} lineCap="round" scale={0} /> as Line
+      }))
+      const [p0, p1, p2, p3] = L.wire
+      const wire = <CubicBezier p0={p0} p1={p1} p2={p2} p3={p3} lineWidth={3} stroke={BLUE} end={0} /> as CubicBezier
+      g.add([...arcs.map(a => a.arc), wire, ...blocks.flatMap(b => [b.line, b.bar]), ...chips, ...drugs])
       yield* all(
         ...chips.map((chip, i) => show(chip, 0.4 + i * 0.2)),
-        delay(1.4, wire.end(1, 1.2)),
-        delay(2.6, chips[2].fill(GREEN, 0.4))
+        ...drugs.map((drug, i) => show(drug, 1 + i * 0.2)),
+        ...blocks.map((b, i) => delay(1.2 + i * 0.2, all(b.line.end(1, 0.5), delay(0.4, b.bar.scale(1, 0.3))))),
+        delay(2.6, wire.end(1, 1)),
+        delay(3.6, all(chips[2].fill(GREEN, 0.4), drugs[2].fill(BLUE, 0.4)))
       )
     },
     function* (g) {

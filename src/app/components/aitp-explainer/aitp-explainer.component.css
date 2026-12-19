@@ -3,64 +3,47 @@
     margin-top: 44px;
 }
 
-h2 {
-    margin: 0;
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
     font: 500 18px "Poppins", sans-serif;
     color: var(--primary-color);
 }
 
-.stage {
-    position: relative;
-    margin-top: 16px;
-    cursor: pointer;
+.toggle svg {
+    width: 12px;
+    fill: currentColor;
+    transition: transform 200ms var(--ease-out);
+}
+
+.toggle .open {
+    transform: rotate(90deg);
+}
+
+.body {
+    overflow: hidden;
 }
 
 video {
     display: block;
     width: 100%;
+    margin-top: 16px;
     aspect-ratio: 16 / 9;
     background-color: #f6f6f6;
 }
 
-.tall video {
+video.tall {
     aspect-ratio: 4 / 5;
 }
 
-.play {
-    position: absolute;
-    top: 44.4%;
-    left: 50%;
-    width: 32px;
-    transform: translate(-40%, -50%);
-    fill: var(--primary-color);
-}
-
-.tall .play {
-    top: 42.2%;
-}
-
-.subtitle {
-    width: fit-content;
-    min-height: 3.2em;
-    max-width: 640px;
-    margin: 8px auto 0;
-}
-
-.subtitle a {
-    color: var(--primary-color);
-}
-
-.controls {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 16px;
-}
-
 .track {
-    flex: 1;
     display: flex;
     gap: 6px;
+    margin-top: 8px;
 }
 
 .track button {
@@ -68,18 +51,36 @@ video {
     height: 20px;
     padding: 0;
     border: 0;
-    background: linear-gradient(#b3c2d4, #b3c2d4) center / 100% 3px no-repeat;
+    background:
+        linear-gradient(var(--secondary-color), var(--secondary-color)) left center / calc(var(--p, 0) * 100%) 3px no-repeat,
+        linear-gradient(#b3c2d4, #b3c2d4) center / 100% 3px no-repeat;
+    transition: background-size 250ms linear;
 }
 
 .track .done {
-    background-image: linear-gradient(var(--primary-color), var(--primary-color));
+    background-image: linear-gradient(var(--primary-color), var(--primary-color)), linear-gradient(var(--primary-color), var(--primary-color));
 }
 
-.track .on {
-    background-image: linear-gradient(var(--secondary-color), var(--secondary-color));
+.subtitle {
+    width: fit-content;
+    min-height: 3.2em;
+    max-width: 640px;
+    margin: 16px auto 0;
+}
+
+.subtitle a {
+    color: var(--primary-color);
 }
 
 @media (max-width: 768px) {
+    .track {
+        gap: 4px;
+    }
+
+    .track button {
+        height: 32px;
+    }
+
     .subtitle {
         width: auto;
         min-height: 4.8em;
