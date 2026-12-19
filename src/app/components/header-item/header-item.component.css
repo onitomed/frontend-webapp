@@ -43,6 +43,10 @@ a:hover::after, .selected::after {
         padding: 6px 0 10px;
     }
 
+    .selected {
+        font-weight: 500;
+    }
+
     :host-context(.logged-out) a {
         font-size: 24px;
     }
