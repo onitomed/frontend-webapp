@@ -140,7 +140,6 @@ ul {
     border: 0;
     background: none;
     color: var(--primary-color);
-    cursor: pointer;
 }
 
 .error {
@@ -182,6 +181,9 @@ ul {
 
     h2 {
         width: 100%;
+    }
+
+    h2, .name {
         font-size: 24px;
     }
 
