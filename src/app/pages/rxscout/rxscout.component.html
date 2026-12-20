@@ -15,25 +15,15 @@
     </div>
 
     <form *ngIf="!submitted" (ngSubmit)="onSubmit()" #f="ngForm">
-        <label>Patient name
-            <input type="text" name="patientName" [(ngModel)]="form.patientName" required maxlength="100" autocomplete="name">
-        </label>
-        <label>Medicine needed
-            <input type="text" name="medicine" [(ngModel)]="form.medicine" required maxlength="200" autocomplete="off">
-        </label>
-        <label>Disease and diagnosis
-            <textarea name="diagnosis" rows="3" [(ngModel)]="form.diagnosis" required maxlength="1000" (input)="grow($any($event.target))"></textarea>
-        </label>
-        <label>Patient country
-            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
-                <option value="" disabled>Select</option>
-                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
-            </select>
-        </label>
         <div class="pair">
+            <label>Patient name
+                <input type="text" name="patientName" [(ngModel)]="form.patientName" required maxlength="100" autocomplete="name">
+            </label>
             <label>Email
                 <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
             </label>
+        </div>
+        <div class="pair">
             <div class="group">
                 <label for="phone">Phone (optional)</label>
                 <span class="phone">
@@ -47,12 +37,24 @@
                     <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
                 </span>
             </div>
+            <label>Patient country
+                <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
+                    <option value="" disabled>Select</option>
+                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+                </select>
+            </label>
         </div>
+        <label>Medicine needed
+            <input type="text" name="medicine" [(ngModel)]="form.medicine" required maxlength="200" autocomplete="off">
+        </label>
+        <label>Disease and diagnosis
+            <textarea name="diagnosis" rows="3" [(ngModel)]="form.diagnosis" required maxlength="1000" (input)="grow($any($event.target))"></textarea>
+        </label>
         <input class="trap" type="text" name="website" [(ngModel)]="form.website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <label class="option">
             <input type="checkbox" name="agreeTerms" [(ngModel)]="form.agreeTerms" required>
-            <span>I agree to ONITO <a href="https://onitomed.github.io/terms.html" target="_blank" rel="noopener">ToS</a> to store my medical data on ONITO</span>
+            <span>I agree to ONITO <a href="https://onitomed.github.io/terms.html" target="_blank" rel="noopener">Terms of Service</a></span>
         </label>
         <label class="option">
             <input type="checkbox" name="agreeSelfPay" [(ngModel)]="form.agreeSelfPay" required>
