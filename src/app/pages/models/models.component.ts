@@ -30,7 +30,7 @@ export class ModelsComponent {
     },
     {
       name: 'RxScout',
-      summary: 'Hard-to-find precision medicines sourced for you',
+      summary: 'Hard-to-find precision medicines found for you',
       refs: [],
       route: '/rxscout'
     },
