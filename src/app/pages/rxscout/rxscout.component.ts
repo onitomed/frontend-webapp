@@ -22,7 +22,7 @@ export class RxscoutComponent implements OnInit {
   countries = COUNTRIES
   completed: Order[] = [
     { medicine: 'Tafamidis', text: 'Rare disease therapeutic. Sourced for a patient in Tehran, Iran from a specialty distributor.' },
-    { medicine: 'SilverStream®', text: 'Topical wound-management solution. Delivered to a patient in Delhi, India. Unavailable at every chemist and distributor. Sourced directly from the manufacturer (SilverStream Medical) in Israel.' }
+    { medicine: 'SilverStream®', text: 'Topical wound-management solution. Delivered to a patient in Delhi, India. Unavailable at every local chemist and distributor. Sourced directly from the manufacturer (SilverStream Medical) in Israel.' }
   ]
   still = matchMedia('(prefers-reduced-motion: reduce)').matches
   form = {
