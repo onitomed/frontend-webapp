@@ -115,6 +115,7 @@ iframe {
 
     .refs-title {
         margin-top: 33px;
+        text-align: left;
     }
 
     .refs {
@@ -123,10 +124,5 @@ iframe {
 
     .track {
         display: none;
-    }
-
-    .refs {
-        align-items: center;
-        text-align: center;
     }
 }
