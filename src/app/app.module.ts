@@ -35,6 +35,7 @@ import { JourneyComponent } from './components/journey/journey.component';
 import { RecordMarkComponent } from './components/record-mark/record-mark.component';
 import { AitpExplainerComponent } from './components/aitp-explainer/aitp-explainer.component';
 import { RxscoutComponent } from './pages/rxscout/rxscout.component';
+import { RxGlobeComponent } from './components/rx-globe/rx-globe.component';
 import { PatientInfoCardComponent } from './components/patient-info-card/patient-info-card.component';
 
 
@@ -85,7 +86,8 @@ const appRoutes: Routes = [
         AitpExplainerComponent,
         PatientInfoCardComponent,
         PatientInfoComponent,
-        RxscoutComponent
+        RxscoutComponent,
+        RxGlobeComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes, { scrollPositionRestoration: 'enabled' }), FormsModule, PdfViewerModule, ClipboardModule],

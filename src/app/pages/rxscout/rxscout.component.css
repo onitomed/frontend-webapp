@@ -64,15 +64,17 @@ textarea:focus {
     color: var(--primary-color);
 }
 
-.orders {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 36px 56px;
-    margin-top: 20px;
+.completed {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+    margin-top: 16px;
+    max-width: 640px;
+    align-self: center;
 }
 
-.orders h2 {
-    grid-column: 1 / -1;
+.completed h2 {
     margin: 0;
     font-size: 32px;
     font-weight: 500;
@@ -81,7 +83,7 @@ textarea:focus {
 }
 
 article h3 {
-    margin: 0;
+    margin: 0 0 8px;
     font: 500 24px "Poppins", sans-serif;
     color: var(--dark-color);
 }
@@ -90,70 +92,12 @@ article p {
     margin: 0;
 }
 
-.route {
-    display: block;
-    width: 100%;
-    margin-top: 12px;
-    overflow: visible;
-}
-
-.arc {
-    fill: none;
-    stroke: #b3c2d4;
-    stroke-width: 2;
-    stroke-dasharray: 4 6;
-}
-
-.from {
-    fill: #f6f6f6;
-    stroke: var(--primary-color);
-    stroke-width: 3;
-}
-
-.to {
-    fill: #f6f6f6;
-    stroke: var(--secondary-color);
-    stroke-width: 3;
-}
-
-.capsule .left {
-    fill: var(--primary-color);
-}
-
-.capsule .right {
-    fill: var(--secondary-color);
-}
-
-.tick {
-    fill: none;
-    stroke: var(--primary-color);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.ends {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 8px 0 16px;
-    font: 600 15px "Manrope", sans-serif;
-}
-
-.ends span:last-child {
-    text-align: right;
-}
-
 @media (max-width: 768px) {
     .auth.rxscout {
         padding-top: 16px;
     }
 
-    .orders {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .orders h2 {
+    .completed h2 {
         font-size: 24px;
     }
 }

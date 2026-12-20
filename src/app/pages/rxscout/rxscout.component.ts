@@ -9,8 +9,6 @@ import { TokenStorageService } from 'src/app/services/token-storage.service';
 
 interface Order {
   medicine: string
-  from: string
-  to: string
   text: string
 }
 
@@ -22,9 +20,9 @@ interface Order {
 })
 export class RxscoutComponent implements OnInit {
   countries = COUNTRIES
-  orders: Order[] = [
-    { medicine: 'Silverstream', from: 'Manufacturer in Israel', to: 'Delhi, India', text: 'Silverstream delivered to a patient in Delhi, India. Unavailable at every chemist and distributor. Sourced directly from the manufacturer in Israel.' },
-    { medicine: 'Tafamidis', from: 'Specialty distributor', to: 'Iran', text: 'Tafamidis sourced for a patient in Iran from specialty distributor.' }
+  completed: Order[] = [
+    { medicine: 'Tafamidis', text: 'Sourced for a patient in Iran from a specialty distributor.' },
+    { medicine: 'Silverstream', text: 'Delivered to a patient in Delhi, India. Unavailable at every chemist and distributor, sourced directly from the manufacturer in Israel.' }
   ]
   still = matchMedia('(prefers-reduced-motion: reduce)').matches
   form = {

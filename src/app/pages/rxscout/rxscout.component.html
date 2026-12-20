@@ -6,6 +6,8 @@
         <p>Submit form below and ONITO will be in touch within 24 hours</p>
     </div>
 
+    <app-rx-globe></app-rx-globe>
+
     <div class="done" *ngIf="submitted" role="status">
         <span class="icon saved" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" /></svg>
@@ -69,30 +71,10 @@
         <button class="pill pill-blue" type="submit" [disabled]="!f.valid || sending">SUBMIT</button>
     </form>
 
-    <section class="orders">
-        <h2>How RxScout works</h2>
-        <article *ngFor="let order of orders; let i = index">
+    <section class="completed">
+        <h2>Completed</h2>
+        <article *ngFor="let order of completed">
             <h3>{{ order.medicine }}</h3>
-            <svg class="route" viewBox="0 30 320 76" aria-hidden="true">
-                <path [attr.id]="'route' + i" class="arc" d="M24 86Q160 -6 296 86" />
-                <circle class="from" cx="24" cy="86" r="9" />
-                <circle class="to" cx="296" cy="86" r="11" />
-                <g *ngIf="!still">
-                    <g class="capsule">
-                        <path class="left" d="M0-7H-10a7 7 0 0 0 0 14H0z" />
-                        <path class="right" d="M0-7H10a7 7 0 0 1 0 14H0z" />
-                        <animateMotion dur="4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" [attr.begin]="i * 1.2 + 's'">
-                            <mpath [attr.href]="'#route' + i" />
-                        </animateMotion>
-                        <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.62;0.7;1" [attr.begin]="i * 1.2 + 's'" />
-                    </g>
-                    <path class="tick" d="M290 86l4 4 8-8" opacity="0">
-                        <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.62;0.68;0.94;1" [attr.begin]="i * 1.2 + 's'" />
-                    </path>
-                </g>
-                <path *ngIf="still" class="tick" d="M290 86l4 4 8-8" />
-            </svg>
-            <p class="ends"><span>{{ order.from }}</span><span>{{ order.to }}</span></p>
             <p>{{ order.text }}</p>
         </article>
     </section>
