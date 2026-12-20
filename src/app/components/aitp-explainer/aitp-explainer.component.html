@@ -5,14 +5,12 @@
 
 <div class="body" #body [hidden]="!open">
     <div class="player">
-        <video #video [src]="name + '.mp4'" [poster]="name + '.jpg'" [class.tall]="tall" muted loop playsinline preload="none" aria-label="How AITP works" (timeupdate)="sync()" (loadedmetadata)="restore()"></video>
+        <iframe #frame *ngIf="src" [src]="src" title="How AITP works" (load)="loaded()"></iframe>
 
         <div class="track">
-            <button *ngFor="let s of steps; let i = index" type="button" [class.done]="i < step" [class.on]="i == step" [style.--p]="i == step ? progress : 0" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)"></button>
+            <button *ngFor="let start of starts; let i = index" type="button" [class.done]="i < step" [class.on]="i == step" [style.--p]="i == step ? progress : 0" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)"></button>
         </div>
     </div>
-
-    <p class="spoken" aria-live="polite">{{ caption }}</p>
 
     <h2 class="title refs-title">References</h2>
     <ul class="refs">

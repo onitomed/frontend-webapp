@@ -1,5 +1,15 @@
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import { AITP_STEPS } from './aitp-steps';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+
+interface LoopAnim {
+  loop: number
+  starts: number[]
+  steps: [string, number][]
+  time(): number
+  play(): void
+  pause(): void
+  render(t: number): void
+}
 
 @Component({
     selector: 'app-aitp-explainer',
@@ -9,84 +19,72 @@ import { AITP_STEPS } from './aitp-steps';
 })
 export class AitpExplainerComponent implements OnDestroy {
   @ViewChild('body') body!: ElementRef<HTMLElement>
-  @ViewChild('video') video!: ElementRef<HTMLVideoElement>
-  steps = AITP_STEPS
+  @ViewChild('frame') frame!: ElementRef<HTMLIFrameElement>
   refs = [
     { label: 'Soumya Raychaudhuri at Boston\'s Broad Institute', url: 'https://www.broadinstitute.org/bios/soumya-raychaudhuri' },
     { label: 'RA Atlas CITEseq repository', url: 'https://github.com/Immunogenomics/RA_Atlas_CITEseq/' },
     { label: 'Immunogenomics Cell-Gene Cluster', url: 'https://immunogenomics.io/ampra2/' }
   ]
-  starts = AITP_STEPS.map((_, i) => AITP_STEPS.slice(0, i).reduce((sum, step) => sum + step.seconds, 0))
   open = false
+  src?: SafeResourceUrl
+  starts: number[] = []
   step = -1
   progress = 0
-  private narrow = matchMedia('(max-width: 768px)')
-  tall = this.narrow.matches
-  private resume?: number
-  private onResize = () => {
-    this.resume = this.video.nativeElement.currentTime
-    this.tall = this.narrow.matches
-  }
+  private timer?: ReturnType<typeof setInterval>
 
-  constructor(private changeDetector: ChangeDetectorRef) {
-    this.narrow.addEventListener('change', this.onResize)
-  }
+  constructor(private changeDetector: ChangeDetectorRef, private sanitizer: DomSanitizer) { }
 
-  get name(): string {
-    return 'assets/aitp/aitp-' + (this.tall ? 'phone' : 'wide')
-  }
-
-  get caption(): string {
-    return this.steps[this.step]?.text ?? ''
+  get anim(): LoopAnim | undefined {
+    const canvas = this.frame?.nativeElement.contentDocument?.querySelector('canvas') as (HTMLCanvasElement & { loopAnim?: LoopAnim }) | null
+    return canvas?.loopAnim
   }
 
   toggle() {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const video = this.video.nativeElement
     if (!this.open) {
+      this.src ??= this.sanitizer.bypassSecurityTrustResourceUrl('assets/aitp/index.html')
       this.open = true
       this.changeDetector.detectChanges()
       const body = this.body.nativeElement
-      const box = video.getBoundingClientRect()
+      const box = this.frame.nativeElement.getBoundingClientRect()
       window.scrollTo({ top: scrollY + box.top + box.height / 2 - innerHeight / 2, behavior: still ? 'auto' : 'smooth' })
       if (!still) body.animate([{ height: 0, opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 300, easing: 'ease-out' })
-      video.play()
+      this.anim?.play()
+      this.timer = setInterval(() => this.sync(), 200)
       return
     }
-    const done = () => {
+    clearInterval(this.timer)
+    this.anim?.pause()
+    if (still) {
       this.open = false
-      video.pause()
+      return
     }
-    if (still) return done()
     const body = this.body.nativeElement
-    body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: 250, easing: 'ease-in' }).addEventListener('finish', done)
+    body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: 250, easing: 'ease-in' }).addEventListener('finish', () => this.open = false)
   }
 
-  go(step: number) {
-    const video = this.video.nativeElement
-    const time = this.starts[step] + 0.05
-    this.step = step
-    this.progress = 0
-    if (video.readyState) video.currentTime = time
-    else this.resume = time
-    video.play()
+  loaded() {
+    if (!this.open) this.anim?.pause()
   }
 
   sync() {
-    const time = this.video.nativeElement.currentTime
-    this.step = this.starts.filter(start => start <= time + 0.05).length - 1
-    this.progress = Math.min((time - this.starts[this.step]) / this.steps[this.step].seconds, 1)
+    const anim = this.anim
+    if (!anim) return
+    this.starts = anim.starts
+    const time = anim.time() % anim.loop
+    this.step = this.starts.filter(start => start <= time).length - 1
+    this.progress = Math.min((time - this.starts[this.step]) / anim.steps[this.step][1], 1)
   }
 
-  restore() {
-    if (this.resume === undefined) return
-    const video = this.video.nativeElement
-    video.currentTime = this.resume
-    this.resume = undefined
-    if (this.open) video.play()
+  go(step: number) {
+    const anim = this.anim
+    if (!anim) return
+    anim.render(this.starts[step] + 0.05)
+    anim.play()
+    this.sync()
   }
 
   ngOnDestroy() {
-    this.narrow.removeEventListener('change', this.onResize)
+    clearInterval(this.timer)
   }
 }

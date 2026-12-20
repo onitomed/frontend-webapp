@@ -37,15 +37,12 @@
     margin-top: 30px;
 }
 
-video {
+iframe {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
+    border: 0;
     background-color: #f6f6f6;
-}
-
-video.tall {
-    aspect-ratio: 2 / 3;
 }
 
 .track {
@@ -76,14 +73,6 @@ video.tall {
 
 .track .done {
     background-image: linear-gradient(var(--primary-color), var(--primary-color)), linear-gradient(var(--primary-color), var(--primary-color));
-}
-
-.spoken {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
 }
 
 .refs-title {
@@ -118,6 +107,10 @@ video.tall {
 
     .player {
         margin-top: 32px;
+    }
+
+    iframe {
+        aspect-ratio: 2 / 3;
     }
 
     .refs-title {

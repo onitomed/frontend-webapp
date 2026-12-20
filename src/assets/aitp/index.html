@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AITP works</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f6f6f6; }
+  .loop-stage { display: block; height: 100%; }
+  .loop-anim { display: block; width: 100%; height: calc(100% + 72px); background: #f6f6f6; cursor: pointer; letter-spacing: normal; }
+  .loop-anim:focus-visible { outline: 3px solid #0061e0; outline-offset: -3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<span class="loop-stage"><canvas class="loop-anim onito" width="1920" height="1080" role="img" aria-label="Animation: how the ONITO AITP model turns a tissue sample of a patient into a medicine recommendation for rheumatoid arthritis"></canvas></span>
+<script src="aitp-anim.js"></script>
+</body>
+</html>
