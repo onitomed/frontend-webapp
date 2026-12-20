@@ -46,9 +46,12 @@ export class AitpExplainerComponent implements OnDestroy {
       this.open = true
       this.changeDetector.detectChanges()
       const body = this.body.nativeElement
-      const box = this.frame.nativeElement.getBoundingClientRect()
-      window.scrollTo({ top: scrollY + box.top + box.height / 2 - innerHeight / 2, behavior: still ? 'auto' : 'smooth' })
-      if (!still) body.animate([{ height: 0, opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 300, easing: 'ease-out' })
+      const centre = () => {
+        const box = this.frame.nativeElement.getBoundingClientRect(), off = box.top + box.height / 2 - innerHeight / 2
+        if (Math.abs(off) > 2) window.scrollTo({ top: scrollY + off, behavior: still ? 'auto' : 'smooth' })
+      }
+      centre()
+      if (!still) body.animate([{ height: 0, opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 300, easing: 'ease-out' }).addEventListener('finish', centre)
       this.anim?.play()
       this.timer = setInterval(() => this.sync(), 200)
       return
