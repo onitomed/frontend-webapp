@@ -120,10 +120,8 @@ export class BookCollectionComponent implements OnInit {
     return prices[this.form.returnService ? 1 : 0]
   }
 
-  countryChanged() {
-    if (!this.form.phone) {
-      this.form.phoneCountry = this.form.country
-    }
+  get selectedCountry(): Country | undefined {
+    return this.countries.find((country) => country.name == this.form.country)
   }
 
   onSubmit() {

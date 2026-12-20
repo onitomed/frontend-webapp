@@ -67,9 +67,13 @@
         </ng-container>
 
         <label *ngIf="!isPickup">Sending from
-            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
-                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
-            </select>
+            <span class="code country">
+                <img *ngIf="selectedCountry" [src]="flag(selectedCountry.code)" alt="" width="24" height="18">
+                {{ form.country }}
+                <select name="country" [(ngModel)]="form.country" required autocomplete="country-name">
+                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+                </select>
+            </span>
         </label>
 
         <label class="option" *ngIf="!editing">

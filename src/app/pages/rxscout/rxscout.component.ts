@@ -73,10 +73,8 @@ export class RxscoutComponent implements OnInit {
     return `assets/flags/${code.toLowerCase()}.png`
   }
 
-  countryChanged() {
-    if (!this.form.phone) {
-      this.form.phoneCountry = this.form.country
-    }
+  get selectedCountry(): Country | undefined {
+    return this.countries.find((country) => country.name == this.form.country)
   }
 
   grow(box: HTMLTextAreaElement) {

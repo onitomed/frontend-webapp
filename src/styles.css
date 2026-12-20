@@ -718,6 +718,15 @@ dd {
     border-color: var(--secondary-color);
 }
 
+.code.country {
+    height: 56px;
+    padding: 0 18px;
+}
+
+.code.country::after {
+    margin-left: auto;
+}
+
 .code select {
     position: absolute;
     inset: 0;

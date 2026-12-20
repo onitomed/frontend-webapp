@@ -38,10 +38,14 @@
                 </span>
             </div>
             <label>Patient country
-                <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
-                    <option value="" disabled>Select</option>
-                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
-                </select>
+                <span class="code country">
+                    <img *ngIf="selectedCountry" [src]="flag(selectedCountry.code)" alt="" width="24" height="18">
+                    {{ form.country || 'Select' }}
+                    <select name="country" [(ngModel)]="form.country" required autocomplete="country-name">
+                        <option value="" disabled>Select</option>
+                        <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+                    </select>
+                </span>
             </label>
         </div>
         <label>Medicine needed
