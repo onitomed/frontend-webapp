@@ -18,78 +18,6 @@ section {
     margin-top: 26px;
 }
 
-.pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 20px;
-}
-
-.intro {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font: 500 18px "Manrope", sans-serif;
-    line-height: 1.5;
-    color: var(--dark-color);
-}
-
-.option span {
-    font: 500 15px "Manrope", sans-serif;
-    color: var(--dark-color);
-}
-
-.phone {
-    display: flex;
-    gap: 12px;
-}
-
-.phone input {
-    flex-grow: 1;
-    min-width: 0;
-}
-
-.code {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 14px;
-    border: 1.5px solid #b3c2d4;
-    border-radius: 8px;
-    background-color: #fff;
-    font: 500 18px "Manrope", sans-serif;
-    white-space: nowrap;
-}
-
-.code::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-top: -4px;
-    border: solid var(--dark-color);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-}
-
-.code:focus-within {
-    border-color: var(--secondary-color);
-}
-
-.code select {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
 fieldset {
     border: 0;
     padding: 0;
@@ -103,26 +31,6 @@ legend {
     margin-bottom: 8px;
     font: 600 15px "Manrope", sans-serif;
     color: var(--dark-color);
-}
-
-.auth .option {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-}
-
-.option input {
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    padding: 0;
-    flex-shrink: 0;
-    accent-color: var(--primary-color);
-}
-
-.option b {
-    display: block;
 }
 
 .option.disabled {
@@ -160,10 +68,5 @@ legend {
 @media (max-width: 768px) {
     .auth.collection {
         padding-top: 16px;
-    }
-
-    .pair {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
     }
 }

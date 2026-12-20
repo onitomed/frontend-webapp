@@ -1,0 +1,93 @@
+<div class="auth rxscout">
+    <h1>RxScout</h1>
+
+    <div class="intro" *ngIf="!submitted">
+        <p>Tell ONITO the medicine you need and cannot find. ONITO will source it.</p>
+        <p>Submit form below and ONITO will be in touch within 24 hours</p>
+    </div>
+
+    <div class="done" *ngIf="submitted" role="status">
+        <span class="icon saved" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" /></svg>
+            <svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" /></svg>
+        </span>
+        <p>Request submitted. ONITO RxScout typically reverts within 24 hours.</p>
+    </div>
+
+    <form *ngIf="!submitted" (ngSubmit)="onSubmit()" #f="ngForm">
+        <label>Patient name
+            <input type="text" name="patientName" [(ngModel)]="form.patientName" required maxlength="100" autocomplete="name">
+        </label>
+        <label>Medicine needed
+            <input type="text" name="medicine" [(ngModel)]="form.medicine" required maxlength="200" autocomplete="off">
+        </label>
+        <label>Disease and diagnosis
+            <textarea name="diagnosis" rows="3" [(ngModel)]="form.diagnosis" required maxlength="1000" (input)="grow($any($event.target))"></textarea>
+        </label>
+        <label>Patient country
+            <select name="country" [(ngModel)]="form.country" (ngModelChange)="countryChanged()" required autocomplete="country-name">
+                <option value="" disabled>Select</option>
+                <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+            </select>
+        </label>
+        <div class="pair">
+            <label>Email
+                <input type="email" name="email" [(ngModel)]="form.email" required email maxlength="254" autocomplete="email">
+            </label>
+            <div class="group">
+                <label for="phone">Phone (optional)</label>
+                <span class="phone">
+                    <span class="code">
+                        <img [src]="flag(phoneCountry.code)" alt="" width="24" height="18">
+                        {{ phoneCountry.dialCode }}
+                        <select name="phoneCountry" [(ngModel)]="form.phoneCountry" aria-label="Country code">
+                            <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }} ({{ country.dialCode }})</option>
+                        </select>
+                    </span>
+                    <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone" pattern="[\d ]{6,18}" autocomplete="tel-national">
+                </span>
+            </div>
+        </div>
+        <input class="trap" type="text" name="website" [(ngModel)]="form.website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="option">
+            <input type="checkbox" name="agreeTerms" [(ngModel)]="form.agreeTerms" required>
+            <span>I agree to ONITO <a href="https://onitomed.github.io/terms.html" target="_blank" rel="noopener">ToS</a> to store my medical data on ONITO</span>
+        </label>
+        <label class="option">
+            <input type="checkbox" name="agreeSelfPay" [(ngModel)]="form.agreeSelfPay" required>
+            <span>I agree to self-pay. ONITO does not accept health insurance.</span>
+        </label>
+
+        <p class="invalid" *ngIf="error">{{ error }}</p>
+        <button class="pill pill-blue" type="submit" [disabled]="!f.valid || sending">SUBMIT</button>
+    </form>
+
+    <section class="orders">
+        <h2>How RxScout works</h2>
+        <article *ngFor="let order of orders; let i = index">
+            <h3>{{ order.medicine }}</h3>
+            <svg class="route" viewBox="0 30 320 76" aria-hidden="true">
+                <path [attr.id]="'route' + i" class="arc" d="M24 86Q160 -6 296 86" />
+                <circle class="from" cx="24" cy="86" r="9" />
+                <circle class="to" cx="296" cy="86" r="11" />
+                <g *ngIf="!still">
+                    <g class="capsule">
+                        <path class="left" d="M0-7H-10a7 7 0 0 0 0 14H0z" />
+                        <path class="right" d="M0-7H10a7 7 0 0 1 0 14H0z" />
+                        <animateMotion dur="4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" [attr.begin]="i * 1.2 + 's'">
+                            <mpath [attr.href]="'#route' + i" />
+                        </animateMotion>
+                        <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.62;0.7;1" [attr.begin]="i * 1.2 + 's'" />
+                    </g>
+                    <path class="tick" d="M290 86l4 4 8-8" opacity="0">
+                        <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.62;0.68;0.94;1" [attr.begin]="i * 1.2 + 's'" />
+                    </path>
+                </g>
+                <path *ngIf="still" class="tick" d="M290 86l4 4 8-8" />
+            </svg>
+            <p class="ends"><span>{{ order.from }}</span><span>{{ order.to }}</span></p>
+            <p>{{ order.text }}</p>
+        </article>
+    </section>
+</div>

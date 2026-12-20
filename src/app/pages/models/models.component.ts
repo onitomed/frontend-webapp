@@ -29,6 +29,12 @@ export class ModelsComponent {
       route: '/aitp'
     },
     {
+      name: 'RxScout',
+      summary: 'Hard-to-find precision medicines sourced for you',
+      refs: [],
+      route: '/rxscout'
+    },
+    {
       name: 'OnCo',
       summary: 'Cancer information website lists cancers by type, approved treatments, new biotechnologies, clinical trials and more',
       refs: [

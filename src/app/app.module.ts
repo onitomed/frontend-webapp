@@ -34,6 +34,7 @@ import { CollectionDoneComponent } from './components/collection-done/collection
 import { JourneyComponent } from './components/journey/journey.component';
 import { RecordMarkComponent } from './components/record-mark/record-mark.component';
 import { AitpExplainerComponent } from './components/aitp-explainer/aitp-explainer.component';
+import { RxscoutComponent } from './pages/rxscout/rxscout.component';
 import { PatientInfoCardComponent } from './components/patient-info-card/patient-info-card.component';
 
 
@@ -52,6 +53,7 @@ const appRoutes: Routes = [
   {path: 'reports', component: ReportsComponent, canActivate: [authGuard]},
   {path: 'view', component: ViewComponent},
   {path: 'aitp', component: AitpComponent},
+  {path: 'rxscout', component: RxscoutComponent},
   {path: 'patient-info', component: PatientInfoComponent, canActivate: [authGuard]},
   {path: '**', redirectTo: ''},
 ]
@@ -82,7 +84,8 @@ const appRoutes: Routes = [
         RecordMarkComponent,
         AitpExplainerComponent,
         PatientInfoCardComponent,
-        PatientInfoComponent
+        PatientInfoComponent,
+        RxscoutComponent
     ],
     bootstrap: [AppComponent], 
     imports: [BrowserModule, RouterModule.forRoot(appRoutes, { scrollPositionRestoration: 'enabled' }), FormsModule, PdfViewerModule, ClipboardModule],
