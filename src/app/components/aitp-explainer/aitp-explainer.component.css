@@ -3,19 +3,23 @@
     margin-top: 44px;
 }
 
-.toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: 500 18px "Poppins", sans-serif;
+.title {
+    margin: 0;
+    font: 500 32px/1.1 "Poppins", sans-serif;
     color: var(--primary-color);
 }
 
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
 .toggle svg {
-    width: 12px;
+    width: 16px;
     fill: currentColor;
     transition: transform 200ms var(--ease-out);
 }
@@ -28,10 +32,14 @@
     overflow: hidden;
 }
 
+.player {
+    position: relative;
+    margin-top: 30px;
+}
+
 video {
     display: block;
     width: 100%;
-    margin-top: 16px;
     aspect-ratio: 16 / 9;
     background-color: #f6f6f6;
 }
@@ -41,9 +49,18 @@ video.tall {
 }
 
 .track {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
     display: flex;
     gap: 6px;
-    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+}
+
+.track:hover, .track:focus-within {
+    opacity: 1;
 }
 
 .track button {
@@ -69,16 +86,17 @@ video.tall {
     clip-path: inset(50%);
 }
 
-.refs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin: 16px 0 0;
-    font-size: 15px;
+.refs-title {
+    margin-top: 32px;
 }
 
-.refs span {
-    font-weight: 700;
+.refs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
 }
 
 .refs a {
@@ -87,11 +105,35 @@ video.tall {
 }
 
 @media (max-width: 768px) {
-    .track {
-        gap: 4px;
+    .title {
+        font-size: 24px;
+        text-align: center;
     }
 
-    .track button {
-        height: 32px;
+    .toggle {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .player {
+        margin-top: 32px;
+    }
+
+    .refs-title {
+        margin-top: 33px;
+    }
+
+    .refs {
+        margin-top: 27px;
+    }
+
+    .track {
+        display: none;
+    }
+
+    .refs {
+        align-items: center;
+        text-align: center;
     }
 }

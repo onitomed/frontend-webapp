@@ -12,7 +12,7 @@ export class AitpExplainerComponent implements OnDestroy {
   @ViewChild('video') video!: ElementRef<HTMLVideoElement>
   steps = AITP_STEPS
   refs = [
-    { label: 'Soumya Raychaudhuri, Broad Institute of MIT and Harvard', url: 'https://www.broadinstitute.org/bios/soumya-raychaudhuri' },
+    { label: 'Soumya Raychaudhuri at Boston\'s Broad Institute', url: 'https://www.broadinstitute.org/bios/soumya-raychaudhuri' },
     { label: 'RA Atlas CITEseq repository', url: 'https://github.com/Immunogenomics/RA_Atlas_CITEseq/' },
     { label: 'Immunogenomics Cell-Gene Cluster', url: 'https://immunogenomics.io/ampra2/' }
   ]

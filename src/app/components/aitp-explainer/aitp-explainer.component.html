@@ -1,19 +1,21 @@
-<button class="toggle" type="button" (click)="toggle()" [attr.aria-expanded]="open">
+<button class="toggle title" type="button" (click)="toggle()" [attr.aria-expanded]="open">
     <svg [class.open]="open" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" /></svg>
     How AITP works
 </button>
 
 <div class="body" #body [hidden]="!open">
-    <video #video [src]="name + '.mp4'" [poster]="name + '.jpg'" [class.tall]="tall" muted loop playsinline preload="none" aria-label="How AITP works" (timeupdate)="sync()" (loadedmetadata)="restore()"></video>
+    <div class="player">
+        <video #video [src]="name + '.mp4'" [poster]="name + '.jpg'" [class.tall]="tall" muted loop playsinline preload="none" aria-label="How AITP works" (timeupdate)="sync()" (loadedmetadata)="restore()"></video>
 
-    <div class="track">
-        <button *ngFor="let s of steps; let i = index" type="button" [class.done]="i < step" [class.on]="i == step" [style.--p]="i == step ? progress : 0" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)"></button>
+        <div class="track">
+            <button *ngFor="let s of steps; let i = index" type="button" [class.done]="i < step" [class.on]="i == step" [style.--p]="i == step ? progress : 0" (click)="go(i)" [attr.aria-label]="'Step ' + (i + 1)"></button>
+        </div>
     </div>
 
     <p class="spoken" aria-live="polite">{{ caption }}</p>
 
-    <p class="refs">
-        <span>References</span>
-        <a *ngFor="let ref of refs" [href]="ref.url" target="_blank" rel="noopener">{{ ref.label }}</a>
-    </p>
+    <h2 class="title refs-title">References</h2>
+    <ul class="refs">
+        <li *ngFor="let ref of refs"><a [href]="ref.url" target="_blank" rel="noopener">{{ ref.label }}</a></li>
+    </ul>
 </div>
