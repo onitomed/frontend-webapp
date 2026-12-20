@@ -50,29 +50,47 @@ const LOOP = STARTS[STEPS.length - 1] + STEPS[STEPS.length - 1][1];
 const OVER = 0.6;                                      // seconds that a step melts into the next: it starts this early, while the last one fades
 
 const WIDE = {                                         // the wide scene, in a 640x360 space
-  W: 640, H: 360, tall: false,
+  W: 640, H: 360, tall: false, zp: 1, zs: 1, pillUp: 50,
   patients: [170, 320, 470], personY: 115, nameY: 180, drugY: 215, sampleY: 222, sampleLabelY: 278, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
   mark: [320, 160], endScale: 1.3, endLabelY: 270,
   biopsy: [120, 175], rows: [260, 75, 28], geneLabel: [400, 278],
-  dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Ring signature of the patient',
+  dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Cell type abundance',
   donut: [320, 165, 80], ctapLabel: [320, 278],
-  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]],
-  drugsLabel: [320, 70], caps: [140, 60, 40, 125, 170], pick: [320, 215], pickScale: 2.2, drug: [320, 272],
+  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404],
+  drugsLabel: [320, 70], caps: { cols: 7, x0: 140, dx: 60, y0: 125, dy: 45, w: 40 }, pick: [320, 215], pickScale: 2.2, drug: [320, 272],
   chain: [[90, 160], [235, 160], [380, 160], [550, 160]], chainLabel: [0, 45],
   caption: [348, 560], align: 'left'
 };
-const TALL = {                                         // the tall scene, in a 360x540 space
-  W: 360, H: 540, tall: true,
-  patients: [70, 180, 290], personY: 140, nameY: 205, drugY: 240, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
-  mark: [180, 190], endScale: 1.6, endLabelY: 310,
-  biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
-  dataRows: [90, 25, 20], model: [110, 220], pillOut: [268, 220], pillLabel: [268, 262], signature: 'Ring signature',
-  donut: [180, 190, 100], ctapLabel: [180, 345],
-  small: [180, 105, 55], chipX: 110, chipYs: [240, 310, 380], drugX: 240, block: [228, 154], wire: [[116, 105], [40, 105], [40, 380], [68, 380]],
-  drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
-  chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0],
-  caption: [530, 320], align: 'center'
-};
+// The tall scene is 360 wide, and from 540 high (2:3, a phone video) to 780 high (a tall phone): the height is the height of the
+// screen, so that nothing is left empty at the top and the bottom. The places of things are spread over the height, and the
+// patients, the tissue samples, the ring and the logo are drawn bigger. extent: the top and the bottom of what each step
+// shows, so that it can be put in the middle of the room above its caption.
+function makeTall(h) {
+  const f = h / 540, Y = (y) => y * f, t = clamp01((f - 1) / 0.35);
+  const zp = 1.5 + 0.45 * t, zs = 1.2 + 0.2 * t, endScale = 1.6 + 0.5 * t, dr = 100 + 18 * t;
+  const p = Y(140), nameY = p + 26 * zp + 26, sampleY = nameY + 40 + 60 * (f - 1) + 32 * zs, sampleLabelY = sampleY + 32 * zs + 22;
+  const model = Y(275), donutY = Y(190), markY = Y(190), biopsyY = Y(90);
+  const L = {
+    W: 360, H: h, tall: true, zp, zs, pillUp: 28 * zp + 22,
+    patients: [70, 180, 290], personY: p, nameY, drugY: nameY + 35, sampleY, sampleLabelY, cells: ['T + B', 'Fibroblast', 'Myeloid'],
+    mark: [180, markY], endScale, endLabelY: markY + 47 * endScale + 40,
+    biopsy: [180, biopsyY], rows: [110, Y(190), 24 * f], geneLabel: [180, Y(385)],
+    dataRows: [110, Y(28), 20 * f], model: [100, model], pillOut: [280, model], pillLabel: [280, model + 42], signature: 'Cell type abundance',
+    donut: [180, donutY, dr], ctapLabel: [180, donutY + dr + 55],
+    small: [180, Y(100), 55], stack: { x: 130, chips: [200, 238, 276].map(Y), names: [336, 374, 412].map(Y) },
+    drugsLabel: [180, Y(60)], caps: { cols: 4, x0: 84, dx: 64, y0: Y(120), dy: 42 * f, w: 50 }, pick: [180, Y(336)], pickScale: 2, drug: [180, Y(396)],
+    chain: [90, 170, 250, 330].map((y) => [110, Y(y)]), chainLabel: [40, 0],
+    caption: [h - 10, 320], align: 'center'
+  };
+  const head = p - 25 * zp;
+  L.extent = [
+    [head, nameY + 10], [head, nameY + 16], [head, sampleLabelY + 10], [head, sampleLabelY + 10],
+    [biopsyY - 32 * zs - 3, L.geneLabel[1] + 10], [L.dataRows[1] - 8, model + 93], [donutY - dr - 13, L.ctapLabel[1] + 10],
+    [L.small[1] - 68, L.stack.names[2] + 10], [L.drugsLabel[1] - 10, L.drug[1] + 16], [head, L.drugY + 10],
+    [L.chain[0][1] - 14, L.chain[3][1] + 14], [markY - 47 * endScale, L.endLabelY + 14]
+  ];
+  return L;
+}
 
 // ---------- small helpers ----------
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -96,8 +114,9 @@ function attach(canvas) {
 }
 // w, h: the size of the canvas in pixels; pad: pixels kept free at the bottom, for a link that sits over the scene
 function setSize(w, h, pad) {
-  W = w; H = h; L = H > W ? TALL : WIDE;
+  W = w; H = h;
   const free = Math.max(1, H - (pad || 0));
+  L = H > W ? makeTall(Math.max(540, Math.min(780, 360 * free / W))) : WIDE;
   SC = Math.min(W / L.W, free / L.H); OX = (W - L.W * SC) / 2; OY = (free - L.H * SC) / 2;
   K = Math.max(0.4, Math.min(2.2, Math.sqrt(W * H / (1920 * 1080))));    // the size of the things that are not part of the scene
   cv.width = layer.width = W; cv.height = layer.height = H;
@@ -131,16 +150,19 @@ function mark(x, y, scale, kOuter, kInner, alpha, innerScale) {   // the ONITO r
   ctx.restore();
 }
 function person(x, kHead, kBody, color) {              // a person: a head, and shoulders drawn as a half circle
-  const y = L.personY;
-  arc(x, y - 14, 11, -90, -90 + 360 * kHead, 3, color, 'butt');
-  if (kBody > 0) { ctx.beginPath(); ctx.arc(x, y + 26, 20, Math.PI, Math.PI + Math.PI * kBody); ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.save(); ctx.translate(x, L.personY); ctx.scale(L.zp, L.zp);
+  arc(0, -14, 11, -90, -90 + 360 * kHead, 3, color, 'butt');
+  if (kBody > 0) { ctx.beginPath(); ctx.arc(0, 26, 20, Math.PI, Math.PI + Math.PI * kBody); ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.restore();
 }
 function sample(x, y, colors, scales, t) {             // a tissue sample: a grey circle with cells inside, that drift a little
-  arc(x, y, 32, 0, 360, 2, GREY);
+  ctx.save(); ctx.translate(x, y); ctx.scale(L.zs, L.zs);
+  arc(0, 0, 32, 0, 360, 2, GREY);
   colors.forEach((c, i) => {
     const dx = t == null ? 0 : 1.3 * osc(t, 0.07 + 0.011 * i, i * 1.7 + x), dy = t == null ? 0 : 1.3 * osc(t, 0.06 + 0.009 * i, i * 2.3 + y);
-    dot(x + SPOTS[i][0] + dx, y + SPOTS[i][1] + dy, 5, c, scales ? scales[i] : 1);
+    dot(SPOTS[i][0] + dx, SPOTS[i][1] + dy, 5, c, scales ? scales[i] : 1);
   });
+  ctx.restore();
 }
 function badge(x, y, scale, bad, fill) {               // a tick in a green circle, or a cross in a red one
   if (scale <= 0) return;
@@ -283,11 +305,36 @@ function drawRing(t) {                                 // steps 7-8: the ring si
 // ---------- the twelve steps: each draws what is its own, at u seconds into the step ----------
 const show = (u, at) => tw(u, at, 0.5);
 function drop(u, people, colors, failed) {             // pills fall to every patient at once, then the result shows
-  const y = L.personY - 50;
+  const y = L.personY - L.pillUp;
   people.forEach((x, i) => {
     const fall = tw(u, 0, 1), gone = tw(u, 1.3, 0.4);
     pill(x, y - 40 + 40 * fall + 20 * gone, colors[i][0], colors[i][1], 1, tw(u, 0, 0.4) * (1 - gone));
     badge(x, L.nameY, back(clamp01((u - 1.7) / 0.5)), failed[i]);
+  });
+}
+// On a phone, the targets are not beside their medicines: the ring is at the top, then the three targets, then the three
+// medicines, one under the other. The first medicine is the one for the last target (Rituximab, for B cells), so the arcs
+// that join each medicine to its target (they end in the bar of an inhibition) nest, and never cross.
+function arcMid(i) {                                   // the angle (radians) at the middle of the arc of cell type i in the ring signature
+  const total = COUNTS.reduce((a, b) => a + b, 0), before = COUNTS.slice(0, i).reduce((a, b) => a + b, 0);
+  return (-90 + (before + COUNTS[i] / 2) / total * 360) * Math.PI / 180;
+}
+function stackedTargets(u, hit) {
+  const S = L.stack, xc = S.x, [rx, ry, rr] = L.small;
+  const targets = ['TNF-α', 'IL-6', 'B cells'], medicines = ['Rituximab', 'Sarilumab', 'Adalimumab'];
+  ctx.font = FONT(15);
+  const halfTarget = (t) => (ctx.measureText(t).width + 32) / 2, halfName = (m) => ctx.measureText(m).width / 2;
+  // from the B cells target to the yellow arc of the ring: B cells are the yellow part of the ring signature
+  const yellow = arcMid(4), edge = rr + 11, by = S.chips[2];
+  bezier([[xc - halfTarget('B cells') - 5, by], [40, by], [40, ry + edge * Math.sin(yellow)], [rx + edge * Math.cos(yellow), ry + edge * Math.sin(yellow)]], tw(u, 2.6, 1), BLUE);
+  targets.forEach((t, i) => chip(t, xc, S.chips[i], show(u, 0.4 + i * 0.2), i === 2 ? mixc(BG, GREEN, hit) : BG));
+  medicines.forEach((m, j) => text(m, xc, S.names[j], show(u, 1 + j * 0.2), 15, j === 0 ? mixc(NAVY, BLUE, hit) : NAVY));
+  [[0, 2], [1, 1], [2, 0]].forEach(([i, j]) => {       // [target, row of its medicine]: a medicine flows to its target
+    const x0 = xc + halfName(medicines[j]) + 9, y0 = S.names[j], x1 = xc + halfTarget(targets[i]) + 9, y1 = S.chips[i];
+    const bulge = Math.max(24, (y0 - y1) / 2) * 1.33, red = i === 2;
+    const k = red ? tw(u, 3.9, 0.9) : tw(u, 1.3 + i * 0.3, 0.8), b = red ? tw(u, 4.8, 0.3) : tw(u, 2.1 + i * 0.3, 0.3), color = red ? RED : NAVY;
+    bezier([[x0, y0], [x0 + bulge, y0], [x1 + bulge, y1], [x1, y1]], k, color);
+    if (b > 0) line([x1, y1 - 9 * b], [x1, y1 + 9 * b], 1, color);
   });
 }
 const STEP_DRAW = [
@@ -298,7 +345,7 @@ const STEP_DRAW = [
   (u, t) => {
     const [bx, by] = L.biopsy;
     sample(bx, by, SPOTS.map((_, i) => COLORS[i % 6]), null, t);
-    text('Biopsy', bx, by + 58, show(u, 0.2));
+    text('Biopsy', bx, by + 32 * L.zs + 26, show(u, 0.2));
     text('Gene activity in each cell', L.geneLabel[0], L.geneLabel[1], show(u, 2));
   },
   (u, t) => {                                          // the ONITO ring is built from the data, then becomes the ring signature
@@ -310,9 +357,9 @@ const STEP_DRAW = [
       ctx.globalAlpha = a; dot(p[0], p[1], 4, k ? BLUE : COLORS[row % 6], 1); ctx.globalAlpha = 1;
     }));
     const morph = tw(u, 4.3, 0.7), pulse = 1 + 0.08 * (tw(u, 3.8, 0.3) - tw(u, 4.1, 0.3)), breathe = 1 + 0.012 * osc(t, 0.25, 0);
-    mark(mx, my, pulse * breathe, tw(u, 0, 0.8), tw(u, 1.2, 2.4), 1 - morph, 1 - morph);
+    mark(mx, my, pulse * breathe, tw(u, 0.6, 0.8), tw(u, 1.2, 2.4), 1 - morph, 1 - morph);   // the ring starts once the rows have moved aside
     if (morph > 0) { ctx.save(); ctx.translate(mx, my); ctx.scale(lerp(1, 1.25, morph), lerp(1, 1.25, morph)); ctx.globalAlpha = morph; signature(0, 0, 40.5, 13, 1); ctx.restore(); }
-    text('AITP', mx, my + 72, show(u, 0.6) * (1 - tw(u, 4.3, 0.4)), 24, BLUE);
+    text('AITP', mx, my + 72, show(u, 0.9) * (1 - tw(u, 4.3, 0.4)), 24, BLUE);
     text(L.signature, mx, my + 85, show(u, 4.9));
     const out = tw(u, 5.4, 0.8);
     pill(lerp(mx, L.pillOut[0], out), lerp(my, L.pillOut[1], out), BLUE, GREEN, lerp(1, 2, out), clamp01((u - 5.4) / 0.3));
@@ -321,7 +368,13 @@ const STEP_DRAW = [
   (u) => text('CTAP: T cell + B cell', L.ctapLabel[0], L.ctapLabel[1], show(u, 3)),
   (u) => {
     const hit = tw(u, 3.6, 0.4);
-    bezier(L.wire, tw(u, 2.6, 1), BLUE);
+    if (L.tall) { stackedTargets(u, hit); return; }
+    {                                                  // B cells are the yellow part of the ring: the link goes from the B cells target to its yellow arc, round the bottom of the ring
+      const [rx, ry, rr] = L.small, a = 135 * Math.PI / 180, e = rr + 11, out = [Math.cos(a), Math.sin(a)];
+      ctx.font = FONT(15);
+      const start = [L.chipX - (ctx.measureText('B cells').width + 32) / 2 - 5, L.chipYs[2]], end = [rx + e * out[0], ry + e * out[1]];
+      bezier([start, [start[0] - 100, start[1] + 35], [end[0] + out[0] * 70, end[1] + out[1] * 70], end], tw(u, 2.6, 1), BLUE);
+    }
     const [from, to] = L.block;
     L.chipYs.forEach((y, i) => {
       line([from, y], [to, y], tw(u, 1.2 + i * 0.2, 0.5), NAVY);
@@ -332,12 +385,13 @@ const STEP_DRAW = [
     ['Adalimumab', 'Sarilumab', 'Rituximab'].forEach((s, i) => text(s, L.drugX, L.chipYs[i], show(u, 1 + i * 0.2), 15, i === 2 ? mixc(NAVY, BLUE, hit) : NAVY, true));
   },
   (u) => {
-    const [cx, dx, w, row1, row2] = L.caps, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
+    const g = L.caps, w = g.w, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
     text('14 FDA-approved RA medicines', L.drugsLabel[0], L.drugsLabel[1], show(u, 0.3));
     for (let i = 0; i < 14; i++) {
       const s = tw(u, 0.4 + i * 0.05, 0.4);
       if (s <= 0) continue;
-      const chosen = i === 3, home = [cx + (i % 7) * dx, i < 7 ? row1 : row2];
+      const row = Math.floor(i / g.cols), inRow = Math.min(g.cols, 14 - row * g.cols);      // a last row that is not full is centred
+      const chosen = i === 3, home = [g.x0 + (i % g.cols + (g.cols - inRow) / 2) * g.dx, g.y0 + row * g.dy];
       const [x, y] = chosen ? lerp2(home, L.pick, pick) : home, sc = s * (chosen ? lerp(1, L.pickScale, pick) : 1);
       ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = chosen ? 1 : dim;
       ctx.beginPath(); ctx.roundRect(-w / 2, -8, w, 16, 8);
@@ -384,6 +438,17 @@ function drawCaption(s, alpha, dy) {
   lines.forEach((l, i) => ctx.fillText(l, x, bottom + dy - (lines.length - i - 0.5) * lh));
   ctx.globalAlpha = 1;
 }
+function sceneShift(t) {                               // on a phone: how far down the scene is moved, to put what the steps show in the middle of the room above the captions
+  if (!L.tall) return 0;
+  let shift = 0;
+  for (let j = 0; j < STEPS.length; j++) {
+    const v = vis(j, t);
+    if (v <= 0) continue;                              // the weights of the steps that are there add up to 1, so the move is smooth from one step to the next
+    const [top, bottom] = L.extent[j], lines = captionLines(STEPS[j][0], L.caption[1]).length;
+    shift += ease(v) * ((24 + L.caption[0] - lines * 22 - 26) - (top + bottom)) / 2;
+  }
+  return shift;
+}
 function currentStep(t) {                              // the step that is most on the screen
   let best = 0, bv = -1;
   for (let j = 0; j < STEPS.length; j++) { const v = vis(j, t) * (1 + 0.001 * j); if (v > bv) { bv = v; best = j; } }
@@ -404,7 +469,8 @@ function render(time, opts) {
   ctx = main;
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-  ctx.setTransform(SC, 0, 0, SC, OX, OY);
+  const SY = sceneShift(t) * SC;
+  ctx.setTransform(SC, 0, 0, SC, OX, OY + SY);
   drawPersons(t); drawSamples(t); drawRows(t); drawRing(t);
   const on = [];
   for (let j = 0; j < STEPS.length; j++) if (vis(j, t) > 0) on.push(j);
@@ -414,15 +480,16 @@ function render(time, opts) {
     if (alpha >= 0.999) { STEP_DRAW[j](u, t); continue; }
     ctx = layerCtx;                                    // the step is drawn alone, and put on the picture as one piece
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.setTransform(SC, 0, 0, SC, OX, OY);
+    ctx.setTransform(SC, 0, 0, SC, OX, OY + SY);
     STEP_DRAW[j](u, t);
     ctx = main;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(layer, 0, 0); ctx.globalAlpha = 1;
-    ctx.setTransform(SC, 0, 0, SC, OX, OY);
+    ctx.setTransform(SC, 0, 0, SC, OX, OY + SY);
   }
+  ctx.setTransform(SC, 0, 0, SC, OX, OY);              // the captions do not move
   for (const j of on) {                                // the captions take turns: the old one goes in the first half of the change, the new one comes in the second
     const tc = local(j, t), [a, b] = WIN[j], kIn = clamp01((tc - a) / OVER), kOut = clamp01((tc - (b - OVER)) / OVER);
-    const into = ease(clamp01((kIn - 0.45) / 0.55)), out = ease(clamp01(kOut / 0.55));
+    const into = ease(clamp01((kIn - 0.4) / 0.6)), out = ease(clamp01(kOut / 0.6));
     drawCaption(STEPS[j][0], into * (1 - out), (1 - into) * 8 - out * 6);          // it rises in, and rises out
   }
   if (opts && opts.paused) drawPlay();
