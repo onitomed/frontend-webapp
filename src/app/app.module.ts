@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { authInterceptorProviders } from './helpers/auth.interceptor';
+import { authGuard } from './helpers/auth.guard';
 import {ClipboardModule} from '@angular/cdk/clipboard';
 
 import { AppComponent } from './app.component';
@@ -38,9 +39,9 @@ import { PatientInfoCardComponent } from './components/patient-info-card/patient
 
 
 const appRoutes: Routes = [
-  {path: 'home', component: HomeComponent},
-  {path: 'profile', component: ProfileComponent},
-  {path: 'collection', component: BookCollectionComponent},
+  {path: 'home', component: HomeComponent, canActivate: [authGuard]},
+  {path: 'profile', component: ProfileComponent, canActivate: [authGuard]},
+  {path: 'collection', component: BookCollectionComponent, canActivate: [authGuard]},
   {path: 'add-reports', redirectTo: 'home'},
   {path: 'notes', redirectTo: 'patient-info'},
   {path: 'models', component: ModelsComponent},
@@ -48,10 +49,11 @@ const appRoutes: Routes = [
   {path: 'forgot-password', component: ForgotPasswordComponent},
   {path: 'reset-password', component: ResetPasswordComponent},
   {path: '', component: LoginComponent},
-  {path: 'reports', component: ReportsComponent},
+  {path: 'reports', component: ReportsComponent, canActivate: [authGuard]},
   {path: 'view', component: ViewComponent},
   {path: 'aitp', component: AitpComponent},
-  {path: 'patient-info', component: PatientInfoComponent},
+  {path: 'patient-info', component: PatientInfoComponent, canActivate: [authGuard]},
+  {path: '**', redirectTo: ''},
 ]
 
 @NgModule({ declarations: [
