@@ -31,6 +31,12 @@ textarea:focus {
     border-color: var(--secondary-color);
 }
 
+@media (min-width: 769px) {
+    .intro {
+        text-align: center;
+    }
+}
+
 .trap {
     position: absolute;
     left: -9999px;
