@@ -55,7 +55,7 @@ export class LoginComponent implements OnInit {
       },
       err => {
         this.isLoading=false
-        this.errorMessage = err.error.message;
+        this.errorMessage = err.error?.message ?? 'Could not connect. Please try again.';
         this.isLoginFailed = true;
       }
     );
