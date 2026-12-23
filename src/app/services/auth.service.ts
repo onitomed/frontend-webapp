@@ -30,11 +30,17 @@ export class AuthService {
       password
     }, httpOptions);
   }
-  register(name: string, email: string, password: string): Observable<any> {
+  register(name: string, email: string, password: string, signupToken?: string): Observable<any> {
     return this.http.post(AUTH_API + '', {
       name,
       email,
-      password
+      password,
+      signupToken
+    }, httpOptions);
+  }
+  getSignupProfile(signupToken: string): Observable<any> {
+    return this.http.post(AUTH_API + 'signup-link', {
+      signupToken
     }, httpOptions);
   }
 }

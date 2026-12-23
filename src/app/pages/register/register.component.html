@@ -1,11 +1,12 @@
 <div class="auth">
-  <h1>All your medical reports in one place</h1>
+  <h1>{{ profileName ? 'Get your own login' : 'All your medical reports in one place' }}</h1>
+  <p class="switch" *ngIf="profileName && !isSuccessful">{{ profileName }}'s reports will move to this account. Everyone who can see them now keeps access.</p>
 
-  <form *ngIf="!isSuccessful" name="form" (ngSubmit)="myForm.form.valid && onSubmit()" #myForm="ngForm" novalidate>
+  <form *ngIf="!isSuccessful && !linkError" name="form" (ngSubmit)="myForm.form.valid && onSubmit()" #myForm="ngForm" novalidate>
     <label>
       Name
-      <input type="text" name="name" [(ngModel)]="form.name" required minlength="3" maxlength="20" #username="ngModel" autocomplete="name">
-      <span class="invalid" *ngIf="username.errors && myForm.submitted">Name must be 3 to 20 characters</span>
+      <input type="text" name="name" [(ngModel)]="form.name" required minlength="3" [maxlength]="maxName" #username="ngModel" autocomplete="name">
+      <span class="invalid" *ngIf="username.errors && myForm.submitted">Name must be 3 to {{ maxName }} characters</span>
     </label>
 
     <label>
@@ -25,6 +26,8 @@
     <button class="pill pill-green" type="submit" [disabled]="isLoading">SIGN UP</button>
     <app-spinner *ngIf="isLoading"></app-spinner>
   </form>
+
+  <p class="switch" *ngIf="linkError" role="alert">{{ linkError }}</p>
 
   <form *ngIf="isSuccessful">
     <p class="switch">Your account is ready</p>
