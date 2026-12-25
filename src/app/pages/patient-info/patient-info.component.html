@@ -1,6 +1,6 @@
-<div class="loading" *ngIf="!info && !adding && !loadError">
+<div class="loader" *ngIf="!info && !adding && !loadError">
     <app-spinner></app-spinner>
-    <p>Loading information</p>
+    <p class="loading-text">loading information</p>
 </div>
 
 <p class="error failed" role="alert" *ngIf="loadError">Could not load medical information. Please try again.</p>

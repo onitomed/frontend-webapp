@@ -90,21 +90,20 @@ section:first-of-type {
     display: inline-flex;
 }
 
-.loading {
-    min-height: 55vh;
-    padding-top: 75px;
+.loader {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    margin: 211px 0 100px;
 }
 
-.loading app-spinner {
-    transform: scale(0.4);
-}
-
-.loading p {
-    font: 500 18px "Manrope", sans-serif;
+.loading-text {
+    padding-top: 30px;
+    color: var(--secondary-color);
+    text-align: center;
+    font-size: 24px;
+    font-weight: bolder;
+    letter-spacing: 3px;
 }
 
 .failed {
@@ -217,6 +216,10 @@ li {
 
     .top {
         margin-top: 16px;
+    }
+
+    .loader {
+        margin-top: 196px;
     }
 
     h1 {
