@@ -1,9 +1,11 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
+import { forkJoin, timer } from 'rxjs';
 import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, Sex } from 'src/app/models/PatientInfo';
 import { PatientInfoService } from 'src/app/services/patient-info.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
+import { MIN_LOADING_MS } from 'src/app/helpers/loading';
 
 interface Draft {
   id?: string
@@ -19,6 +21,8 @@ interface Draft {
 })
 export class PatientInfoComponent implements OnInit, OnDestroy {
   info?: PatientInfo
+  adding = false
+  loadError = false
   name = ''
   categories = INFO_CATEGORIES
   kinds: Record<InfoCategory, string> = { allergy: 'allergy', reaction: 'drug reaction', medical: 'note' }
@@ -45,13 +49,17 @@ export class PatientInfoComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     window.visualViewport?.addEventListener('resize', this.keepVisible)
-    this.patientInfoService.getInfo().subscribe((info) => {
-      this.setInfo(info)
-      const add = this.route.snapshot.queryParamMap.get('add')
-      const category = this.categories.find((option) => option.value == add)
-      if (category) this.startAdd(category.value)
-      const item = this.route.snapshot.queryParamMap.get('item')
-      if (item && info.items.some((other) => other._id == item)) this.showItem(item)
+    const add = this.route.snapshot.queryParamMap.get('add')
+    const category = this.categories.find((option) => option.value == add)
+    this.adding = !!category
+    forkJoin([this.patientInfoService.getInfo(), timer(MIN_LOADING_MS)]).subscribe({
+      next: ([info]) => {
+        this.setInfo(info)
+        if (category) this.startAdd(category.value)
+        const item = this.route.snapshot.queryParamMap.get('item')
+        if (item && info.items.some((other) => other._id == item)) this.showItem(item)
+      },
+      error: () => this.loadError = true
     })
     this.profileCache.getUser().subscribe((user) => {
       this.profileCache.getPatients().subscribe((patients) => {

@@ -1,4 +1,11 @@
-<div class="container patient-info" *ngIf="info">
+<div class="loading" *ngIf="!info && !adding && !loadError">
+    <app-spinner></app-spinner>
+    <p>Loading information</p>
+</div>
+
+<p class="error failed" role="alert" *ngIf="loadError">Could not load medical information. Please try again.</p>
+
+<div class="container patient-info" [class.appear]="!adding" *ngIf="info || adding && !loadError" [attr.aria-busy]="!info">
     <div class="top">
         <a class="icon open" routerLink="/profile" aria-label="Back to profile" title="Back to profile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
@@ -8,7 +15,12 @@
     <p class="who" *ngIf="name">{{ name }}</p>
 
     <section>
-        <form class="basics" (ngSubmit)="saveBasics()">
+        <div class="basics waiting" *ngIf="!info">
+            <label class="dob">Date of birth<span class="shimmer box"></span></label>
+            <label>Sex<span class="shimmer box"></span></label>
+            <span class="shimmer round"></span>
+        </div>
+        <form class="basics" [class.appear]="adding" *ngIf="info" (ngSubmit)="saveBasics()">
             <label class="dob">Date of birth
                 <span class="field">
                     <select name="day" [(ngModel)]="day" aria-label="Day">
@@ -46,12 +58,13 @@
     <section *ngFor="let category of categories">
         <div class="head">
             <h2>{{ category.label }}</h2>
-            <button class="icon add" [class.saved]="saved == category.value" (click)="startAdd(category.value)" [attr.aria-label]="'Add to ' + category.label" title="Add">
+            <button class="icon add" [class.saved]="saved == category.value" (click)="startAdd(category.value)" [disabled]="!info" [attr.aria-label]="'Add to ' + category.label" title="Add">
                 <svg *ngIf="saved != category.value; else tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             </button>
         </div>
         <ng-container *ngIf="draft && !draft.id && draft.category == category.value" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
-        <ul *ngIf="itemsIn(category.value).length">
+        <span class="shimmer entry" *ngIf="!info"></span>
+        <ul [class.appear]="adding" *ngIf="itemsIn(category.value).length">
             <li *ngFor="let item of itemsIn(category.value)" [id]="'item-' + item._id">
                 <ng-container *ngIf="draft?.id == item._id; else view" [ngTemplateOutlet]="form" [ngTemplateOutletContext]="{ $implicit: category }"></ng-container>
                 <ng-template #view>

@@ -2,15 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
+import { Observable, catchError, forkJoin, of, timer } from 'rxjs';
 import { User } from 'src/app/models/User';
 import { PatientSm } from 'src/app/models/Patientsm';
 import { Access } from 'src/app/models/Access';
 import { Collection } from 'src/app/models/Collection';
+import { PatientInfo } from 'src/app/models/PatientInfo';
 import { UserService } from 'src/app/services/user.service';
 import { PatientService } from 'src/app/services/patient.service';
+import { PatientInfoService } from 'src/app/services/patient-info.service';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
 import { ProfileCacheService } from 'src/app/services/profile-cache.service';
 import { CollectionService } from 'src/app/services/collection.service';
+import { MIN_LOADING_MS } from 'src/app/helpers/loading';
 
 @Component({
     selector: 'app-profile',
@@ -19,7 +23,9 @@ import { CollectionService } from 'src/app/services/collection.service';
     standalone: false
 })
 export class ProfileComponent implements OnInit {
+  loading = true
   user?: User
+  info?: PatientInfo
   patients: PatientSm[] = []
   inviteLink = ''
   inviteExpiry = ''
@@ -38,9 +44,8 @@ export class ProfileComponent implements OnInit {
   deleting?: PatientSm
   deleteError = ''
   deletingNow = false
-  cardKey = 0
 
-  constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService, private collectionService: CollectionService,
+  constructor(private userService: UserService, private patientService: PatientService, private profileCache: ProfileCacheService, private collectionService: CollectionService, private patientInfoService: PatientInfoService,
     private tokenStorageService: TokenStorageService, private router: Router, private clipboard: Clipboard, private titleService: Title) {
     this.titleService.setTitle("Profile - ONITO");
   }
@@ -50,21 +55,28 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.profileCache.getUser().subscribe((user) => {
+    this.user = this.tokenStorageService.getUser()
+    // Everything appears together. A part that fails to load is left out.
+    const part = <T, D>(request: Observable<T>, missing: D) => request.pipe(catchError(() => of(missing)))
+    forkJoin({
+      user: part(this.profileCache.getUser(), this.user),
+      patients: part(this.profileCache.getPatients(), []),
+      orders: part(this.collectionService.getCollections(), []),
+      grants: part(this.patientService.getGrantedAccess(), []),
+      info: part(this.patientInfoService.getInfo(), undefined),
+      invite: part(this.patientService.createInviteLink(), undefined),
+      wait: timer(MIN_LOADING_MS)
+    }).subscribe(({ user, patients, orders, grants, info, invite }) => {
       this.user = user
-    })
-    this.profileCache.getPatients().subscribe((patients) => {
       this.patients = patients
-    })
-    this.collectionService.getCollections().subscribe((orders) => {
       this.orders = orders
-    })
-    this.patientService.getGrantedAccess().subscribe((grants) => {
       this.grants = grants
-    })
-    this.patientService.createInviteLink().subscribe((res) => {
-      this.inviteLink = `${window.location.origin}/#/view?token=${res.link}`
-      this.inviteExpiry = res.expiresIn.replace('h', ' hours')
+      this.info = info
+      if (invite) {
+        this.inviteLink = `${window.location.origin}/#/view?token=${invite.link}`
+        this.inviteExpiry = invite.expiresIn.replace('h', ' hours')
+      }
+      this.loading = false
     })
   }
 
@@ -122,7 +134,8 @@ export class ProfileComponent implements OnInit {
         this.user.patientId = self.id
         this.tokenStorageService.saveUser(this.user)
       }
-      this.cardKey++
+      this.info = undefined
+      this.patientInfoService.getInfo().subscribe((info) => this.info = info)
     })
   }
 

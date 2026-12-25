@@ -7,7 +7,30 @@
         <button class="pill pill-blue" (click)="logout()">SIGN OUT</button>
     </aside>
 
-    <section>
+    <section *ngIf="loading" class="loading" aria-busy="true" aria-label="Loading profile">
+        <div class="people-header">
+            <h2>People</h2>
+            <span class="shimmer button"></span>
+            <span class="shimmer button"></span>
+        </div>
+        <ul>
+            <li class="person" *ngFor="let width of [180, 140]">
+                <span class="shimmer circle"></span>
+                <span class="shimmer line" [style.width.px]="width"></span>
+            </li>
+        </ul>
+        <div class="card-space">
+            <h2>Medical Information</h2>
+            <span class="shimmer line" style="width: 160px"></span>
+            <div class="facts">
+                <div *ngFor="let width of [170, 110, 150]"><span class="shimmer small"></span><span class="shimmer line" [style.width.px]="width"></span></div>
+            </div>
+        </div>
+        <h2>Granted Access</h2>
+        <span class="shimmer line" style="width: 260px"></span>
+    </section>
+
+    <section *ngIf="!loading" class="appear">
         <div class="people-header">
             <h2>People</h2>
             <button class="pill pill-outline" (click)="showAddPerson = !showAddPerson">ADD PERSON</button>
@@ -58,7 +81,7 @@
             </li>
         </ul>
 
-        <app-patient-info-card *ngFor="let key of [cardKey]" [name]="currentName"></app-patient-info-card>
+        <app-patient-info-card *ngIf="info" [info]="info" [name]="currentName"></app-patient-info-card>
 
         <app-orders *ngIf="orders.length" heading="Collection Bookings" [orders]="orders" (cancelled)="orderCancelled($event)"></app-orders>
 

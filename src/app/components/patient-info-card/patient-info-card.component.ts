@@ -1,6 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { INFO_CATEGORIES, InfoCategory, PatientInfo, PatientInfoItem, SEXES, ageFrom, excerpt } from 'src/app/models/PatientInfo';
-import { PatientInfoService } from 'src/app/services/patient-info.service';
 
 @Component({
     selector: 'app-patient-info-card',
@@ -8,16 +7,10 @@ import { PatientInfoService } from 'src/app/services/patient-info.service';
     styleUrls: ['./patient-info-card.component.css'],
     standalone: false
 })
-export class PatientInfoCardComponent implements OnInit {
+export class PatientInfoCardComponent {
   @Input() name?: string
-  info?: PatientInfo
+  @Input() info?: PatientInfo
   categories = INFO_CATEGORIES
-
-  constructor(private patientInfoService: PatientInfoService) { }
-
-  ngOnInit(): void {
-    this.patientInfoService.getInfo().subscribe((info) => this.info = info)
-  }
 
   get age(): number | null {
     return this.info?.dateOfBirth ? ageFrom(this.info.dateOfBirth) : null

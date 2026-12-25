@@ -146,7 +146,64 @@ ul {
     color: var(--error-color);
 }
 
+.loading .shimmer {
+    max-width: 100%;
+}
+
+.loading .button {
+    width: 150px;
+    height: 56px;
+    border-radius: 999px;
+}
+
+.loading .circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.loading .line {
+    height: 22px;
+}
+
+.loading .small {
+    width: 90px;
+    height: 16px;
+}
+
+.card-space {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    margin: 8px 0 38px;
+}
+
+.card-space h2 {
+    line-height: 40px;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 36px 24px;
+}
+
+.facts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
 @media screen and (max-width: 768px) {
+    .loading .button {
+        flex: 1;
+    }
+
+    .card-space {
+        gap: 40px;
+    }
+
     .profile {
         grid-template-columns: 1fr;
         gap: 32px;
